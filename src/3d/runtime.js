@@ -252,7 +252,9 @@ class Bursts {
 // Phase 19D: `hue` maps a 0..1 cycle to a hue; the default is the full rainbow, the Forge Heart keeps to ember tones
 const HUE = { rainbow: (x) => x % 1, forge: (x) => 0.015 + 0.1 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
   // Phase 20C: The Two Keys: gold while the Light Key stands, violet once the Shadow Key steps through
-  light: (x) => 0.11 + 0.04 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), shadow: (x) => 0.74 + 0.05 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)) };
+  light: (x) => 0.11 + 0.04 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), shadow: (x) => 0.74 + 0.05 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
+  // Phase 20D: when the door goes still, the aura swings slowly between the two Keepers' colours
+  door: (x) => 0.11 + 0.63 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)) };
 // Phase 20C: the size a foe stands at (bosses larger; spec.scale sets how much, capped so faces stay in frame)
 const foeScale = (o) => (o && o.scale ? Math.min(2.1, 1.3 * Math.max(1, o.scale)) : o && o.boss ? 1.65 : 1.3);
 function pixelAura(scene, at, scale, prismatic, hue) {
@@ -307,7 +309,8 @@ export async function createBattle(container, o) {
   let HH = HUE[o.halo] || HUE.rainbow; // Phase 19D: the Island Boss halo's palette (Phase 20C: changes with the Keeper)
   // Phase 20C: the final arena's two lightings. The key and rim lights ease from the Light Keeper's gold to the Shadow
   // Keeper's violet over about a second (at once with Reduce Motion); nothing is created, only colours change.
-  const KEEPER_LIGHT = { light: { key: '#ffe6b0', rim: '#fff2c8', hemi: '#fff0d8' }, shadow: { key: '#b8a8ff', rim: '#7a5ad8', hemi: '#a898d8' } };
+  const KEEPER_LIGHT = { light: { key: '#ffe6b0', rim: '#fff2c8', hemi: '#fff0d8' }, shadow: { key: '#b8a8ff', rim: '#7a5ad8', hemi: '#a898d8' },
+    door: { key: '#fff4e6', rim: '#d8c8ff', hemi: '#efe6ff' } }; // Phase 20D: the door still: gold key, violet rim, both at once
   const lightTo = { k: null, t: 1 }, lightFrom = {}, lightTgt = {};
   let shake = 0, telegraph = false, t0 = 0;
   const camBase = new THREE.Vector3(-0.35, 1.7, 5.0), look = new THREE.Vector3(0.05, 0.62, -0.15);

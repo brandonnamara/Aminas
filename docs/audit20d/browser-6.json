@@ -1,0 +1,454 @@
+{
+ "geometry": {},
+ "orrery": {},
+ "audit": {
+  "iPhone SE (1st)": {
+   "island HUD": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 125×28",
+     "Island map 29×20",
+     "Wallet: currencies and essences 250×27"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "dungeon selection": {
+    "off": [],
+    "small": [
+     "Sanctuary 60×19",
+     "Wilds 40×19",
+     "Reach 42×24",
+     "Crown 44×24",
+     "Replay from battle 1 195×30",
+     "Fight the boss again · battle reward onl 228×29",
+     "Journal 107×30",
+     "Close 70×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "party picker": {
+    "off": [],
+    "small": [
+     "Back 65×30",
+     "Enter the dungeon 163×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "battle HUD + guardian warning": {
+    "off": [],
+    "small": [
+     "Guardian. Telegraphs a powerful move one 49×14",
+     "Leave the battle 30×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "story dialogue": {
+    "off": [],
+    "small": [
+     "Text size: Standard. Tap to change. 33×28",
+     "Auto 45×28",
+     "Skip 43×28"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "quest panel": {
+    "off": [],
+    "small": [
+     "Go 53×29",
+     "Close 70×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "equipment": {
+    "off": [],
+    "small": [
+     "Close 70×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "collection": {
+    "off": [],
+    "small": [
+     "All 29×22",
+     "Light 1/6 59×22",
+     "Dark 0/6 61×22",
+     "Nature 0/9 71×22",
+     "Fire 0/12 59×22",
+     "Water 1/9 65×22",
+     "Earth 0/6 63×22",
+     "Wind 1/3 61×22"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "habitat construction": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 125×28",
+     "Island map 29×20",
+     "Wallet: currencies and essences 250×27",
+     "Catalog 77×29",
+     "Storage 77×29",
+     "Exit build 84×29"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "campaign completion": {
+    "off": [],
+    "small": [
+     "Continue 95×30"
+    ],
+    "covered": [],
+    "clipped": []
+   }
+  },
+  "iPhone 8 / SE": {
+   "island HUD": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 128×31",
+     "Island map 34×23",
+     "Wallet: currencies and essences 261×29"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "dungeon selection": {
+    "off": [],
+    "small": [
+     "Sanctuary 72×22",
+     "Wilds 48×22",
+     "Reach 50×28",
+     "Crown 52×28"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "party picker": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "battle HUD + guardian warning": {
+    "off": [],
+    "small": [
+     "Guardian. Telegraphs a powerful move one 59×16"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "story dialogue": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "quest panel": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "equipment": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "collection": {
+    "off": [],
+    "small": [
+     "All 32×27",
+     "Light 1/6 62×27",
+     "Dark 0/6 63×27",
+     "Nature 0/9 73×27",
+     "Fire 0/12 62×27",
+     "Water 1/9 67×27",
+     "Earth 0/6 66×27",
+     "Wind 1/3 63×27"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "habitat construction": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 128×31",
+     "Island map 34×23",
+     "Wallet: currencies and essences 261×29"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "campaign completion": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   }
+  },
+  "iPhone 13 mini / X": {
+   "island HUD": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 128×31",
+     "Island map 122×23",
+     "Wallet: currencies and essences 261×29"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "dungeon selection": {
+    "off": [],
+    "small": [
+     "Sanctuary 72×22",
+     "Wilds 48×22",
+     "Reach 50×28",
+     "Crown 52×28"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "party picker": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "battle HUD + guardian warning": {
+    "off": [],
+    "small": [
+     "Guardian. Telegraphs a powerful move one 59×16"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "story dialogue": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "quest panel": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "equipment": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "collection": {
+    "off": [],
+    "small": [
+     "All 32×27",
+     "Light 1/6 62×27",
+     "Dark 0/6 63×27",
+     "Nature 0/9 73×27",
+     "Fire 0/12 62×27",
+     "Water 1/9 67×27",
+     "Earth 0/6 66×27",
+     "Wind 1/3 63×27"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "habitat construction": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 128×31",
+     "Island map 122×23",
+     "Wallet: currencies and essences 261×29"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "campaign completion": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   }
+  },
+  "iPhone 14": {
+   "island HUD": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 129×31",
+     "Island map 127×25",
+     "Wallet: currencies and essences 263×29"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "dungeon selection": {
+    "off": [],
+    "small": [
+     "Sanctuary 74×24",
+     "Wilds 50×24",
+     "Reach 52×30",
+     "Crown 54×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "party picker": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "battle HUD + guardian warning": {
+    "off": [],
+    "small": [
+     "Guardian. Telegraphs a powerful move one 61×17"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "story dialogue": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "quest panel": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "equipment": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "collection": {
+    "off": [],
+    "small": [
+     "All 33×27",
+     "Light 1/6 63×27",
+     "Dark 0/6 63×27",
+     "Nature 0/9 74×27",
+     "Fire 0/12 63×27",
+     "Water 1/9 67×27",
+     "Earth 0/6 67×27",
+     "Wind 1/3 64×27"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "habitat construction": {
+    "off": [],
+    "small": [
+     "Player Rank 25, open profile 129×31",
+     "Island map 127×25",
+     "Wallet: currencies and essences 263×29"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "campaign completion": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   }
+  },
+  "iPhone 15 Pro Max": {
+   "island HUD": {
+    "off": [],
+    "small": [
+     "Island map 140×27",
+     "Wallet: currencies and essences 270×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "dungeon selection": {
+    "off": [],
+    "small": [
+     "Sanctuary 82×26",
+     "Wilds 56×26"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "party picker": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "battle HUD + guardian warning": {
+    "off": [],
+    "small": [
+     "Guardian. Telegraphs a powerful move one 67×18"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "story dialogue": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "quest panel": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "equipment": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   },
+   "collection": {
+    "off": [],
+    "small": [
+     "All 35×31",
+     "Light 1/6 65×31",
+     "Dark 0/6 65×31",
+     "Nature 0/9 76×31",
+     "Fire 0/12 65×31",
+     "Water 1/9 69×31",
+     "Earth 0/6 69×31",
+     "Wind 1/3 65×31"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "habitat construction": {
+    "off": [],
+    "small": [
+     "Island map 140×27",
+     "Wallet: currencies and essences 270×30"
+    ],
+    "covered": [],
+    "clipped": []
+   },
+   "campaign completion": {
+    "off": [],
+    "small": [],
+    "covered": [],
+    "clipped": []
+   }
+  }
+ }
+}

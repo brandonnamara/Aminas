@@ -99,6 +99,8 @@ function chargeShare(id) {
   });
 }
 
+module.exports = { g, D, R, A, W, B, IDS, TRIO, agent, PROFILES, arrivalSave, playIsland, seeded, mean, pct };
+if (!process.env.P20C_LIB) {
 /* ---------- run ---------- */
 const t0 = Date.now(), out = { note: 'Simulation of the Celestial Crown campaign (tools/p20c-sim.js) on the real game data. Rule-level, scripted policies; not real gameplay, not an iPhone.', seeds: SEEDS, profiles: {}, saves: {} };
 if (!process.env.ONLY || process.env.ONLY === 'battles') { out.battles = battleRates(); const bad = out.battles.filter((r) => r.tactical < 50);
@@ -122,3 +124,4 @@ if (!process.env.ONLY || process.env.ONLY === 'campaigns') {
 }
 fs.writeFileSync(path.join(OUT, process.env.OUTNAME || 'sim.json'), JSON.stringify(out, null, 1));
 console.log('\ndone in', Math.round((Date.now() - t0) / 1000), 's →', OUT);
+}

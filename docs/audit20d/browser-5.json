@@ -1,0 +1,293 @@
+{
+ "geometry": {
+  "four-island round": {
+   "before": {
+    "ig": 44,
+    "it": 2,
+    "bg": null,
+    "bt": null,
+    "tpl": null,
+    "nodes": 2382
+   },
+   "runs": [
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": null,
+     "bt": null,
+     "tpl": null,
+     "nodes": 2389
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": null,
+     "bt": null,
+     "tpl": null,
+     "nodes": 2421
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": null,
+     "bt": null,
+     "tpl": null,
+     "nodes": 2382
+    }
+   ],
+   "growth": [
+    "158/2 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle"
+   ]
+  },
+  "landmark sheets": {
+   "before": {
+    "ig": 202,
+    "it": 4,
+    "bg": null,
+    "bt": null,
+    "tpl": null,
+    "nodes": 2382
+   },
+   "runs": [
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": null,
+     "bt": null,
+     "tpl": null,
+     "nodes": 2370
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": null,
+     "bt": null,
+     "tpl": null,
+     "nodes": 2370
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": null,
+     "bt": null,
+     "tpl": null,
+     "nodes": 2370
+    }
+   ],
+   "growth": [
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle"
+   ]
+  },
+  "dungeon entry and exit": {
+   "before": {
+    "ig": 202,
+    "it": 4,
+    "bg": null,
+    "bt": null,
+    "tpl": null,
+    "nodes": 2370
+   },
+   "runs": [
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 5,
+     "bt": 2,
+     "tpl": 2,
+     "nodes": 2371
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 5,
+     "bt": 2,
+     "tpl": 2,
+     "nodes": 2371
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 5,
+     "bt": 2,
+     "tpl": 2,
+     "nodes": 2371
+    }
+   ],
+   "growth": [
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle"
+   ]
+  },
+  "Two Keys stage change": {
+   "before": {
+    "ig": 202,
+    "it": 4,
+    "bg": 5,
+    "bt": 2,
+    "tpl": 2,
+    "nodes": 2371
+   },
+   "runs": [
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 9,
+     "bt": 3,
+     "tpl": 3,
+     "nodes": 2371
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 9,
+     "bt": 3,
+     "tpl": 3,
+     "nodes": 2371
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 9,
+     "bt": 3,
+     "tpl": 3,
+     "nodes": 2371
+    }
+   ],
+   "growth": [
+    "0/0 island, 4/1/1 battle",
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle"
+   ]
+  },
+  "six battles in a row": {
+   "before": {
+    "ig": 202,
+    "it": 4,
+    "bg": 9,
+    "bt": 3,
+    "tpl": 3,
+    "nodes": 2371
+   },
+   "runs": [
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 15,
+     "bt": 3,
+     "tpl": 6,
+     "nodes": 2371
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 15,
+     "bt": 3,
+     "tpl": 6,
+     "nodes": 2371
+    },
+    {
+     "ig": 202,
+     "it": 4,
+     "bg": 15,
+     "bt": 3,
+     "tpl": 6,
+     "nodes": 2371
+    }
+   ],
+   "growth": [
+    "0/0 island, 6/0/3 battle",
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle"
+   ]
+  },
+  "quality changes": {
+   "before": {
+    "ig": 202,
+    "it": 4,
+    "bg": 15,
+    "bt": 3,
+    "tpl": 6,
+    "nodes": 2371
+   },
+   "runs": [
+    {
+     "ig": 213,
+     "it": 4,
+     "bg": 15,
+     "bt": 3,
+     "tpl": 6,
+     "nodes": 2371
+    },
+    {
+     "ig": 213,
+     "it": 4,
+     "bg": 15,
+     "bt": 3,
+     "tpl": 6,
+     "nodes": 2371
+    },
+    {
+     "ig": 213,
+     "it": 4,
+     "bg": 15,
+     "bt": 3,
+     "tpl": 6,
+     "nodes": 2371
+    }
+   ],
+   "growth": [
+    "11/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle"
+   ]
+  },
+  "2D ↔ 3D battles": {
+   "before": {
+    "ig": 213,
+    "it": 4,
+    "bg": 15,
+    "bt": 3,
+    "tpl": 6,
+    "nodes": 2371
+   },
+   "runs": [
+    {
+     "ig": 213,
+     "it": 4,
+     "bg": 17,
+     "bt": 3,
+     "tpl": 7,
+     "nodes": 2371
+    },
+    {
+     "ig": 213,
+     "it": 4,
+     "bg": 17,
+     "bt": 3,
+     "tpl": 7,
+     "nodes": 2371
+    },
+    {
+     "ig": 213,
+     "it": 4,
+     "bg": 17,
+     "bt": 3,
+     "tpl": 7,
+     "nodes": 2371
+    }
+   ],
+   "growth": [
+    "0/0 island, 2/0/1 battle",
+    "0/0 island, 0/0/0 battle",
+    "0/0 island, 0/0/0 battle"
+   ]
+  }
+ },
+ "orrery": {},
+ "audit": {}
+}

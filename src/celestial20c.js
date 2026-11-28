@@ -28,7 +28,7 @@
     return { mine, other, mineSp: m ? m.sp : mine, otherSp: o ? o.sp : other, mineName: D.SPECIES[m ? m.sp : mine].name, otherName: D.SPECIES[o ? o.sp : other].name, otherOwned: !!o, otherLight: other === 'lumifern' };
   };
   const resolve = (sc, st) => {
-    const L = C.starterLines(st), sub = (t) => (typeof t === 'string' ? t.replace(/\{mine\}/g, L.mineName).replace(/\{other\}/g, L.otherName).replace(/\{otherHalf\}/g, L.otherLight ? 'pale' : 'dark').replace(/\{mineHalf\}/g, L.otherLight ? 'dark' : 'pale') : t);
+    const L = C.starterLines(st), sub = (t) => (typeof t === 'string' ? t.replace(/\{mine\}/g, L.mineName).replace(/\{other\}/g, L.otherName).replace(/\{otherHalf\}/g, L.otherLight ? 'pale' : 'dark').replace(/\{mineHalf\}/g, L.otherLight ? 'dark' : 'pale').replace(/\{otherKey\}/g, L.otherLight ? 'Light Key' : 'Shadow Key') : t); // Phase 20D: {otherKey}
     const keep = (b) => !b.if || (b.if === 'otherOwned' ? L.otherOwned : b.if === 'otherMissing' ? !L.otherOwned : true);
     const beats = sc.beats.filter(keep).map((b) => { const o = Object.assign({}, b); o.text = sub(o.text); if (o.show) o.show = Object.assign({}, o.show, { sp: o.show.sp === '{mine}' ? L.mineSp : o.show.sp === '{other}' ? L.otherSp : o.show.sp }); if (o.choice) o.choice = o.choice.map((c) => Object.assign({}, c, { text: sub(c.text) })); return o; });
     return Object.assign({}, sc, { beats });
@@ -89,7 +89,7 @@
         { who: '*', entity: 'in', text: 'The Entity does not sit down.' },
         { who: 'entity', mood: 't', text: 'Nobody gets up in the middle of a drink unless something is at the door.' },
         { who: 'you', choice: [{ text: 'So they left together.' }, { text: 'What was at the door?', goto: 'door' }] },
-        { who: 'entity', mood: 'a', text: 'At the same moment, by the look of the chairs. Each to their own side. That is how you hold a door, I am told.', goto: 'end' },
+        { who: 'entity', mood: 'a', text: 'At the same moment, by the look of the chairs. Each to their own half of the door. That is how you hold one, I am told.', goto: 'end' },
         { id: 'door', who: 'entity', mood: 's', text: 'Someone who would not take no for an answer. I would rather not discuss them.' },
         { id: 'end', who: 'entity', mood: 'n', entity: 'out', text: 'Leave the cups where they are. Somebody may come back for them. People do, sometimes.' },
       ],
@@ -105,7 +105,7 @@
         { who: 'entity', mood: 't', text: 'Two keys, signed in, as the rules required. The rules did not allow for a third. Rules rarely allow for the people who want to break them.' },
         { who: 'you', choice: [{ text: 'Who tore the page?' }, { text: 'Where are the Keepers now?', goto: 'where' }] },
         { who: 'entity', mood: 'a', text: 'Someone who was told no and took it badly. That is all the book knows, and books do not guess.', goto: 'end' },
-        { id: 'where', who: 'entity', mood: 's', text: 'Where they always were, I expect. At the door. One on each side.' },
+        { id: 'where', who: 'entity', mood: 's', text: 'Where they always were, I expect. At the door. Each at their own half.' },
         { id: 'end', who: 'entity', mood: 'n', entity: 'out', text: 'Close the book. Gently. It has had enough people tearing at it.' },
       ],
     },
@@ -164,13 +164,13 @@
         { who: 'entity', mood: 't', text: 'Two keys, because one was never trusted to decide alone. A pale one, a dark one. It took both to open it and both to shut it. That was the whole idea. It was a good idea.' },
         { who: 'you', choice: [{ text: 'Then what happened?' }, { text: 'Why did they blame each other?', goto: 'blame' }] },
         { who: 'entity', mood: 's', text: 'Someone was refused a key, and leaned on the door anyway. It held. It cracked. Down the middle, where the two keys meet.', goto: 'sides' },
-        { id: 'blame', who: 'entity', mood: 's', text: 'Because the door cracked down the middle. Each Keeper was holding their own side, and felt the other side give.' },
+        { id: 'blame', who: 'entity', mood: 's', text: 'Because the door cracked down the middle. Each Keeper was holding their own half, shoulder to shoulder, and felt the other half give.' },
         { id: 'sides', who: 'entity', mood: 'a', text: 'Each was sure the other had let go. Each was half right: the door had. The pale ones told it one way, the dark ones the other. Both versions are on the Twin Shrine. Both are true, if you only ever stood on one side.' },
         { who: '*', text: 'The repair order from the Great Forge comes back to you: “Repair: one door. Requested by both keys.” They asked for it together. Then the crack kept them on their own sides, and nobody could hold both.' },
         { who: 'entity', mood: 'n', text: 'It needs someone who belongs to neither side. Someone who is not from here, and was asked in. I can think of one. Do not look so surprised.' },
         { who: '*', show: { sp: '{mine}', pose: 'watch' }, text: 'Your {mine} is standing in the {mineHalf} hollow, where its Keeper stood.' },
         { if: 'otherOwned', who: '*', show: { sp: '{other}', pose: 'watch' }, text: 'Your {other} pads past you without being asked, and takes the {otherHalf} hollow. The two of them stand shoulder to shoulder at the crack, the way the mould showed it.' },
-        { if: 'otherMissing', who: '*', show: { sp: '{other}', pose: 'watch' }, text: 'Out of the {otherHalf} half of the crack steps a small {other}. Not the Shadow Key, not anything the door made: a Kind Soul of that line, who lives on this side of it. It takes the {otherHalf} hollow, and the two of them stand shoulder to shoulder, the way the mould showed it.' },
+        { if: 'otherMissing', who: '*', show: { sp: '{other}', pose: 'watch' }, text: 'Out of the {otherHalf} half of the crack steps a small {other}. Not the {otherKey}, not anything the door made: a Kind Soul of that line, who lives on this side of it. It takes the {otherHalf} hollow, and the two of them stand shoulder to shoulder, the way the mould showed it.' },
         { who: '*', pause: 900, text: 'You put one hand on the pale half of the door and one on the dark. It is warm on both sides.' },
         { who: '*', pause: 1200, text: 'The crack closes. Not with a bang. It closes the way a held breath is let go: slowly, all the way down, until there is one door and no seam in it at all.' },
         { who: '*', text: 'The door does not open. It does not need to. Far away, the Dormant Spire, the Choir and the Forge keep their time, and above you the observatory keeps watch with them. Nothing in the world is in a hurry any more.' },
@@ -179,7 +179,7 @@
         { who: 'you', choice: [{ text: 'You knew them, didn’t you?' }, { text: 'What happens now?', goto: 'now' }] },
         { who: 'entity', mood: 's', text: 'I knew the door. Doors are easier to know than people. They only ever want one thing.', goto: 'last' },
         { id: 'now', who: 'entity', mood: 'n', text: 'Now? Nothing has to happen. That is rather the point of a door that works.' },
-        { id: 'last', who: 'entity', mood: 'n', text: 'The islands are yours, and the Kind Souls on them. They always were, I suspect. Go home. Feed someone. Build something. Come back up here when you want the view.' },
+        { id: 'last', who: 'entity', mood: 'n', text: 'The islands are in good hands, and so are the Kind Souls on them. Go home. Feed someone. Build something. Come back up here when you want the view.' },
         { who: '*', entity: 'out', text: 'He turns and climbs the stair without looking back at the door. Halfway up, he stops, and does look back. Then he goes on.' },
       ],
     },

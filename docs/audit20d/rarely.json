@@ -1,0 +1,669 @@
+{
+ "note": "Phase 20D rarely-fed investigation (tools/p20d-rarely.js). Rule-level simulation with the 17C/20C agent; not real gameplay.",
+ "seeds": [
+  11,
+  22
+ ],
+ "saves": [
+  {
+   "seed": 11,
+   "arrive": 44,
+   "food": 15229,
+   "items": [
+    "driftclub",
+    "suncharm",
+    "barkvest",
+    "shellplate",
+    "emberfang",
+    "obsidmail",
+    "moonbead",
+    "stormglass",
+    "echoshell",
+    "coralaegis",
+    "ironbark",
+    "tideplate",
+    "heartmail",
+    "stoneclub",
+    "blazefang",
+    "eclipseorb",
+    "galeplume",
+    "moonpearl",
+    "chorusshell",
+    "elderguard",
+    "surgespear",
+    "noonchrm",
+    "skycrest",
+    "abyssplate",
+    "titanmaul",
+    "solstice",
+    "choirshell",
+    "bloomcloak",
+    "tempestlance",
+    "nightmail"
+   ],
+   "worn": [
+    0,
+    0,
+    0
+   ],
+   "team": [
+    "aurelith 40 (light)",
+    "shellfin 44 (water)",
+    "infernox 48 (fire)"
+   ],
+   "fedArrive": 50.7,
+   "fedFood": 1124,
+   "xp": [
+    135,
+    702,
+    495
+   ]
+  },
+  {
+   "seed": 22,
+   "arrive": 44.3,
+   "food": 15400,
+   "items": [
+    "driftclub",
+    "suncharm",
+    "barkvest",
+    "shellplate",
+    "emberfang",
+    "obsidmail",
+    "moonbead",
+    "stormglass",
+    "echoshell",
+    "coralaegis",
+    "ironbark",
+    "tideplate",
+    "heartmail",
+    "stoneclub",
+    "blazefang",
+    "eclipseorb",
+    "galeplume",
+    "moonpearl",
+    "chorusshell",
+    "elderguard",
+    "surgespear",
+    "noonchrm",
+    "skycrest",
+    "abyssplate",
+    "titanmaul",
+    "solstice",
+    "barkvest",
+    "choirshell",
+    "bloomcloak",
+    "tempestlance",
+    "nightmail"
+   ],
+   "worn": [
+    0,
+    0,
+    0
+   ],
+   "team": [
+    "aurelith 40 (light)",
+    "shellfin 45 (water)",
+    "infernox 48 (fire)"
+   ],
+   "fedArrive": 50.7,
+   "fedFood": 1134,
+   "xp": [
+    1573,
+    1280,
+    2296
+   ]
+  }
+ ],
+ "variants": {
+  "asIs": {
+   "worn": 0,
+   "fed": 0,
+   "losses": 9,
+   "grinds": 3,
+   "minutes": 85.5,
+   "end": 53.3,
+   "all": true,
+   "gapPer": [
+    3.9,
+    4,
+    4.3,
+    4.7,
+    4.3,
+    4.7,
+    4.7,
+    4.8,
+    4.8,
+    5
+   ],
+   "lossesPer": [
+    0,
+    0.5,
+    0.5,
+    1.5,
+    0,
+    1.5,
+    0.5,
+    1.5,
+    1,
+    2
+   ],
+   "lostAt": [
+    {
+     "id": "c_orrery",
+     "battle": 8,
+     "boss": false,
+     "foe": "Gaiaroki III",
+     "el": "earth",
+     "lv": 45.666666666666664
+    },
+    {
+     "id": "c_cistern",
+     "battle": 6,
+     "boss": false,
+     "foe": "Kairyu III",
+     "el": "water",
+     "lv": 46.333333333333336
+    },
+    {
+     "id": "c_twinhall",
+     "battle": 6,
+     "boss": false,
+     "foe": "Umbrit III",
+     "el": "dark",
+     "lv": 48
+    },
+    {
+     "id": "c_twinhall",
+     "battle": 8,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 48
+    },
+    {
+     "id": "c_bellloft",
+     "battle": 9,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 50
+    },
+    {
+     "id": "c_dome",
+     "battle": 3,
+     "boss": false,
+     "foe": "Aimza III",
+     "el": "resonance",
+     "lv": 50.666666666666664
+    },
+    {
+     "id": "c_dome",
+     "battle": 9,
+     "boss": false,
+     "foe": "Aimza III",
+     "el": "resonance",
+     "lv": 51
+    },
+    {
+     "id": "c_threshold",
+     "battle": 6,
+     "boss": false,
+     "foe": "Lumi III",
+     "el": "light",
+     "lv": 52.333333333333336
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 52.333333333333336
+    },
+    {
+     "id": "c_starfall",
+     "battle": 9,
+     "boss": false,
+     "foe": "Lumifern III",
+     "el": "light",
+     "lv": 45.666666666666664
+    },
+    {
+     "id": "c_cistern",
+     "battle": 3,
+     "boss": false,
+     "foe": "Cannonis III",
+     "el": "water",
+     "lv": 46.666666666666664
+    },
+    {
+     "id": "c_cistern",
+     "battle": 8,
+     "boss": false,
+     "foe": "Aquaflora III",
+     "el": "water",
+     "lv": 47.666666666666664
+    },
+    {
+     "id": "c_twinhall",
+     "battle": 8,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 49.666666666666664
+    },
+    {
+     "id": "c_chart",
+     "battle": 3,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 49.666666666666664
+    },
+    {
+     "id": "c_bellloft",
+     "battle": 6,
+     "boss": false,
+     "foe": "Aimza III",
+     "el": "resonance",
+     "lv": 50.666666666666664
+    },
+    {
+     "id": "c_bellloft",
+     "battle": 9,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 51.333333333333336
+    },
+    {
+     "id": "c_threshold",
+     "battle": 6,
+     "boss": false,
+     "foe": "Lumi III",
+     "el": "light",
+     "lv": 53
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 53
+    },
+    {
+     "id": "c_dome",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Night Curator",
+     "el": "dark",
+     "lv": 53.333333333333336
+    }
+   ]
+  },
+  "gear": {
+   "worn": 9,
+   "fed": 0,
+   "losses": 0,
+   "grinds": 0,
+   "minutes": 60,
+   "end": 52.9,
+   "all": true,
+   "gapPer": [
+    3.9,
+    4,
+    4,
+    4.3,
+    4.3,
+    4.5,
+    4.7,
+    4.7,
+    5,
+    5.2
+   ],
+   "lossesPer": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lostAt": []
+  },
+  "feedOnce": {
+   "worn": 0,
+   "fed": 765.5,
+   "losses": 1,
+   "grinds": 0,
+   "minutes": 55,
+   "end": 56.7,
+   "all": true,
+   "gapPer": [
+    -2.4,
+    -1.6,
+    -1.4,
+    -0.8,
+    -0.5,
+    0,
+    0,
+    0.7,
+    0.8,
+    1.1
+   ],
+   "lossesPer": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "lostAt": [
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 56.333333333333336
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 56.666666666666664
+    }
+   ]
+  },
+  "gearAndFeed": {
+   "worn": 9,
+   "fed": 765.5,
+   "losses": 0,
+   "grinds": 0,
+   "minutes": 45,
+   "end": 57.7,
+   "all": true,
+   "gapPer": [
+    -2.4,
+    -1.6,
+    -1.5,
+    -1,
+    -1,
+    -0.3,
+    -0.3,
+    0,
+    0.3,
+    0.3
+   ],
+   "lossesPer": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lostAt": []
+  },
+  "noGrind": {
+   "worn": 0,
+   "fed": 0,
+   "losses": 13,
+   "grinds": 0,
+   "minutes": 72,
+   "end": 51.6,
+   "all": true,
+   "gapPer": [
+    3.9,
+    4,
+    4.3,
+    4.7,
+    4.8,
+    4.8,
+    5.2,
+    5.5,
+    5.7,
+    6.2
+   ],
+   "lossesPer": [
+    0,
+    0.5,
+    0.5,
+    1.5,
+    0,
+    1.5,
+    1.5,
+    2,
+    1,
+    4.5
+   ],
+   "lostAt": [
+    {
+     "id": "c_orrery",
+     "battle": 8,
+     "boss": false,
+     "foe": "Gaiaroki III",
+     "el": "earth",
+     "lv": 45.666666666666664
+    },
+    {
+     "id": "c_cistern",
+     "battle": 6,
+     "boss": false,
+     "foe": "Kairyu III",
+     "el": "water",
+     "lv": 46.333333333333336
+    },
+    {
+     "id": "c_twinhall",
+     "battle": 6,
+     "boss": false,
+     "foe": "Umbrit III",
+     "el": "dark",
+     "lv": 48
+    },
+    {
+     "id": "c_twinhall",
+     "battle": 8,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 48
+    },
+    {
+     "id": "c_chart",
+     "battle": 3,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 48.333333333333336
+    },
+    {
+     "id": "c_chart",
+     "battle": 9,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 49
+    },
+    {
+     "id": "c_bellloft",
+     "battle": 6,
+     "boss": false,
+     "foe": "Aimza III",
+     "el": "resonance",
+     "lv": 49.666666666666664
+    },
+    {
+     "id": "c_bellloft",
+     "battle": 9,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 49.666666666666664
+    },
+    {
+     "id": "c_dome",
+     "battle": 9,
+     "boss": false,
+     "foe": "Aimza III",
+     "el": "resonance",
+     "lv": 50.666666666666664
+    },
+    {
+     "id": "c_threshold",
+     "battle": 6,
+     "boss": false,
+     "foe": "Lumi III",
+     "el": "light",
+     "lv": 51
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 51.333333333333336
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 51.333333333333336
+    },
+    {
+     "id": "c_starfall",
+     "battle": 9,
+     "boss": false,
+     "foe": "Lumifern III",
+     "el": "light",
+     "lv": 45.666666666666664
+    },
+    {
+     "id": "c_cistern",
+     "battle": 3,
+     "boss": false,
+     "foe": "Cannonis III",
+     "el": "water",
+     "lv": 46.666666666666664
+    },
+    {
+     "id": "c_cistern",
+     "battle": 8,
+     "boss": false,
+     "foe": "Aquaflora III",
+     "el": "water",
+     "lv": 47.666666666666664
+    },
+    {
+     "id": "c_twinhall",
+     "battle": 6,
+     "boss": false,
+     "foe": "Umbrit III",
+     "el": "dark",
+     "lv": 48.666666666666664
+    },
+    {
+     "id": "c_chart",
+     "battle": 9,
+     "boss": false,
+     "foe": "Voltar III",
+     "el": "dark",
+     "lv": 49.666666666666664
+    },
+    {
+     "id": "c_bellloft",
+     "battle": 6,
+     "boss": false,
+     "foe": "Aimza III",
+     "el": "resonance",
+     "lv": 50
+    },
+    {
+     "id": "c_bellloft",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Cracked Bell",
+     "el": "resonance",
+     "lv": 50.333333333333336
+    },
+    {
+     "id": "c_dome",
+     "battle": 9,
+     "boss": false,
+     "foe": "Aimza III",
+     "el": "resonance",
+     "lv": 51
+    },
+    {
+     "id": "c_threshold",
+     "battle": 6,
+     "boss": false,
+     "foe": "Lumi III",
+     "el": "light",
+     "lv": 51.666666666666664
+    },
+    {
+     "id": "c_threshold",
+     "battle": 9,
+     "boss": false,
+     "foe": "Umbrit III",
+     "el": "dark",
+     "lv": 52
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 52
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 52
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 52
+    },
+    {
+     "id": "c_threshold",
+     "battle": 10,
+     "boss": true,
+     "foe": "The Two Keys",
+     "el": "light",
+     "lv": 52
+    }
+   ]
+  }
+ }
+}

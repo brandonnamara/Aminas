@@ -1,0 +1,58 @@
+{
+ "geometry": {},
+ "orrery": {
+  "high": {
+   "a0": 0.216,
+   "a1": 0.288,
+   "slow": 1,
+   "re": 0,
+   "extra": null
+  },
+  "bal": {
+   "a0": 0.216,
+   "a1": 0.288,
+   "slow": 1,
+   "re": 0,
+   "extra": null
+  },
+  "saver": {
+   "a0": 0,
+   "a1": 0,
+   "slow": 0,
+   "re": 0,
+   "extra": null
+  },
+  "calm": {
+   "a0": 0,
+   "a1": 0,
+   "slow": 0,
+   "re": 0,
+   "extra": null
+  },
+  "hidden": {
+   "a0": 0.252,
+   "a1": 0.36,
+   "slow": 1,
+   "re": 1,
+   "extra": {
+    "h0": 0.288,
+    "h1": 0.288
+   }
+  },
+  "travel": {
+   "a0": 0.216,
+   "a1": 0,
+   "slow": 1,
+   "re": 0,
+   "extra": {
+    "s0": 0.288,
+    "s1": 0
+   }
+  }
+ },
+ "audit": {},
+ "twoKeys": {
+  "transitionMs": 5648,
+  "transitionCalmMs": 3622
+ }
+}

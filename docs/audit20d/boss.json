@@ -1,0 +1,579 @@
+{
+ "note": "Phase 20D Two Keys audit (tools/p20d-boss.js): rule-level simulation of the full two-stage encounter, 80 fights per scenario; not real gameplay.",
+ "teams": {
+  "balanced": [
+   "lumifern",
+   "cannonis",
+   "emberix"
+  ],
+  "noAdvantage": [
+   "cannonis",
+   "emberix",
+   "gaiaroki"
+  ],
+  "twoLights": [
+   "lumifern",
+   "lumi",
+   "emberix"
+  ],
+  "favourable": [
+   "umbrit",
+   "zeep",
+   "lumifern"
+  ]
+ },
+ "spec": {
+  "hpMult": [
+   0.95,
+   0.95
+  ],
+  "lv": 60,
+  "tier": {
+   "hp": 1.3,
+   "atk": 1.18
+  }
+ },
+ "scenarios": [
+  {
+   "name": "Experienced tactical · fed (59)",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 59,
+   "kind": "tactical",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 9.7,
+    "s2": 7
+   },
+   "entryHp": 0.62,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 73",
+    "≥70%": "100% of 7"
+   },
+   "winMarginHp": 0.4,
+   "charged": 326,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Experienced tactical · rec 57",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 57,
+   "kind": "tactical",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 10.2,
+    "s2": 7.9
+   },
+   "entryHp": 0.59,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 78",
+    "≥70%": "100% of 2"
+   },
+   "winMarginHp": 0.3,
+   "charged": 358,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Experienced tactical · rarely fed (52)",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 52,
+   "kind": "tactical",
+   "gear": "none",
+   "win": 33,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 54,
+   "turns": {
+    "s1": 11.8,
+    "s2": 8
+   },
+   "entryHp": 0.41,
+   "winByEntryHp": {
+    "<40%": "11% of 45",
+    "40–70%": "60% of 35",
+    "≥70%": "—"
+   },
+   "winMarginHp": 0.1,
+   "charged": 394,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: charged move (not guarded)": 51,
+    "Stage 2: attrition after a charged move": 3
+   }
+  },
+  {
+   "name": "Experienced tactical · rarely fed + free gear",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 52,
+   "kind": "tactical",
+   "gear": "free",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 11.2,
+    "s2": 7.8
+   },
+   "entryHp": 0.58,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 79",
+    "≥70%": "100% of 1"
+   },
+   "winMarginHp": 0.36,
+   "charged": 382,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Imperfect tactical · rec 57",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 57,
+   "kind": "imperfect",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 10.6,
+    "s2": 8.4
+   },
+   "entryHp": 0.57,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 78",
+    "≥70%": "100% of 2"
+   },
+   "winMarginHp": 0.25,
+   "charged": 379,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Imperfect tactical · rarely fed (52)",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 52,
+   "kind": "imperfect",
+   "gear": "none",
+   "win": 21,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 63,
+   "turns": {
+    "s1": 12.1,
+    "s2": 7.9
+   },
+   "entryHp": 0.4,
+   "winByEntryHp": {
+    "<40%": "6% of 54",
+    "40–70%": "54% of 26",
+    "≥70%": "—"
+   },
+   "winMarginHp": 0.06,
+   "charged": 406,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: charged move (not guarded)": 58,
+    "Stage 2: attrition after a charged move": 5
+   }
+  },
+  {
+   "name": "Imperfect tactical · 60",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 60,
+   "kind": "imperfect",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 9.3,
+    "s2": 7.3
+   },
+   "entryHp": 0.63,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 69",
+    "≥70%": "100% of 11"
+   },
+   "winMarginHp": 0.41,
+   "charged": 319,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Auto-battle · rec 57",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 57,
+   "kind": "auto",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 10.2,
+    "s2": 7.9
+   },
+   "entryHp": 0.59,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 78",
+    "≥70%": "100% of 2"
+   },
+   "winMarginHp": 0.3,
+   "charged": 358,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Auto-battle · 60",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 60,
+   "kind": "auto",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 8.6,
+    "s2": 7
+   },
+   "entryHp": 0.7,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 39",
+    "≥70%": "100% of 41"
+   },
+   "winMarginHp": 0.48,
+   "charged": 283,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Basic attacks · 60",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 60,
+   "kind": "basic",
+   "gear": "none",
+   "win": 59,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 33,
+   "turns": {
+    "s1": 13.2,
+    "s2": 8.9
+   },
+   "entryHp": 0.42,
+   "winByEntryHp": {
+    "<40%": "0% of 16",
+    "40–70%": "73% of 64",
+    "≥70%": "—"
+   },
+   "winMarginHp": 0.09,
+   "charged": 514,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: charged move (not guarded)": 33
+   }
+  },
+  {
+   "name": "Basic attacks · 60 + best gear",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 60,
+   "kind": "basic",
+   "gear": "best",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 11.3,
+    "s2": 9
+   },
+   "entryHp": 0.58,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 80",
+    "≥70%": "—"
+   },
+   "winMarginHp": 0.33,
+   "charged": 492,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "Highly upgraded tactical · 60 + best gear",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 60,
+   "kind": "tactical",
+   "gear": "best",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 7,
+    "s2": 5
+   },
+   "entryHp": 0.8,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "—",
+    "≥70%": "100% of 80"
+   },
+   "winMarginHp": 0.73,
+   "charged": 252,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "No-advantage trio (water/fire/earth) · tactical 57",
+   "team": "cannonis+emberix+gaiaroki",
+   "lv": 57,
+   "kind": "tactical",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 8.4,
+    "s2": 8.7
+   },
+   "entryHp": 0.67,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 42",
+    "≥70%": "100% of 38"
+   },
+   "winMarginHp": 0.3,
+   "charged": 308,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "No-advantage trio · imperfect 57",
+   "team": "cannonis+emberix+gaiaroki",
+   "lv": 57,
+   "kind": "imperfect",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 9,
+    "s2": 8.7
+   },
+   "entryHp": 0.66,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 57",
+    "≥70%": "100% of 23"
+   },
+   "winMarginHp": 0.3,
+   "charged": 334,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {}
+  },
+  {
+   "name": "No-advantage trio · rarely fed (52) tactical",
+   "team": "cannonis+emberix+gaiaroki",
+   "lv": 52,
+   "kind": "tactical",
+   "gear": "none",
+   "win": 96,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 3,
+   "turns": {
+    "s1": 10.5,
+    "s2": 8.8
+   },
+   "entryHp": 0.6,
+   "winByEntryHp": {
+    "<40%": "0% of 2",
+    "40–70%": "99% of 78",
+    "≥70%": "—"
+   },
+   "winMarginHp": 0.19,
+   "charged": 349,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: attrition after a charged move": 2,
+    "Stage 2: charged move (not guarded)": 1
+   }
+  },
+  {
+   "name": "Two Light members · imperfect 57",
+   "team": "lumifern+lumi+emberix",
+   "lv": 57,
+   "kind": "imperfect",
+   "gear": "none",
+   "win": 95,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 4,
+   "turns": {
+    "s1": 9.7,
+    "s2": 6.5
+   },
+   "entryHp": 0.54,
+   "winByEntryHp": {
+    "<40%": "60% of 5",
+    "40–70%": "97% of 72",
+    "≥70%": "100% of 3"
+   },
+   "winMarginHp": 0.26,
+   "charged": 301,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: charged move (not guarded)": 4
+   }
+  },
+  {
+   "name": "Favourable trio (dark/metal/light) · imperfect 57",
+   "team": "umbrit+zeep+lumifern",
+   "lv": 57,
+   "kind": "imperfect",
+   "gear": "none",
+   "win": 100,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 0,
+   "turns": {
+    "s1": 5.5,
+    "s2": 10.8
+   },
+   "entryHp": 0.88,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "100% of 1",
+    "≥70%": "100% of 79"
+   },
+   "winMarginHp": 0.66,
+   "charged": 336,
+   "unwarned": 0,
+   "guardedShare": 15,
+   "causes": {}
+  },
+  {
+   "name": "Experienced tactical · 55",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 55,
+   "kind": "tactical",
+   "gear": "none",
+   "win": 95,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 4,
+   "turns": {
+    "s1": 11,
+    "s2": 8.1
+   },
+   "entryHp": 0.55,
+   "winByEntryHp": {
+    "<40%": "—",
+    "40–70%": "95% of 79",
+    "≥70%": "100% of 1"
+   },
+   "winMarginHp": 0.24,
+   "charged": 361,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: charged move (not guarded)": 4
+   }
+  },
+  {
+   "name": "Experienced tactical · 54",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 54,
+   "kind": "tactical",
+   "gear": "none",
+   "win": 84,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 13,
+   "turns": {
+    "s1": 10.8,
+    "s2": 8.3
+   },
+   "entryHp": 0.52,
+   "winByEntryHp": {
+    "<40%": "0% of 5",
+    "40–70%": "89% of 74",
+    "≥70%": "100% of 1"
+   },
+   "winMarginHp": 0.21,
+   "charged": 361,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: charged move (not guarded)": 11,
+    "Stage 2: attrition after a charged move": 2
+   }
+  },
+  {
+   "name": "Imperfect tactical · 55",
+   "team": "lumifern+cannonis+emberix",
+   "lv": 55,
+   "kind": "imperfect",
+   "gear": "none",
+   "win": 76,
+   "reachStage2": 100,
+   "lostInStage1": 0,
+   "lostInStage2": 19,
+   "turns": {
+    "s1": 11.4,
+    "s2": 8.9
+   },
+   "entryHp": 0.52,
+   "winByEntryHp": {
+    "<40%": "0% of 2",
+    "40–70%": "78% of 76",
+    "≥70%": "100% of 2"
+   },
+   "winMarginHp": 0.19,
+   "charged": 399,
+   "unwarned": 0,
+   "guardedShare": 0,
+   "causes": {
+    "Stage 2: charged move (not guarded)": 18,
+    "Stage 2: attrition after a charged move": 1
+   }
+  }
+ ]
+}

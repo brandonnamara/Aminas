@@ -101,11 +101,14 @@
       // Phase 17D: advice for a small party (never blocks), and the replay challenges this party would qualify for
       const adv = d && R.partyAdvice ? R.partyAdvice(s, o.dungeon, sel) : null;
       const advHtml = adv ? '<div class="pp-syn pp-adv17' + (adv.hard ? ' hard' : '') + '">' + I(adv.k === 'room' ? 'paw' : 'compass') + ' <span>' + esc(adv.t) + '</span>' + (adv.k === 'recruit' ? ' <button class="btn small ghost" data-act="explore">' + I('compass') + 'Explore</button>' : '') + '</div>' : '';
+      // Phase 20D: a party clearly below the recommendation is told what the save already has to close the gap
+      const lva = d && R.levelAdvice ? R.levelAdvice(s, o.dungeon, sel) : null;
+      const lvHtml = lva ? '<div class="pp-syn pp-adv17 pp-lv20">' + I('compass') + ' <span>' + esc(lva.t) + '</span></div>' : '';
       const chs = d && R.Challenge && R.Challenge.open(s, o.dungeon) && o.from === 0 ? R.Challenge.status(s, o.dungeon) : null;
       const chLine = chs && !chs.all ? '<div class="pp-syn pp-ch17">' + I('star') + ' <span class="muted">Optional challenges:</span> ' + chs.list.map((x) => '<span class="' + (x.done ? 'good' : x.k === 'kindred' && R.Challenge.kindred(s, sel) ? 'good' : 'muted') + '">' + (x.done ? '✓ ' : '') + esc(x.name) + (!x.done && x.k === 'kindred' ? (R.Challenge.kindred(s, sel) ? ' (this party qualifies)' : ' (needs three of one element)') : '') + '</span>').join(' · ') + '</div>' : '';
       const synHtml = o.size <= 3 ? '<div class="pp-syn">' + (syn.length ? syn.map((k) => '<div>' + UI.synChips([k]) + ' <span class="muted">' + esc(D.SYNERGIES[k].desc) + '</span></div>').join('') : '<span class="muted">No team synergy yet. Pair two of one element (Kindred), bring Light with Dark (Twilight Pact), or Fire, Water and Nature together (Elemental Triangle).</span>') + '</div>' : '';
       ov.innerHTML = UI.sheet(esc(o.title),
-        '<div class="party-row' + (o.size > 3 ? ' many' : '') + '">' + slots + '<div class="muted" style="font-size:.8rem;align-self:center">Pick ' + (o.exact ? 'exactly ' : 'up to ') + o.size + '. ' + (o.size <= 3 ? 'The first one fights first. ' : 'They fight in this order. ') + info + '</div></div>' + advHtml + bossHtml + chLine + synHtml + '<div class="grid">' +
+        '<div class="party-row' + (o.size > 3 ? ' many' : '') + '">' + slots + '<div class="muted" style="font-size:.8rem;align-self:center">Pick ' + (o.exact ? 'exactly ' : 'up to ') + o.size + '. ' + (o.size <= 3 ? 'The first one fights first. ' : 'They fight in this order. ') + info + '</div></div>' + advHtml + lvHtml + bossHtml + chLine + synHtml + '<div class="grid">' +
         list.map((a) => { const sp = D.SPECIES[a.sp], on = sel.indexOf(a.uid); return '<div class="card ' + (on >= 0 ? 'sel' : '') + '" data-pp="' + a.uid + '">' + artBox(a.sp) + (on >= 0 ? '<span class="cnt">#' + (on + 1) + '</span>' : '') + '<div class="nm">' + esc(sp.name) + '</div><div>' + chip(sp.el) + '</div><div class="lvl">Lv ' + a.lv + '</div></div>'; }).join('') + '</div>',
         '<button class="btn ghost" data-act="close">Back</button><button class="btn gold ' + (sel.length >= need ? '' : 'off') + '" id="pp-go">' + esc(o.go) + '</button>', 'wide');
       ov.querySelectorAll('[data-pp]').forEach((c) => (c.onclick = () => { Au.play('tap'); const u = +c.dataset.pp, i = sel.indexOf(u); if (i >= 0) sel.splice(i, 1); else if (sel.length < o.size) sel.push(u); draw(); }));
@@ -271,15 +274,24 @@
     const staged = e0.stages > 1, encT = staged && U.enc && U.enc.spec && U.enc.spec.title;
     bLog(ctx.intro || (staged ? (encT ? encT + ': ' : '') + e0.name + ' stands before the door.' : e0.name !== D.SPECIES[e0.sp].name ? (/^The /.test(e0.name) ? '' : 'The ') + e0.name + (b.foes.length > 1 ? ' leads the other team!' : ' rises!') : 'A wild ' + e0.name + ' appears!'));
     bRender();
-    Promise.all([mountStage(U), sleep(700)]).then(() => { if (UI.B !== U || U.dead) return; U.busy = false; bRender(); if (isl) setTele({ t: 'intro' }); if (boss && bin && bin.isConnected && U.stage && U.stage.intro) { U.stage.intro(); if (U.stage.introOn && U.stage.introOn() && U.introLater) U.introLater(1700); } });
+    Promise.all([mountStage(U), sleep(700)]).then(() => { if (UI.B !== U || U.dead) return; U.busy = false; bRender(); if (isl) setTele({ t: 'intro' }); if (e0.stages > 1) stageBanner(e0, true); if (boss && bin && bin.isConnected && U.stage && U.stage.intro) { U.stage.intro(); if (U.stage.introOn && U.stage.introOn() && U.introLater) U.introLater(1700); } });
   };
   /* Phase 20C: a staged boss's next stage. A banner names it (Stage II · The Shadow Key), the arena's light turns from the
      Light Keeper's gold to the Shadow Keeper's violet, the music darkens, the new shape stands at boss scale and the
      boss camera plays again. With Reduce Motion the banner is brief and the camera does not move. */
+  // Phase 20D: each stage of a staged boss opens with the same banner, so both Keys arrive with equal weight
+  function stageBanner(f, first) {
+    const bt = $('#battle'); if (!bt) return; const R_ = ['', 'I', 'II', 'III', 'IV'];
+    bt.querySelectorAll('.b-stage').forEach((x) => x.remove());
+    const bn = document.createElement('div'); bn.className = 'b-stage ' + (f.keeper || '') + (first ? ' first' : ''); bn.setAttribute('role', 'status');
+    bn.innerHTML = '<small>Stage ' + (R_[f.stage] || f.stage) + ' of ' + (R_[f.stages] || f.stages) + '</small><b>' + esc(f.name) + '</b>'; bt.appendChild(bn);
+    // the opening banner gives way as soon as the player acts, so it never sits over the first move
+    if (first) bt.addEventListener('click', () => bn.remove(), { once: true, capture: true });
+    setTimeout(() => { bn.classList.add('out'); setTimeout(() => bn.remove(), 400); }, calmNow() ? 900 : 1700);
+  }
   async function stageIn(U, f, stg) {
-    const roman = ['', 'I', 'II', 'III', 'IV'][f.stage] || String(f.stage), bt = $('#battle');
     const line = f.keeper === 'shadow' ? 'The Light Key fades into the door. The Shadow Key steps through, already gathering itself.' : f.name + ' steps forward.';
-    if (bt) { const bn = document.createElement('div'); bn.className = 'b-stage ' + (f.keeper || ''); bn.setAttribute('role', 'status'); bn.innerHTML = '<small>Stage ' + roman + ' of ' + ['', 'I', 'II', 'III', 'IV'][f.stages] + '</small><b>' + esc(f.name) + '</b>'; bt.appendChild(bn); setTimeout(() => { bn.classList.add('out'); setTimeout(() => bn.remove(), 400); }, calmNow() ? 900 : 1700); }
+    stageBanner(f, false);
     Au.play('keyturn'); if (Au.setMode) Au.setMode(f.keeper === 'shadow' ? 'finale2' : 'finale');
     if (stg.is3d) { if (stg.setKeeper && f.keeper) stg.setKeeper(f.keeper); const p = stg.swap('e', f.sp, { scale: f.scale, boss: true }); await Promise.race([p || Promise.resolve(), sleep(700)]); if (stg.intro && !calmNow()) { const q = stg.intro(); await Promise.race([q || Promise.resolve(), sleep(1700)]); } }
     bLog(line); bRender(); await sleep(calmNow() ? 500 : 900);
@@ -587,7 +599,7 @@
         case 'needSwitch': bLog('Choose your next Amina.'); break;
         case 'end': { const w = e.result === 'win' ? 'p' : stg.is3d && U.b.enemy && U.b.enemy.hp > 0 ? 'e' : null; if (w) { stg.victory(w); if (Au.hasVoice && Au.hasVoice(spOf(w))) Au.monster(spOf(w), 'victory', { delay: 0.15 }); }
           // Phase 20C: The Two Keys' victory: the door goes still (a banner and the campaign's last fanfare)
-          if (e.result === 'win' && U.b.enemy && U.b.enemy.stages > 1) { const bt = $('#battle'); if (bt) { const bn = document.createElement('div'); bn.className = 'b-stage done'; bn.setAttribute('role', 'status'); bn.innerHTML = '<small>The Threshold</small><b>The door is still</b>'; bt.appendChild(bn); } Au.play('finalwin'); await sleep(calmNow() ? 700 : 1600); }
+          if (e.result === 'win' && U.b.enemy && U.b.enemy.stages > 1) { if (stg.is3d && stg.setKeeper) stg.setKeeper('door'); /* Phase 20D: both Keepers' light at once */ const bt = $('#battle'); if (bt) { const bn = document.createElement('div'); bn.className = 'b-stage done'; bn.setAttribute('role', 'status'); bn.innerHTML = '<small>The Threshold</small><b>The door is still</b>'; bt.appendChild(bn); } Au.play('finalwin'); await sleep(calmNow() ? 700 : 1600); }
           break; }
       }
     }

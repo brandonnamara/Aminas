@@ -47,8 +47,9 @@
     return UI.modal(UI.sheet(I('crown') + ' Main story complete', body, '<button class="btn gold" data-act="close">Continue</button>', 'narrow c20-done-sheet'), { onClose: () => { if (!opts || !opts.replay) { const c = st().c20; if (c) delete c.celebrate; S.save && S.save(); } } });
   };
   const celebrateLater = () => setTimeout(() => {
-    const s = st(); if (!s || !s.c20 || !s.c20.celebrate || UI.screen !== 'island') return;
-    if (UI.sceneBox || UI.modalOpen() || document.querySelector('.dlg') || (s.story && s.story.pendingScene)) { celebrateLater(); return; }
+    const s = st(); if (!s || !s.c20 || !s.c20.celebrate) return;
+    // Phase 20D: still leaving the battle (or in another screen): wait rather than give up, or the card can be lost
+    if (UI.screen !== 'island' || UI.sceneBox || UI.modalOpen() || document.querySelector('.dlg') || (s.story && s.story.pendingScene)) { celebrateLater(); return; }
     UI.c20Complete();
   }, 900);
   const show0 = UI.showIsland;

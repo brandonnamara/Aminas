@@ -210,9 +210,16 @@ X.c_observatory = (m, look) => {
   [[7, 9, -2], [-2, 9, 7], [7, 21, -2], [-2, 21, 7]].forEach(([x, y, z]) => { if (x > 0) { m.box(x, y, z - 1, x + 1, y + 3, z + 2, '#2a2850'); m.put(x + 1, y + 1, z, LENS[0]); } else { m.box(x - 1, y, z, x + 2, y + 3, z + 1, '#2a2850'); m.put(x, y + 1, z + 1, LENS[0]); } });
   // the Threshold's door at the foot of the tower, on the south face: dark slate leaves with a seam
   const lit = look === 1 || look === true, done = look === 2;
-  m.box(-5, 4, 6, 1, 13, 8, SLATED); m.box(-6, 4, 7, -5, 14, 9, BRASS); m.box(1, 4, 7, 2, 14, 9, BRASS); m.box(-6, 13, 7, 2, 15, 9, BRASS);
-  if (done) m.box(-4, 4, 8, 0, 12, 9, '#1e1c3a'); else for (let y = 5; y < 12; y++) m.put(-2, y, 8, lit ? VIOLET[y % 3] : '#2e2c58', lit);
+  // Phase 20D: the two leaves are the two Keepers' colours, a pale moonstone leaf and a dark slate one, with the crack
+  // between them; once the door is mended the leaves meet with no seam (as the ending says). A gold lamp on the pale side, a violet
+  // one on the dark side, so the door reads as Light and Shadow from across the island.
+  m.box(-5, 4, 6, -2, 13, 8, MOON[2]); m.box(-2, 4, 6, 1, 13, 8, SLATED); m.box(-6, 4, 7, -5, 14, 9, BRASS); m.box(1, 4, 7, 2, 14, 9, BRASS); m.box(-6, 13, 7, 2, 15, 9, BRASS);
+  for (let y = 5; y < 12; y++) { m.put(-4, y, 8, MOOND[y % 3]); m.put(0, y, 8, SLATE[y % 3]); }
+  if (done) for (let y = 4; y < 13; y++) m.put(-2, y, 8, y < 8 ? SLATED[0] : MOON[2]); /* mended: no seam (the ending) */ else for (let y = 5; y < 12; y++) m.put(-2, y, 8, lit ? VIOLET[y % 3] : '#2e2c58', lit);
+  m.put(-7, 10, 8, GOLD[1], true); m.put(-7, 9, 8, BRASSD[0]); m.put(3, 10, 8, VIOLET[1], true); m.put(3, 9, 8, BRASSD[0]);
   if (lit || done) m.glow(-3, 15, 8, -1, 16, 9, done ? GOLD[1] : VIOLET[1]);
+  // Phase 20D: amethyst crystal clusters at the terrace corners (inside the observatory's own footprint)
+  [[-W + 2, -W + 2], [W - 3, -W + 2], [-W + 2, W - 6]].forEach(([x, z], i) => { const h = 3 + (i % 2); for (let k = 0; k < 3; k++) { const ox = x + (k === 1 ? 1 : 0), oz = z + (k === 2 ? 1 : 0), hh = h - (k ? 1 : 0); for (let y = 0; y < hh; y++) m.put(ox, 4 + y, oz, y === hh - 1 ? VIOLET[1] : VIOLET[(y + k) % 3], y === hh - 1); } });
   // the terrace: a desk of charts and a chair pushed back, a caliper on a stand, a small armillary
   m.box(9, 4, -12, 14, 7, -9, '#8a6a4a'); m.box(9, 7, -12, 14, 8, -9, PAPER); m.put(13, 8, -11, '#2a2850');
   m.box(11, 4, -7, 13, 6, -5, '#8a6a4a'); m.box(11, 6, -5, 13, 9, -4, '#8a6a4a');                                                // the chair, turned away

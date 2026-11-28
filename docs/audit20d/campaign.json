@@ -1,0 +1,929 @@
+{
+ "note": "Phase 20D whole-campaign simulation (tools/p20d-campaign.js). Rule-level; scripted agent; not real gameplay.",
+ "seeds": [
+  11,
+  22
+ ],
+ "runs": {
+  "lumifern/rarelyFed": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 449,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 22,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 24,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 22,
+     "end": 34.7,
+     "cap": 50,
+     "losses": 0.5,
+     "grinds": 0,
+     "minutes": 54,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5
+     ]
+    },
+    "obsidian": {
+     "arrive": 34.7,
+     "end": 44.1,
+     "cap": 60,
+     "losses": 6,
+     "grinds": 0.5,
+     "minutes": 68.5,
+     "worn": 0,
+     "lossesPer": [
+      1,
+      0.5,
+      0,
+      1,
+      0.5,
+      0,
+      1.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "celestial": {
+     "arrive": 44.1,
+     "end": 53.4,
+     "cap": 60,
+     "losses": 9.5,
+     "grinds": 3,
+     "minutes": 84,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0.5,
+      0.5,
+      1.5,
+      0.5,
+      1.5,
+      2,
+      1,
+      0.5,
+      1.5
+     ]
+    }
+   }
+  },
+  "lumifern/rarelyFedGear": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 400,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 22,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 22.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 22,
+     "end": 36,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 46.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 36,
+     "end": 46,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 54,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 46,
+     "end": 54.7,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 55.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "lumifern/fedRegularly": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 400,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 25,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 19.5,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 25,
+     "end": 39.3,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 46,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 39.3,
+     "end": 50.7,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 50,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 50.7,
+     "end": 60,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 49.5,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "lumifern/upgraded": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 490,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 30,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 26,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 30,
+     "end": 40.3,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 37,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 40.3,
+     "end": 51,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 47,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 51,
+     "end": 60,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 35,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "lumifern/completionist": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 800,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 25,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 18,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 25,
+     "end": 46,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 93,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 46,
+     "end": 58,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 118.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 58,
+     "end": 60,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 34.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "umbrit/rarelyFed": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 401.5,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 22,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 22,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 22,
+     "end": 35.1,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 52,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 35.1,
+     "end": 44.7,
+     "cap": 60,
+     "losses": 0.5,
+     "grinds": 0,
+     "minutes": 59.5,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 44.7,
+     "end": 52.7,
+     "cap": 60,
+     "losses": 1,
+     "grinds": 0,
+     "minutes": 60,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      0,
+      0,
+      0,
+      0.5
+     ]
+    }
+   }
+  },
+  "umbrit/rarelyFedGear": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 400,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 22,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 20,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 22,
+     "end": 36.7,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 45.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 36.7,
+     "end": 47.5,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 51.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 47.5,
+     "end": 56.3,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 46.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "umbrit/fedRegularly": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 400,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 25,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 17.5,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 25,
+     "end": 39.7,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 44.5,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 39.7,
+     "end": 50.7,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 50,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 50.7,
+     "end": 60,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 45,
+     "worn": 0,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "umbrit/upgraded": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 490,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 30,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 24,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 30,
+     "end": 40.7,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 34,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 40.7,
+     "end": 51.3,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 45.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 51.3,
+     "end": 60,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 32.5,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "umbrit/completionist": {
+   "all40": true,
+   "complete": true,
+   "emblem": true,
+   "battles": 800,
+   "islands": {
+    "starter": {
+     "arrive": 3,
+     "end": 25,
+     "cap": 40,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 16,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "verdant": {
+     "arrive": 25,
+     "end": 46,
+     "cap": 50,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 84,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "obsidian": {
+     "arrive": 46,
+     "end": 58,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 106,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "celestial": {
+     "arrive": 58,
+     "end": 60,
+     "cap": 60,
+     "losses": 0,
+     "grinds": 0,
+     "minutes": 30,
+     "worn": 9,
+     "lossesPer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

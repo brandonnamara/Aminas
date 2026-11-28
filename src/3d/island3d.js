@@ -118,10 +118,20 @@ export const ISLAND_PAL = {
     path: ['#f6e6b6', '#ecdaa8', '#fcefc6', '#e2ce9c'], pathStone: ['#e0d8f4', '#d4ccec'], sand: ['#e0daf8', '#d6d0f2', '#eae6fc'],
     dirt: ['#a8a0d6', '#9c94cc', '#b2aade'], clay: ['#c6bce8', '#bab0e0', '#d0c8ee'], stone: ['#dcd6f4', '#d0c8ee', '#e8e4fb', '#c6bfea'], stoneDark: ['#8a84b8', '#7e78ac'],
     moss: ['#b8c8ff', '#a8baf6', '#c4d2ff'], pine: ['#a6b8f6', '#b8c8ff', '#9fb2f2'], plaza: ['#f4f0ff', '#e8e4fb'], leaf: ['#b8c8ff', '#a6b8f6'], leafDark: ['#9fb2f2', '#8ea2e6'], rock: ['#dcd6f4', '#d0c8ee', '#e8e4fb'], rockDark: ['#a8a0d6'],
-    deep: ['#6a66a8', '#5d5a9a', '#7672b4'], deepLow: ['#4a4788', '#423f7a', '#524f92'], flowers: ['#fff6c0', '#ffd0f4', '#ffffff', '#c8f4ff', '#ffe08a'],
+    deep: ['#6a66a8', '#5d5a9a', '#7672b4'], deepLow: ['#4a4788', '#423f7a', '#524f92'],
+    // Phase 20D: star-shard flowers in the island's own amethyst and gold (the 20B whites read as noise on periwinkle)
+    flowers: ['#e6dcff', '#ffe9a8', '#c9b8ff', '#fff3cf', '#b6a4f4'],
     water: '#bfe4ff',
+    // Phase 20D: Light and Shadow across the ground. From the usual camera the surface warms toward pale gold on the
+    // left (the lake side) and cools toward dusk violet on the right, meeting softly at the observatory in the middle.
+    // Colour only, on the top three voxels of each column: no geometry, material or cost.
+    tint: (col, nx, nz) => { const s = (nz - nx) * 0.5 + 0.5, k = Math.max(-1, Math.min(1, (s - 0.5) * 2.4)); if (Math.abs(k) < 0.06) return col;
+      return k > 0 ? mixHex(col, '#ffe09a', 0.46 * k) : mixHex(col, '#584aa4', 0.42 * -k); },
+    // Phase 20D: a calmer ground (moonstone reads best with fewer tufts and flecks); also fewer instances to draw
+    detailScale: 0.55,
   },
 };
+function mixHex(a, b, t) { if (typeof a !== 'string' || a[0] !== '#') return a; const p = (h, i) => parseInt(h.slice(i, i + 2), 16), r = (i) => Math.round(p(a, i) + (p(b, i) - p(a, i)) * t).toString(16).padStart(2, '0'); return '#' + r(1) + r(3) + r(5); }
 export function withIslandPal(iid, fn) {
   const o = ISLAND_PAL[iid]; if (!o) return fn();
   const keep = {}; Object.keys(o).forEach((k) => { keep[k] = PAL[k]; PAL[k] = o[k]; });
@@ -193,6 +203,7 @@ export function buildTerrain(cols, avoid) { // exported for Hide and Seek (src/3
         if (y > -9 && edge && vnoise(X * 0.4 + y * 0.2, Z * 0.4, 13) > 0.72) col = pick(PAL.moss, h);
       }
       if (vine && d >= 1 && d <= vineLen) col = pick(vineCol, h);
+      if (PAL.tint && d <= 2) col = PAL.tint(col, (X / V - minX) / Math.max(1, maxX - minX), (Z / V - minZ) / Math.max(1, maxZ - minZ)); // Phase 20D (the Celestial Crown only)
       g.set(X, y, Z, col);
     }
     if (kind === 'water') water.push([X, Z]);
@@ -298,7 +309,7 @@ export function createIsland() {
   const matSway = new THREE.MeshLambertMaterial({ vertexColors: true });
   matSway.onBeforeCompile = (sh) => { sh.uniforms.uTime = uni.uTime; sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph = instanceMatrix[3].x * 1.7 + instanceMatrix[3].z * 2.3;\n#else\nfloat ph = 0.0;\n#endif\nfloat k = max(0.0, position.y - 0.6) * 0.035;\ntransformed.x += sin(uTime * 1.3 + ph) * k;\ntransformed.z += cos(uTime * 1.1 + ph) * k * 0.6;'); };
   let state = { iid: null, key: null, built: false, view: null, dirty: true, shadowDirty: true, things: new Map(), sig: '' };
-  let terr = null, waterMesh = null, detail = null, motes = null, sparks = null, clouds = [], spinners = []; /* Phase 20C: spinners: slow turning parts (the Orrery Wheel) */ let curIid = null; // Phase 18C: the island whose ground is built (its colours, ISLAND_PAL)
+  let terr = null, waterMesh = null, detail = null, motes = null, sparks = null, clouds = [], spinners = [], reMeasure = null; /* Phase 20C: spinners: slow turning parts (the Orrery Wheel); 20D: reMeasure (see the render loop) */ let curIid = null; // Phase 18C: the island whose ground is built (its colours, ISLAND_PAL)
   const disposables = [];
 
   const cost = { terrainMs: 0, syncMs: 0 };
@@ -508,7 +519,7 @@ export function createIsland() {
   let detailArgs = null, detailDens = null;
   function buildDetail(occupied, trees) { return withIslandPal(curIid, () => buildDetail0(occupied, trees)); }
   function buildDetail0(occupied, trees) {
-    detailArgs = [occupied, trees]; const dens = tier().detail == null ? 1 : tier().detail; detailDens = dens;
+    detailArgs = [occupied, trees]; const tierDens = tier().detail == null ? 1 : tier().detail, dens = tierDens * (PAL.detailScale || 1); detailDens = tierDens; // the tier's density (compared on each draw), not the island-scaled one
     if (detail) { groups.things.remove(detail); detail.dispose(); detail.geometry.dispose(); detail.material.dispose(); detail = null; }
     if (!terr) return;
     const list = [], tip = PAL.grass[4];
@@ -665,6 +676,12 @@ export function createIsland() {
   // slow: set when the device cannot keep the ambient tick (frames arriving under ~8 per second while animating, e.g.
   // no GPU and WebGL falling back to software). The island then only redraws when something changes.
   let lastMoveDraw = 0, raf = 0, last = 0, t0 = performance.now(), frames = 0, drawMs = 0, slow = false, prev = 0, gaps = [];
+  // Phase 20D: the slow verdict is re-measured (never switched off) when the page comes back from the background, the
+  // usual moment a phone's conditions change (cooled down, unplugged, another app closed). A device that is still slow
+  // trips it again within six frames. It is not re-measured on island travel: there it would make what the GPU holds
+  // depend on frame timing, which the round-trip checks of 19B and 20B (correctly) refuse.
+  const remeasure = reMeasure = () => { if (slow && window.console) console.info('Voxel island: re-measuring ambient frame rate'); slow = false; gaps = []; prev = 0; };
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden) remeasure(); });
   function kick() { if (!raf) raf = requestAnimationFrame(loop); if (!occ.timer && occ.fn) occ.timer = setTimeout(pollOcc, 60); } // the occlusion poll stops while the island is away and restarts here
   // Phase 7 performance fix: a callback that drew nothing is light, so the interval to the next one is set by the
   // browser and screen; it tells Perf what frame rate the page can get (see Perf.noteFrame)
