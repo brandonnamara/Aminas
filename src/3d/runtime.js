@@ -254,26 +254,68 @@ const HUE = { rainbow: (x) => x % 1, forge: (x) => 0.015 + 0.1 * (0.5 + 0.5 * Ma
   // Phase 20C: The Two Keys: gold while the Light Key stands, violet once the Shadow Key steps through
   light: (x) => 0.11 + 0.04 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), shadow: (x) => 0.74 + 0.05 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
   // Phase 20D: when the door goes still, the aura swings slowly between the two Keepers' colours
-  door: (x) => 0.11 + 0.63 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)) };
+  door: (x) => 0.11 + 0.63 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
+  // Phase 21A: Starlight auras (worn by the player's Amina): celestial gold ↔ sky cyan, solar gold, lunar silver-lavender, the void's violet
+  celestial: (x) => 0.13 + 0.37 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), solar: (x) => 0.09 + 0.05 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
+  lunar: (x) => 0.7 + 0.06 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), void: (x) => 0.76 + 0.04 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)) };
+// Phase 21A: lightness and saturation per Starlight aura (the lunar aura is pale, the void dark)
+const AURA_SL = { lunar: [0.35, 0.8], void: [0.5, 0.28], solar: [0.95, 0.62], celestial: [0.8, 0.66] };
 // Phase 20C: the size a foe stands at (bosses larger; spec.scale sets how much, capped so faces stay in frame)
 const foeScale = (o) => (o && o.scale ? Math.min(2.1, 1.3 * Math.max(1, o.scale)) : o && o.boss ? 1.65 : 1.3);
-function pixelAura(scene, at, scale, prismatic, hue) {
-  const H = HUE[hue] || HUE.rainbow;
-  const n = calm() ? 8 : 22, geo = new THREE.BoxGeometry(0.06, 0.06, 0.06), mat = new THREE.MeshBasicMaterial({ color: prismatic ? '#ffffff' : '#ffe9a0', transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending });
+// Phase 21A: o (optional) for a worn Starlight aura: o.n motes, o.dark (normal blending, so a dark colour shows), o.op,
+// and every mote coloured from the palette (a worn aura is never the plain boss gold)
+function pixelAura(scene, at, scale, prismatic, hue, o) {
+  o = o || {}; const H = HUE[hue] || HUE.rainbow, SLp = AURA_SL[hue] || [0.85, 0.65], tint = prismatic || !!o.worn;
+  const n = o.n || (calm() ? 8 : 22), geo = new THREE.BoxGeometry(0.06, 0.06, 0.06), mat = new THREE.MeshBasicMaterial({ color: tint ? '#ffffff' : '#ffe9a0', transparent: true, opacity: o.op || 0.9, depthWrite: false, blending: o.dark ? THREE.NormalBlending : THREE.AdditiveBlending });
   const mesh = new THREE.InstancedMesh(geo, mat, n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
   const seed = Array.from({ length: n }, (_, i) => ({ a: (i / n) * Math.PI * 2, h: Math.random(), r: 0.55 + Math.random() * 0.5, sp: 0.25 + Math.random() * 0.3 }));
-  if (prismatic) for (let i = 0; i < n; i++) mesh.setColorAt(i, col.setHSL(H(i / n), 0.85, 0.65));
-  scene.add(mesh);
+  if (tint) for (let i = 0; i < n; i++) mesh.setColorAt(i, col.setHSL(H(i / n), SLp[0], SLp[1]));
+  mesh.name = o.worn ? 'aura:worn' : 'aura'; scene.add(mesh);
   return {
     update(t, dt) {
       for (let i = 0; i < n; i++) { const s = seed[i]; s.h += (dt || 0.016) * s.sp; if (s.h > 1) s.h -= 1; const a = s.a + t * 0.6;
         v.set(at.x + Math.cos(a) * s.r * scale * 0.7, 0.15 + s.h * 1.9 * scale / 1.3, at.z + Math.sin(a) * s.r * scale * 0.5); m.compose(v, q, one.setScalar(1 - s.h * 0.6)); mesh.setMatrixAt(i, m);
-        if (prismatic) mesh.setColorAt(i, col.setHSL(H(i / n + t * 0.1), 0.85, 0.65)); }
-      mesh.instanceMatrix.needsUpdate = true; if (prismatic && mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+        if (tint) mesh.setColorAt(i, col.setHSL(H(i / n + t * 0.1), SLp[0], SLp[1])); }
+      mesh.instanceMatrix.needsUpdate = true; if (tint && mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     },
     dispose() { scene.remove(mesh); geo.dispose(); mat.dispose(); mesh.dispose(); },
   };
 }
+
+/* ------------------------------------------------------------------ Phase 21A: Starlight cosmetics */
+// A colour appearance changes an actor's own copy of its colours: neutral voxels (low saturation: whites, greys,
+// creams) move towards the appearance's colour, and every colour may be lifted or deepened without moving its hue, so the
+// element still reads. Geometry with vertex colours gets its own colour attribute (the shape and every other buffer stay
+// shared with the template); a textured model gets a gentle material tint instead. Undone by restoring the shared
+// geometry; the copies are released at once.
+const hsl0 = {}, cTmp = new THREE.Color(), cTo = new THREE.Color();
+function applyHue(act, look) {
+  clearHue(act); if (!look) return;
+  act._hue = []; const to = look.neutral ? cTo.set(look.neutral) : null;
+  act.root.traverse((m) => { if (!m.isMesh || m.name === 'hull' || !m.geometry || !m.geometry.attributes) return; const a = m.geometry.attributes.color;
+    if (a) { const g = m.geometry.clone(), ca = g.attributes.color;
+      for (let i = 0; i < ca.count; i++) { cTmp.fromBufferAttribute(ca, i); cTmp.getHSL(hsl0);
+        if (to && (hsl0.s < 0.22 || hsl0.l > 0.86)) { const l = hsl0.l; cTmp.lerp(to, look.mix || 0.5); cTmp.getHSL(hsl0); hsl0.l = l * 0.6 + hsl0.l * 0.4; }
+        cTmp.setHSL(hsl0.h, Math.max(0, Math.min(1, hsl0.s + (look.s || 0))), Math.max(0.02, Math.min(0.97, hsl0.l + (look.l || 0)))); ca.setXYZ(i, cTmp.r, cTmp.g, cTmp.b); }
+      ca.needsUpdate = true; act._hue.push({ m, g0: m.geometry, g }); m.geometry = g; }
+    else if (m.material && m.material.color) { const c0 = m.material.color.clone(); if (to) m.material.color.lerp(to, (look.mix || 0.5) * 0.25); m.material.color.multiplyScalar(1 + (look.l || 0) * 1.5); act._hue.push({ m, c0 }); } });
+  if (look.glow) act.mats.forEach((mt) => { if (mt.emissive) { if (!mt.userData.e00) mt.userData.e00 = [mt.emissive.clone(), mt.emissiveIntensity]; mt.emissive.set(look.glow); mt.emissiveIntensity = Math.max(mt.emissiveIntensity, look.gi || 0.08); mt.userData.e0 = [mt.emissive.clone(), mt.emissiveIntensity]; } });
+}
+function clearHue(act) {
+  if (!act || !act._hue) return;
+  act._hue.forEach((h) => { if (h.g) { h.m.geometry = h.g0; h.g.dispose(); } else if (h.c0) h.m.material.color.copy(h.c0); });
+  act.mats.forEach((mt) => { if (mt.userData.e00) { mt.emissive.copy(mt.userData.e00[0]); mt.emissiveIntensity = mt.userData.e00[1]; mt.userData.e0 = mt.userData.e00.slice(); delete mt.userData.e00; } });
+  act._hue = null;
+}
+// the worn aura: smaller and fainter than a boss's, so it never competes with targeting marks or move effects;
+// still with Reduce Motion (placed once), fewer motes in Battery saver
+function wornAura(scene, at, look, scale) {
+  if (!look) return null; const Pf = Perf(), sv = !!(Pf && Pf.saver());
+  const au = pixelAura(scene, at, scale, !!look.prismatic, look.hue, { worn: true, dark: !!look.dark, n: sv || calm() ? 8 : 14, op: look.dark ? 0.85 : 0.75 });
+  let placed = false, ticks = 0; const n = sv || calm() ? 8 : 14;
+  return { n, ticks: () => ticks, update(t, dt) { if (calm()) { if (!placed) { au.update(1.3, 0); placed = true; } return; } placed = false; ticks++; au.update(t, dt); }, dispose() { au.dispose(); } };
+}
+export { applyHue, clearHue };
 
 /* ------------------------------------------------------------------ battle stage */
 // createBattle(container, { dungeon, player: spId, enemy: spId, boss }) -> controller used by ui2.js
@@ -306,6 +348,9 @@ export async function createBattle(container, o) {
   dome.position.copy(E.pos); scene.add(dome); let barrier = false;
   // Dev 8 living pixel: a boss sheds small glowing cubes that rise around it (prismatic for the Island Boss)
   const aura = o.boss ? pixelAura(scene, E.pos, eScale, !!o.prismatic, o.halo) : null;
+  // Phase 21A: the player's Amina may wear a Starlight aura and a colour appearance (o.pCos: { aura, hue } looks)
+  let pAura = null; const pCos = (act, cos) => { if (pAura) { pAura.dispose(); pAura = null; } if (cos && cos.aura) pAura = wornAura(scene, P.pos, cos.aura, 1.0); applyHue(act, cos && cos.hue); };
+  pCos(pa, o.pCos);
   let HH = HUE[o.halo] || HUE.rainbow; // Phase 19D: the Island Boss halo's palette (Phase 20C: changes with the Keeper)
   // Phase 20C: the final arena's two lightings. The key and rim lights ease from the Light Keeper's gold to the Shadow
   // Keeper's violet over about a second (at once with Reduce Motion); nothing is created, only colours change.
@@ -349,7 +394,7 @@ export async function createBattle(container, o) {
       for (let i = timeline.length - 1; i >= 0; i--) if (timeline[i].t <= clockT) { const ev = timeline[i]; timeline.splice(i, 1); try { ev.fn(); } catch (e) { /* an effect never stops a battle */ } }
       const still = calm(), hold = fx.frozen > 0 ? 0 : dt;   // a super-effective hit freezes the fighters for a beat
       for (let i = ticks.length - 1; i >= 0; i--) { let keep = false; try { keep = ticks[i](dt) !== false; } catch (e) { keep = false; } if (!keep) ticks.splice(i, 1); }
-      slots.p.update(hold); slots.e.update(hold); arena.update(t, dt); bursts.update(dt); fx.update(dt); marks.update(dt, t, still); if (aura) aura.update(t, dt);
+      slots.p.update(hold); slots.e.update(hold); arena.update(t, dt); bursts.update(dt); fx.update(dt); marks.update(dt, t, still); if (aura) aura.update(t, dt); if (pAura) pAura.update(t, dt);
       ring.material.opacity = telegraph ? 0.45 + Math.sin(t * 8) * 0.3 : Math.max(0, ring.material.opacity - dt * 2);
       if (bossRune) bossRune.rotation.z += dt * 0.25;
       if (lightTo.k && lightTo.t < 1) { lightTo.t = Math.min(1, lightTo.t + dt / 1.1); const L = KEEPER_LIGHT[lightTo.k], ls = lights.children; ['hemi', 'key', 'rim'].forEach((n, i) => { const li = ls[i]; if (li && li.color && lightFrom[n]) li.color.copy(lightFrom[n]).lerp(lightTgt[n], lightTo.t); }); }
@@ -443,7 +488,8 @@ export async function createBattle(container, o) {
     },
     // Phase 20C: the incoming foe keeps its own size (a boss stage stands at boss scale, as the first did)
     async swap(who, spId, so) {
-      boost(); const old = slots[who]; const n = await actor(spId); const sc = who === 'e' ? foeScale(so || {}) : 1.25; place(who, n, sc); slots[who] = n; marks.resize(who, sc); old.dispose(); n.play('move');
+      boost(); const old = slots[who]; const n = await actor(spId); const sc = who === 'e' ? foeScale(so || {}) : 1.25; place(who, n, sc); slots[who] = n; marks.resize(who, sc); clearHue(old); old.dispose(); n.play('move');
+      if (who === 'p') pCos(n, so && so.cos); // Phase 21A: each Amina brings its own cosmetics
       fx.burst(head(who), ['#ffffff', elCol(elOf(who))], 10, { speed: 1.2, life: 0.5, size: 0.06 }); note('swap:' + who); applyFocus();
     },
     // Phase 20C: The Two Keys: the arena's light and the halo follow the Keeper on stage
@@ -451,6 +497,7 @@ export async function createBattle(container, o) {
       ['hemi', 'key', 'rim'].forEach((n, i) => { const li = ls[i]; if (li && li.color) { lightFrom[n] = li.color.clone(); lightTgt[n] = new THREE.Color(L[n]); } });
       lightTo.k = k; lightTo.t = calm() ? 1 : 0; if (calm()) ['hemi', 'key', 'rim'].forEach((n, i) => { const li = ls[i]; if (li && li.color) li.color.set(L[n]); }); note('keeper:' + k); },
     keeper() { return lightTo.k; },
+    cosmetics() { return { aura: !!pAura, motes: pAura ? pAura.n : 0, ticks: pAura ? pAura.ticks() : 0, hue: !!(slots.p && slots.p._hue && slots.p._hue.length), cloned: slots.p && slots.p._hue ? slots.p._hue.filter((h) => h.g).length : 0 }; }, // Phase 21A (tests)
     setTelegraph(on) { telegraph = !!on; },
     setBarrier(on) { barrier = !!on; },
     setElement(el) { fx.burst(head('e'), [elCol(el), '#ffffff'], 14, { speed: 1.4, life: 0.7, size: 0.06 }); },
@@ -459,11 +506,11 @@ export async function createBattle(container, o) {
     dispose() {
       if (active === view) { active = null; stop(); } if (renderer && renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
       timeline.length = 0; ticks.length = 0; owned.forEach((f) => { try { f(); } catch (e) { /* already gone */ } }); owned.length = 0;
-      slots.p.dispose(); slots.e.dispose(); bursts.dispose(); fx.dispose(); marks.dispose(); arena.dispose(); scene.remove(lights); ring.geometry.dispose(); ring.material.dispose();
+      clearHue(slots.p); slots.p.dispose(); slots.e.dispose(); bursts.dispose(); fx.dispose(); marks.dispose(); arena.dispose(); scene.remove(lights); ring.geometry.dispose(); ring.material.dispose();
       if (bossRune) { bossRune.geometry.dispose(); bossRune.material.dispose(); }
       if (prism) { [prism, prismUp].forEach((m) => { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); }
       scene.remove(dome); dome.geometry.dispose(); dome.material.dispose();
-      if (aura) aura.dispose();
+      if (aura) aura.dispose(); if (pAura) pAura.dispose();
       void t0;
     },
   };
@@ -475,10 +522,13 @@ export async function createViewer(container, spId, o) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.05, 30); C.studioLights(scene, 'studio');
   const disc = new THREE.Mesh(new THREE.CircleGeometry(0.75, 40), new THREE.MeshBasicMaterial({ map: tex('shadow'), transparent: true, depthWrite: false })); disc.rotation.x = -Math.PI / 2; scene.add(disc);
   let act = await actor(spId); act.group.scale.setScalar(1); scene.add(act.group);
+  // Phase 21A: a preview of Starlight cosmetics (the shop, the Mastery screen, an Amina's own page)
+  let cos = o.cos || null, vAura = null; const setCos = (c) => { cos = c || null; if (vAura) { vAura.dispose(); vAura = null; } if (cos && cos.aura) vAura = wornAura(scene, act.group.position, cos.aura, 0.85); applyHue(act, cos && cos.hue); };
+  setCos(cos);
   let yaw = SC.VIEW_YAW[spId] != null ? SC.VIEW_YAW[spId] : -0.45, vel = 0, drag = null;
   const view = {
     scene, camera, kind: 'viewer:' + spId,
-    update(dt) { if (!drag) { yaw += vel * dt; vel *= Math.pow(0.04, dt); if (Math.abs(vel) < 0.02 && !calm()) yaw += dt * 0.15; } act.group.rotation.y = yaw; act.update(dt);
+    update(dt, t) { if (!drag) { yaw += vel * dt; vel *= Math.pow(0.04, dt); if (Math.abs(vel) < 0.02 && !calm()) yaw += dt * 0.15; } act.group.rotation.y = yaw; act.update(dt); if (vAura) vAura.update(t || performance.now() / 1000, dt);
       camera.position.set(0, 0.98, 2.8); camera.lookAt(0, 0.52, 0); },
     detach() { stop(); },
   };
@@ -492,11 +542,12 @@ export async function createViewer(container, spId, o) {
   if (o.intro) { act.play(o.intro); voice('idle'); }
   return {
     play: (n) => { boost(); return act.play(n); },
-    async set(sp) { const n = await actor(sp); scene.add(n.group); act.dispose(); act = n; },
+    async set(sp) { const n = await actor(sp); scene.add(n.group); clearHue(act); act.dispose(); act = n; setCos(cos); },
+    setCos(c) { boost(); setCos(c); }, cosmetics() { return { aura: !!vAura, motes: vAura ? vAura.n : 0, ticks: vAura ? vAura.ticks() : 0, hue: !!(act._hue && act._hue.length), cloned: act._hue ? act._hue.filter((h) => h.g).length : 0 }; }, // Phase 21A
     dispose() {
       el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
       if (active === view) { active = null; stop(); } if (el.parentNode === container) container.removeChild(el);
-      act.dispose(); disc.geometry.dispose(); disc.material.dispose();
+      if (vAura) vAura.dispose(); clearHue(act); act.dispose(); disc.geometry.dispose(); disc.material.dispose();
     },
   };
 }

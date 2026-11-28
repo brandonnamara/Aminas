@@ -135,7 +135,8 @@ const SETUP = (o) => { const s = A.State.newGame(), R = A.Rules, D = A.Data; s.p
   if (!ONLY || ONLY.indexOf('5') >= 0) {
     const { page, ctx } = await newPage(); const T = tools(page), { ev } = T;
     const snap = () => ev(() => { const v = A.VoxIsland.stats(), c = A.C3D && A.C3D.stats ? A.C3D.stats() : null; return { ig: v.geometries, it: v.textures, bg: c ? c.geometries : null, bt: c ? c.textures : null, tpl: c ? c.templates : null, nodes: document.getElementsByTagName('*').length }; });
-    const settle = async () => { await page.waitForFunction(() => A.VoxIsland.ready(), null, { timeout: 60000 }).catch(() => {}); await sleep(900); await ev(() => { A.UI.closeAll(); document.querySelectorAll('.toast').forEach((t) => t.remove()); }); await sleep(300); };
+    // Phase 21A: the HUD's Amina card turns every 3 s and Aminas' cards differ in node count, so it is pinned to one Amina
+    const settle = async () => { await page.waitForFunction(() => A.VoxIsland.ready(), null, { timeout: 60000 }).catch(() => {}); await sleep(900); await ev(() => { A.UI.closeAll(); document.querySelectorAll('.toast').forEach((t) => t.remove()); const u = A.State.state.aminas[0].uid; A.UI.selPicked = u; A.UI.selUid = u; if (A.UI.selRender) A.UI.selRender(); }); await sleep(300); };
     const S = {
       'four-island round': async () => { for (const i of ['starter', 'verdant', 'obsidian', 'celestial']) { await ev((x) => A.UI.travelTo(x), i); await page.waitForFunction((x) => A.State.state.currentIsland === x && A.VoxIsland.ready(), i, { timeout: 60000 }); await sleep(400); } },
       'landmark sheets': async () => { for (const id of ['observatory', 'orrery', 'c_cloudstair', 'c_threshold']) { await ev((x) => { if (A.Rules.C20.site(x)) A.UI.c20Open(x); else A.UI.c20Open(x); }, id); await sleep(500); await ev(() => A.UI.closeAll()); await sleep(200); } },
@@ -153,9 +154,7 @@ const SETUP = (o) => { const s = A.State.newGame(), R = A.Rules, D = A.Data; s.p
       const d = (x, y, k) => (x[k] == null || y[k] == null ? 0 : y[k] - x[k]), step = (x, y) => d(x, y, 'ig') + '/' + d(x, y, 'it') + ' island, ' + d(x, y, 'bg') + '/' + d(x, y, 'bt') + '/' + d(x, y, 'tpl') + ' battle';
       res[name] = { before: a, runs, growth: [step(a, runs[0]), step(runs[0], runs[1]), step(runs[1], runs[2])] };
       const g3 = ['ig', 'it', 'bg', 'bt', 'tpl'].filter((k) => d(runs[1], runs[2], k) > 0).length;
-      // page nodes: growth is what a leak looks like; the HUD's own content (which Amina's card and icons are showing) can
-      // shrink or swap between runs (a census found 31 icon rects and a chip changing), so a fall is reported, not failed
-      ok(g3 === 0 && d(runs[1], runs[2], 'nodes') <= 3, name + ': no growth on the third run (geometries/textures per run: ' + res[name].growth.join(' → ') + '; page nodes on the third run ' + d(runs[1], runs[2], 'nodes') + ')'); }
+      ok(g3 === 0 && Math.abs(d(runs[1], runs[2], 'nodes')) <= 3, name + ': no growth on the third run (geometries/textures per run: ' + res[name].growth.join(' → ') + '; page nodes on the third run ' + d(runs[1], runs[2], 'nodes') + ')'); }
     report.geometry = res;
     await ctx.close();
   }

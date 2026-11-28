@@ -197,6 +197,11 @@
   V.gpuMem = () => (ctrl && ctrl.gpuMem ? ctrl.gpuMem() : null); // Phase 20B: performance report
   V.models = () => (ctrl && ctrl.models ? ctrl.models() : []);
   V.spinners = () => (ctrl && ctrl.spinners ? ctrl.spinners() : []); // Phase 20C
+  V.modelCache = () => (ctrl && ctrl.modelCache ? ctrl.modelCache() : null); // Phase 21A (diagnostics only)
+  V.sceneGeoRefs = () => (ctrl && ctrl.sceneGeoRefs ? ctrl.sceneGeoRefs() : []); // Phase 21A (diagnostics only)
+  V.sceneGeos = () => (ctrl && ctrl.sceneGeos ? ctrl.sceneGeos() : null); // Phase 21A (diagnostics only)
+  V.uploadAll = () => (ctrl && ctrl.uploadAll ? ctrl.uploadAll() : null); // Phase 21A (diagnostics only)
+  V.geoOwner = (g) => (ctrl && ctrl.geoOwner ? ctrl.geoOwner(g) : '?'); // Phase 21A (diagnostics only)
   V.falls = () => (ctrl && ctrl.falls ? ctrl.falls() : []);
   V.spinModels = (dt) => ctrl && ctrl.spinModels && ctrl.spinModels(dt);
 })(typeof window !== 'undefined' ? window : globalThis);

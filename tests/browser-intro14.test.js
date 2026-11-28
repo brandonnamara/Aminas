@@ -67,8 +67,22 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   /* ---- Reduce Motion / Battery saver ---- */
   await ev(() => { A.State.state.settings.reduceMotion = true; A.Perf.apply && A.Perf.apply(); document.body.classList.add('calm'); }); await enter(ids[2], 3); await sleep(200);
   const calm1 = await ev(() => !document.querySelector('.b-entry') && !document.querySelector('.b-wipe'));
-  await enter(ids[2], 9); await page.waitForFunction(() => A.UI.B && A.UI.B.stage && A.UI.B.stage.is3d, null, { timeout: 40000 }).catch(() => {}); await sleep(900);
-  const calm2 = await ev(() => ({ card: !!document.querySelector('.b-bossin'), cam: A.UI.B.stage.introOn ? A.UI.B.stage.introOn() : false, anim: getComputedStyle(document.querySelector('.b-bossin') || document.body).animationName }));
+  // Phase 21A: recorded in the page from the moment the battle opens (as watchIntro does), not sampled once after the 3D
+  // stage has mounted. With Reduce Motion the card lasts 1.6 s from the opening; under heavy load the 3D stage can take
+  // longer than that to mount, so a single sample taken 0.9 s after the mount found the card already gone (5 of 11 runs
+  // under load, 21A investigation). The assertion is unchanged: the card appears and names the boss, with no animation,
+  // and the camera never moves (now checked on every frame, before and after the stage mounts, not at one instant).
+  await enter(ids[2], 9);
+  await ev(() => { const t0 = performance.now(), w = (window.__calm = { cardAt: null, txt: '', anim: null, camEver: false, is3dAt: null });
+    const f = () => { const t = performance.now() - t0, card = document.querySelector('.b-bossin'), st = A.UI.B && A.UI.B.stage;
+      if (card && w.cardAt == null) { w.cardAt = Math.round(t); w.txt = card.textContent; w.anim = getComputedStyle(card).animationName; }
+      if (st && st.introOn && st.introOn()) w.camEver = true; if (st && st.is3d && w.is3dAt == null) w.is3dAt = Math.round(t);
+      if (t < 6000) requestAnimationFrame(f); }; f(); });
+  await page.waitForFunction(() => A.UI.B && A.UI.B.stage && A.UI.B.stage.is3d, null, { timeout: 40000 }).catch(() => {}); await sleep(900);
+  await page.waitForFunction(() => window.__calm && window.__calm.is3dAt != null, null, { timeout: 20000 }).catch(() => {}); await sleep(1500);
+  const cw = await ev(() => window.__calm), bossName = await ev(() => A.UI.B && A.UI.B.b ? A.UI.B.b.enemy.name : '');
+  const calm2 = { card: cw.cardAt != null && cw.txt.indexOf(bossName) >= 0, cam: cw.camEver || !(cw.is3dAt != null), anim: cw.anim };
+  console.log('  calm boss card: shown at ' + cw.cardAt + ' ms, 3D stage at ' + cw.is3dAt + ' ms, camera moved: ' + cw.camEver + ', animation: ' + cw.anim);
   ok(calm1 && calm2.card && !calm2.cam && calm2.anim === 'none', 'with Reduce Motion: no entry card or wipe; the boss card still names the boss, with no camera move and no animation');
   await ev(() => { A.State.state.settings.reduceMotion = false; document.body.classList.remove('calm'); A.Perf.apply && A.Perf.apply(); });
   // progression and saves are untouched by the presentation

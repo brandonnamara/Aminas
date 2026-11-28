@@ -901,6 +901,31 @@
     g += vbox(-0.85, -0.34, 14, 1.7, 0.1, 14, M.wd2) + vbox(-0.85, -0.34, 28, 1.7, 0.12, 3, M.wd);
     return g + vc(0.95, 0.25, 0, 0.18, 0.18, 6, M.moss);
   };
+  // Phase 21A: Starlight decorations (2D). Moonstone, brass, amethyst and the Keepers' gold and violet; no production.
+  const SLC = { moon: '#e6e2f6', moon2: '#cfc8ec', brass: '#d8b25a', brass2: '#a8823a', am: '#a98cf0', am2: '#7a5ad8', gold: '#ffd86b', vio: '#8a6ad8', glow: '#fff3c0' };
+  B.sl_starlamp = () => shadow(1, 1) + vc(0, 0, 0, 0.34, 0.34, 5, SLC.moon2, { t: SLC.moon }) + vc(0, 0, 5, 0.08, 0.08, 40, SLC.brass2, { t: SLC.brass }) + vc(0, 0, 45, 0.26, 0.26, 3, SLC.brass) +
+    vc(0, 0, 48, 0.2, 0.2, 12, '#cfe8ff', { t: '#f4fbff', v: '#b8d4f0', u: '#a6c4e8' }) + vc(0, 0, 51, 0.08, 0.08, 6, SLC.gold, { t: SLC.glow }) + vstack(0, 0, 60, 0.3, 0.3, [[0, 3, SLC.brass], [0.08, 3, SLC.brass2]]) + circ(pj(0, 0, 55)[0], pj(0, 0, 55)[1], 15, SLC.glow, ' opacity=".3"');
+  B.sl_crystals = () => shadow(1, 1) + vc(0, 0, 0, 0.82, 0.82, 4, SLC.moon2, { t: SLC.moon }) + vbox(-0.34, -0.34, 4, 0.68, 0.68, 1, '#4a3a6a', { t: '#5a4a7a' }) +
+    [[-0.18, -0.16, 22, SLC.am], [0.14, -0.2, 14, SLC.am2], [-0.2, 0.14, 12, '#c9b8ff'], [0.16, 0.12, 18, SLC.am], [0, 0, 28, '#c9b8ff']].map(([u, v, h, c]) => vc(u, v, 5, 0.1, 0.1, h, c, { t: '#f0e8ff' })).join('');
+  B.sl_moonbench = function () {
+    let g = shadow(2, 1, 0.15);
+    [-0.7, 0.7].forEach((u) => { g += vc(u, -0.1, 0, 0.12, 0.36, 10, SLC.brass2, { t: SLC.brass }); });
+    g += vbox(-0.85, -0.3, 10, 1.7, 0.44, 4, SLC.moon2, { t: SLC.moon }) + vbox(-0.85, -0.34, 14, 1.7, 0.1, 14, SLC.moon2) + vbox(-0.85, -0.34, 28, 1.7, 0.12, 3, SLC.brass);
+    return g + vc(0, -0.29, 22, 0.14, 0.04, 4, SLC.am, { v: SLC.am });
+  };
+  B.sl_banner = () => shadow(1, 1) + vc(0, 0, 0, 0.3, 0.3, 4, SLC.moon2, { t: SLC.moon }) + vc(0, 0, 4, 0.06, 0.06, 64, SLC.brass2, { t: SLC.brass }) + vc(0, 0, 68, 0.1, 0.1, 4, SLC.gold) +
+    vbox(0.04, -0.02, 30, 0.22, 0.04, 30, SLC.gold, { v: SLC.gold, u: '#e0b84a' }) + vbox(0.26, -0.02, 30, 0.22, 0.04, 30, SLC.vio, { v: SLC.vio, u: '#6a4ab8' }) + vbox(0.04, -0.02, 58, 0.44, 0.05, 3, SLC.brass);
+  B.sl_lensarch = function () {
+    let g = shadow(2, 1, 0.15);
+    [-0.78, 0.78].forEach((u) => { g += vc(u, 0, 0, 0.18, 0.3, 4, SLC.moon2, { t: SLC.moon }) + vc(u, 0, 4, 0.1, 0.12, 42, SLC.brass2, { t: SLC.brass }); });
+    g += vbox(-0.84, -0.06, 46, 1.68, 0.12, 4, SLC.brass);
+    const c = pj(0, 0, 30); g += circ(c[0], c[1], 17, SLC.brass2) + circ(c[0], c[1], 14, '#cfe8ff', ' opacity=".85"') + circ(c[0] - 4, c[1] - 4, 5, '#ffffff', ' opacity=".7"');
+    return g + vc(0, 0, 46, 0.06, 0.06, 0, SLC.brass);
+  };
+  B.sl_orrery = () => { let g = shadow(2, 2) + sbox(-0.6, -0.6, 0, 1.2, 1.2, 8, SLC.moon2, 'stone', 211) + vc(0, 0, 8, 0.14, 0.14, 22, SLC.brass2, { t: SLC.brass });
+    const c = pj(0, 0, 34); g += circ(c[0], c[1], 9, SLC.gold) + circ(c[0], c[1], 4, SLC.glow);
+    [[0.55, 0, '#c9b8ff'], [-0.3, 0.42, '#8fe6d6'], [0.1, -0.7, '#ff9ee0']].forEach(([u, v, col]) => { const p = pj(u, v, 34); g += '<line x1="' + c[0].toFixed(1) + '" y1="' + c[1].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="' + SLC.brass + '" stroke-width="2"/>' + circ(p[0], p[1], 4.5, col); });
+    return g; };
   B.statue = () => {
     // a blocky Amina carved in pale stone on a stepped plinth
     let g = shadow(2, 2, 0.18) + sbox(-0.75, -0.75, 0, 1.5, 1.5, 8, '#c0bcd0', 'stone', 114) + sbox(-0.5, -0.5, 8, 1.0, 1.0, 12, '#d8d4e4', 'stone', 115);
@@ -1164,7 +1189,7 @@
   // Approximate sprite heights (for hit areas, bubbles and label placement)
   Art.heightOf = function (b) {
     const d = D.BUILDINGS[b.type]; if (!d) return 60;
-    return { hollow: 112, tidegate: 100, moonshrine: 122, hatchery: 132, forge: 96, reliquarygate: 100, farm: 52, mine: 70, habitat: 122, lantern: 70, festlantern: 84, flowerbed: 24, bench: 40, statue: 76, fountain: 60 }[d.art || (d.cat === 'habitat' ? 'habitat' : '')] || 80;
+    return { hollow: 112, tidegate: 100, moonshrine: 122, hatchery: 132, forge: 96, reliquarygate: 100, farm: 52, mine: 70, habitat: 122, lantern: 70, festlantern: 84, flowerbed: 24, bench: 40, statue: 76, fountain: 60, sl_starlamp: 72, sl_crystals: 40, sl_moonbench: 40, sl_banner: 78, sl_lensarch: 60, sl_orrery: 52 }[d.art || (d.cat === 'habitat' ? 'habitat' : '')] || 80;
   };
   Art.obstacleHeight = (type) => ({ oak: 92, pine: 70, boulder: 52, elderroot: 90, vinetree: 90, basalt: 70, floatstone: 64, geode: 40, slagheap: 34, mossruin: 56, charred: 40, crystal: 36, fern: 30 }[type] || 34);
   Art.landmark = function (iid, st) {

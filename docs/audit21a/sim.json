@@ -1,0 +1,431 @@
+{
+ "note": "Phase 21A Mastery and Starlight simulation (tools/p21a-sim.js). Rule-level; scripted tactical agent on a completed save; 4.5 s per turn; not real gameplay, not an iPhone.",
+ "seeds": [
+  11,
+  22
+ ],
+ "reps": 3,
+ "saves": [
+  {
+   "complete": true,
+   "levels": [
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "complete": true,
+   "levels": [
+    60,
+    60,
+    60
+   ]
+  }
+ ],
+ "activities": {
+  "replay:starter": {
+   "label": "Replay every Sunlit Sanctuary dungeon (10 × 10 battles)",
+   "xpPerMember": 2209,
+   "battles": 100,
+   "minutes": 32.5,
+   "losses": 0,
+   "xpPerMinute": 68,
+   "xpPerBattle": 22
+  },
+  "guardians:starter": {
+   "label": "Sunlit Sanctuary: fight each guardian again (battle 10 only)",
+   "xpPerMember": 305,
+   "battles": 9,
+   "minutes": 7,
+   "losses": 0,
+   "xpPerMinute": 44,
+   "xpPerBattle": 34
+  },
+  "islandBoss:starter": {
+   "label": "Sunlit Sanctuary: the Island Boss again (battle 10 only)",
+   "xpPerMember": 62,
+   "battles": 1,
+   "minutes": 0.8,
+   "losses": 0,
+   "xpPerMinute": 78,
+   "xpPerBattle": 62
+  },
+  "replay:verdant": {
+   "label": "Replay every Verdant Wilds dungeon (10 × 10 battles)",
+   "xpPerMember": 5003,
+   "battles": 100,
+   "minutes": 35.5,
+   "losses": 0,
+   "xpPerMinute": 141,
+   "xpPerBattle": 50
+  },
+  "guardians:verdant": {
+   "label": "Verdant Wilds: fight each guardian again (battle 10 only)",
+   "xpPerMember": 701,
+   "battles": 9,
+   "minutes": 8.3,
+   "losses": 0,
+   "xpPerMinute": 84,
+   "xpPerBattle": 78
+  },
+  "islandBoss:verdant": {
+   "label": "Verdant Wilds: the Island Boss again (battle 10 only)",
+   "xpPerMember": 95,
+   "battles": 1,
+   "minutes": 1,
+   "losses": 0,
+   "xpPerMinute": 95,
+   "xpPerBattle": 95
+  },
+  "replay:obsidian": {
+   "label": "Replay every Obsidian Reach dungeon (10 × 10 battles)",
+   "xpPerMember": 7128,
+   "battles": 100,
+   "minutes": 48.6,
+   "losses": 0,
+   "xpPerMinute": 147,
+   "xpPerBattle": 71
+  },
+  "guardians:obsidian": {
+   "label": "Obsidian Reach: fight each guardian again (battle 10 only)",
+   "xpPerMember": 980,
+   "battles": 9,
+   "minutes": 9.1,
+   "losses": 0,
+   "xpPerMinute": 108,
+   "xpPerBattle": 109
+  },
+  "islandBoss:obsidian": {
+   "label": "Obsidian Reach: the Island Boss again (battle 10 only)",
+   "xpPerMember": 120,
+   "battles": 1,
+   "minutes": 1.6,
+   "losses": 0,
+   "xpPerMinute": 75,
+   "xpPerBattle": 120
+  },
+  "replay:celestial": {
+   "label": "Replay every Celestial Crown dungeon (10 × 10 battles)",
+   "xpPerMember": 11088,
+   "battles": 100,
+   "minutes": 55.2,
+   "losses": 0,
+   "xpPerMinute": 201,
+   "xpPerBattle": 111
+  },
+  "guardians:celestial": {
+   "label": "Celestial Crown: fight each guardian again (battle 10 only)",
+   "xpPerMember": 2332,
+   "battles": 9,
+   "minutes": 10.7,
+   "losses": 0,
+   "xpPerMinute": 218,
+   "xpPerBattle": 259
+  },
+  "islandBoss:celestial": {
+   "label": "Celestial Crown: the Island Boss again (battle 10 only)",
+   "xpPerMember": 570,
+   "battles": 1,
+   "minutes": 1.2,
+   "losses": 0,
+   "xpPerMinute": 475,
+   "xpPerBattle": 570
+  },
+  "replay:celestial:last3": {
+   "label": "Celestial Crown: the last three dungeons",
+   "xpPerMember": 5027,
+   "battles": 30,
+   "minutes": 15.7,
+   "losses": 0,
+   "xpPerMinute": 320,
+   "xpPerBattle": 168
+  },
+  "survival20": {
+   "label": "Survival, to wave 20 (or a defeat)",
+   "xpPerMember": 4131,
+   "battles": 20,
+   "minutes": 6.6,
+   "losses": 0,
+   "xpPerMinute": 626,
+   "xpPerBattle": 207
+  },
+  "survival40": {
+   "label": "Survival, to wave 40 (or a defeat)",
+   "xpPerMember": 8331,
+   "battles": 40,
+   "minutes": 12.9,
+   "losses": 0,
+   "xpPerMinute": 646,
+   "xpPerBattle": 208
+  }
+ },
+ "noXp": [
+  "Island Defence raids",
+  "PvP practice",
+  "Hide & Seek",
+  "Explore",
+  "feeding (refused at level 60)"
+ ],
+ "rates": {
+  "bestActivity": "survival40",
+  "xpPerHour": {
+   "best": 38760,
+   "varied": 9969,
+   "casual": 13440
+  },
+  "note": "XP per level-60 member per hour of play (battle turns, result screens, run set-up); casual: the last three Celestial dungeons with a further 30% of the time spent elsewhere"
+ },
+ "structures": {
+  "finite20": {
+   "label": "A. Finite: 20 ranks, each the cost of level 60 (the 20A design)",
+   "total": 96320,
+   "at": {
+    "1": {
+     "xp": 4816,
+     "best": 0.1,
+     "varied": 0.5,
+     "casual": 0.4
+    },
+    "3": {
+     "xp": 14448,
+     "best": 0.4,
+     "varied": 1.4,
+     "casual": 1.1
+    },
+    "5": {
+     "xp": 24080,
+     "best": 0.6,
+     "varied": 2.4,
+     "casual": 1.8
+    },
+    "10": {
+     "xp": 48160,
+     "best": 1.2,
+     "varied": 4.8,
+     "casual": 3.6
+    },
+    "15": {
+     "xp": 72240,
+     "best": 1.9,
+     "varied": 7.2,
+     "casual": 5.4
+    },
+    "20": {
+     "xp": 96320,
+     "best": 2.5,
+     "varied": 9.7,
+     "casual": 7.2
+    }
+   },
+   "afterFinal": null
+  },
+  "long50": {
+   "label": "B. Long curve: 50 ranks, each 4% dearer than the last, a cosmetic every 5",
+   "total": 476784,
+   "at": {
+    "1": {
+     "xp": 4816,
+     "best": 0.1,
+     "varied": 0.5,
+     "casual": 0.4
+    },
+    "3": {
+     "xp": 15026,
+     "best": 0.4,
+     "varied": 1.5,
+     "casual": 1.1
+    },
+    "5": {
+     "xp": 26007,
+     "best": 0.7,
+     "varied": 2.6,
+     "casual": 1.9
+    },
+    "10": {
+     "xp": 56829,
+     "best": 1.5,
+     "varied": 5.7,
+     "casual": 4.2
+    },
+    "15": {
+     "xp": 92467,
+     "best": 2.4,
+     "varied": 9.3,
+     "casual": 6.9
+    },
+    "20": {
+     "xp": 132922,
+     "best": 3.4,
+     "varied": 13.3,
+     "casual": 9.9
+    },
+    "30": {
+     "xp": 228279,
+     "best": 5.9,
+     "varied": 22.9,
+     "casual": 17
+    },
+    "40": {
+     "xp": 342899,
+     "best": 8.8,
+     "varied": 34.4,
+     "casual": 25.5
+    },
+    "50": {
+     "xp": 476784,
+     "best": 12.3,
+     "varied": 47.8,
+     "casual": 35.5
+    }
+   },
+   "afterFinal": null
+  },
+  "hybrid": {
+   "label": "C. Chosen: 20 ranks, each 15% dearer than the last (4,816 → 18,542), then repeatable Resonance Stars at 18,542",
+   "total": 233576,
+   "at": {
+    "1": {
+     "xp": 4816,
+     "best": 0.1,
+     "varied": 0.5,
+     "casual": 0.4
+    },
+    "3": {
+     "xp": 16615,
+     "best": 0.4,
+     "varied": 1.7,
+     "casual": 1.2
+    },
+    "5": {
+     "xp": 31304,
+     "best": 0.8,
+     "varied": 3.1,
+     "casual": 2.3
+    },
+    "10": {
+     "xp": 80668,
+     "best": 2.1,
+     "varied": 8.1,
+     "casual": 6
+    },
+    "15": {
+     "xp": 148092,
+     "best": 3.8,
+     "varied": 14.9,
+     "casual": 11
+    },
+    "20": {
+     "xp": 233576,
+     "best": 6,
+     "varied": 23.4,
+     "casual": 17.4
+    }
+   },
+   "afterFinal": {
+    "xpPerStar": 18542,
+    "hoursPerStarVaried": 1.9
+   }
+  }
+ },
+ "starlight": {
+  "perRank": "20 (ranks 1–5), 30 (6–10), 40 (11–15), 50 (16–20); 30 per Resonance Star",
+  "party": 3,
+  "byHours": {
+   "1": {
+    "varied": {
+     "rank": 1,
+     "starlight": 60
+    },
+    "casual": {
+     "rank": 2,
+     "starlight": 120
+    }
+   },
+   "2": {
+    "varied": {
+     "rank": 3,
+     "starlight": 180
+    },
+    "casual": {
+     "rank": 4,
+     "starlight": 240
+    }
+   },
+   "5": {
+    "varied": {
+     "rank": 7,
+     "starlight": 480
+    },
+    "casual": {
+     "rank": 8,
+     "starlight": 570
+    }
+   },
+   "10": {
+    "varied": {
+     "rank": 11,
+     "starlight": 870
+    },
+    "casual": {
+     "rank": 14,
+     "starlight": 1230
+    }
+   },
+   "20": {
+    "varied": {
+     "rank": 18,
+     "starlight": 1800
+    },
+    "casual": {
+     "rank": 20,
+     "starlight": 2190
+    }
+   },
+   "40": {
+    "varied": {
+     "rank": 20,
+     "starlight": 2820
+    },
+    "casual": {
+     "rank": 20,
+     "starlight": 3540
+    }
+   }
+  },
+  "note": "one party of three, all starting at rank 0; rotating in fresh level-60 Aminas earns faster, because early ranks are cheaper"
+ },
+ "catalogue": {
+  "items": 21,
+  "total": 3260,
+  "byCat": {
+   "aura": {
+    "n": 5,
+    "min": 150,
+    "max": 260,
+    "sum": 960
+   },
+   "hue": {
+    "n": 6,
+    "min": 140,
+    "max": 200,
+    "sum": 980
+   },
+   "decor": {
+    "n": 6,
+    "min": 80,
+    "max": 220,
+    "sum": 820
+   },
+   "title": {
+    "n": 4,
+    "min": 60,
+    "max": 200,
+    "sum": 500
+   }
+  },
+  "hoursAllVaried": 48,
+  "hoursAllCasual": 35.5,
+  "hoursFirstCasual": 0.5
+ }
+}

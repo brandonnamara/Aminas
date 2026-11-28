@@ -198,7 +198,7 @@
     if (!A.C3D || !A.C3D.enabled()) return Promise.resolve(false);
     const host = $('#b-3d'), b = U.b; let settled = false;
     const go = A.C3D.load()
-      .then((mod) => (mod && !U.dead && UI.B === U ? mod.createBattle(host, { dungeon: U.d, player: B.cur(b).sp, enemy: b.enemy.sp, boss: !!b.enemy.boss, scale: b.enemy.scale || null, prismatic: !!b.enemy.islandBoss, halo: b.enemy.islandBoss && D.DUNGEONS[U.d] && D.DUNGEONS[U.d].island === 'obsidian' ? 'forge' : b.enemy.keeper || null }) : null))
+      .then((mod) => (mod && !U.dead && UI.B === U ? mod.createBattle(host, { dungeon: U.d, player: B.cur(b).sp, pCos: UI.m21Look ? UI.m21Look(B.cur(b).uid) : null, enemy: b.enemy.sp, boss: !!b.enemy.boss, scale: b.enemy.scale || null, prismatic: !!b.enemy.islandBoss, halo: b.enemy.islandBoss && D.DUNGEONS[U.d] && D.DUNGEONS[U.d].island === 'obsidian' ? 'forge' : b.enemy.keeper || null }) : null))
       .then((s3) => {
         if (!s3) return false;
         if (settled || U.dead || UI.B !== U || !$('#battle')) { s3.dispose(); return false; }
@@ -593,7 +593,7 @@
           const f = U.b.party[e.idx];
           d.pName = f.name; d.pSp = f.sp; d.pLv = f.lv; d.pHp = e.hp; d.pMax = f.hpMax; d.pEl = f.el; d.pSt = {}; d.pWeak = f.weak || 0; d.pGuard = !!f.guard;
           const sp = $('#spr-p'); if (sp) { sp.classList.remove('faint'); sp.innerHTML = Art.portrait(f.sp); if (!stg.is3d) cls('p', 'in', 500); }
-          if (stg.is3d) { const p = stg.swap('p', f.sp); await Promise.race([p || Promise.resolve(), sleep(560)]); } else await sleep(0);
+          if (stg.is3d) { const p = stg.swap('p', f.sp, { cos: UI.m21Look ? UI.m21Look(f.uid) : null }); await Promise.race([p || Promise.resolve(), sleep(560)]); } else await sleep(0);
           Au.play('ok'); bLog('Go, ' + f.name + '!'); bRender(); await sleep(stg.is3d ? 260 : 560); break;
         }
         case 'needSwitch': bLog('Choose your next Amina.'); break;
@@ -650,7 +650,7 @@
     const rows = out.xp.map((x, i) => {
       const lvl = x.levels.length ? '<div class="lvlup">' + I('xp') + ' Level up! Lv ' + x.levels[0].from + ' → ' + x.levels[x.levels.length - 1].to + '</div>' : '';
       const evo = x.evoReady ? '<div class="lvlup evo">' + I('spark') + ' Ready to evolve (you choose when)</div>' : '';
-      return '<div class="xprow' + (x.alive ? ' cheer' : ' down') + '" style="--i:' + i + '"><div class="art">' + Art.portrait(x.sp) + '</div><div class="grow"><b>' + esc(D.SPECIES[x.sp].name) + '</b> <span class="muted">' + (x.capped && !x.gained ? (capTxt() + ', no more XP') : '+' + x.gained + ' xp' + (x.capped ? ' (' + capTxt().toLowerCase() + ' reached)' : '')) + (x.alive ? '' : ' (fainted: half)') + (x.scaled && !(x.capped && !x.gained) ? ' · ' + Math.round(x.scaled * 100) + '%: the foe was ' + x.gap + ' levels below' : '') + '</span>' + lvl + evo + '</div></div>';
+      return '<div class="xprow' + (x.alive ? ' cheer' : ' down') + '" style="--i:' + i + '"><div class="art">' + Art.portrait(x.sp) + '</div><div class="grow"><b>' + esc(D.SPECIES[x.sp].name) + '</b> <span class="muted">' + (x.capped && !x.gained ? (capTxt() + (x.mastery ? '' : ', no more XP')) : '+' + x.gained + ' xp' + (x.capped ? ' (' + capTxt().toLowerCase() + ' reached)' : '')) + (x.alive ? '' : ' (fainted: half)') + (x.scaled && !(x.capped && !x.gained) ? ' · ' + Math.round(x.scaled * 100) + '%: the foe was ' + x.gap + ' levels below' : '') + '</span>' + lvl + evo + (x.mastery && UI.m21Row ? UI.m21Row(x.mastery) : '') + '</div></div>';
     }).join('');
     const groups = [];
     const spoils = [{ k: 'gold', n: out.gold }, { k: 'food', n: out.food }];
@@ -681,7 +681,7 @@
     const kicker = isl ? (foe ? foe.name : 'The Island Boss') + ' · ' + dname : boss ? (foe ? foe.name : 'The guardian') + ' · ' + dname : dname + ' · battle ' + (out.battle + 1) + ' of ' + dn.battles.length;
     const tier = isl ? 'isle' : boss || cleared ? 'boss' : 'win';
     const body = '<div class="vcard vic v-' + tier + '"><div class="v-banner"><span class="v-crest">' + I(isl ? 'boss' : boss || cleared ? 'crown' : 'swords') + '</span><small class="v-kick">' + esc(kicker) + '</small><h1>' + title + '</h1></div>' + prog + capHtml + // Phase 19D: the cap rise first, so it is seen without scrolling
-      '<div class="v-spoils">' + spoilsHtml + '</div>' + unlock + lore + rest + '<div class="v-party">' + rows + '</div></div>';
+      '<div class="v-spoils">' + spoilsHtml + '</div>' + (out.starlight && UI.m21Starlight ? UI.m21Starlight(out) : '') + unlock + lore + rest + '<div class="v-party">' + rows + '</div></div>';
     const nextLbl = cleared ? (out.scene ? 'Continue' : 'Return to the sanctuary') : 'Next: battle ' + (out.battle + 2) + (out.battle + 1 === 9 ? ' · the boss' : '');
     const ov = UI.modal(UI.sheet('Battle result', body, (cleared ? '' : '<button class="btn ghost" id="v-leave">Leave for now</button>') + '<button class="btn gold" id="v-go">' + nextLbl + '</button>', 'narrow res-sheet r-' + tier), { dismiss: false });
     $('.x', ov).remove();

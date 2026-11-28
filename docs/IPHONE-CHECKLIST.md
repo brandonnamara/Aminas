@@ -1,4 +1,4 @@
-# Physical iPhone test checklist (Phase 20D)
+# Physical iPhone test checklist (Phase 21A; Phase 20D sections kept)
 
 This is for the project owner, on a real iPhone. None of it has been done by Claude: every result so far comes from
 automated simulation or from headless Chromium with software WebGL. Please note the device, the iOS version and the
@@ -6,12 +6,12 @@ browser (Safari, or added to the Home Screen) with your results.
 
 **Before you start**
 
-1. Open the development preview (Aminas UI 8, v51) in Safari, in **landscape**.
+1. Open the development preview (Aminas UI 8, v52) in Safari, in **landscape**.
 2. Export your save first: **Settings → Export save file**. Keep the file.
 3. Charge to about 80%, unplug, and note the battery percentage and the time.
 
 **Shortcuts for testing** are in the **Developer panel** (**Settings**, then tap the version number seven times), under
-**Phase 20D test scenarios**:
+**Phase 20D and 21A test scenarios**:
 
 - How the buttons work:
   - Each button keeps a copy of your current save on the phone, then loads a ready-made save.
@@ -21,6 +21,10 @@ browser (Safari, or added to the Home Screen) with your results.
   - **Before The Two Keys (Lv 60).** Enter the Threshold; the guardian is next.
   - **Before The Two Keys (Lv 52, gear unworn).** This one is for the new guidance and the defeat explanation.
   - **Campaign complete.** The completion card shows on arrival.
+  - **Mastery just opened (Lv 60, rank 0).** The Mastery announcement shows on arrival.
+  - **Mastery ranks 4 / 6 / 11, 900 Starlight.** For the shop, wearing cosmetics and battles with an aura.
+  - **Every cosmetic owned (one Amina rank 20).** For decorations, titles and every aura and colour.
+  - Test saves are marked as such; Starlight earned in them stays in them.
 - **Restore my save** puts your own save back exactly. Use it when you have finished.
 
 Mark each line ✓ (fine), ✗ (problem: say what happened) or – (not tested).
@@ -127,7 +131,66 @@ Mark each line ✓ (fine), ✗ (problem: say what happened) or – (not tested).
 - [ ] **One hour of play.** Play for an hour: several islands, ten or more battles, building, a story scene.
 - [ ] **Stability.** Note any slowdown that grows over time, any crash or reload, and whether memory warnings appear.
 
+## 13. Touch areas (Phase 21A)
+
+Taps that land just outside a small control now go to it, up to about 44 × 44 points, but never to a neighbour.
+
+- [ ] **Sheet buttons.** Tap just above or below small buttons (the Collection filters, the profile tabs, the Forge's
+  Equip and Remove). They respond.
+- [ ] **Never the wrong one.** Two buttons close together never swap: a tap between them goes to the nearer one.
+- [ ] **The island.** Tapping a building near the edge of the screen still selects the building, not a HUD button.
+- [ ] **Close buttons.** The round × closes a sheet with a tap slightly outside its circle.
+- [ ] **Safe areas.** On a phone with a notch or Dynamic Island, nothing tappable sits under it in landscape, on the
+  island, in battle, in the shop and in the Mastery screen.
+
+## 14. Resonance Mastery and the Starlight shop (Phase 21A)
+
+Use "Mastery just opened" first, then "Mastery ranks 4 / 6 / 11, 900 Starlight".
+
+- [ ] **The announcement.** It explains Mastery in a few lines and shows once. **Later** closes it; it does not come
+  back.
+- [ ] **The Mastery screen.** It opens from the announcement, the Collection (**✦ Mastery**), the profile (**Mastery**
+  tab) and an Amina's page (**Style**). Levels read "Lv 60" and ranks "✦ 11": never confused.
+- [ ] **Earning.** Win a Celestial battle with level-60 Aminas. The result card shows a Mastery line for each; when a
+  rank is reached, a Starlight banner.
+- [ ] **The shop.**
+  - Four categories with owned counts.
+  - Each item shows its price.
+  - Opening an aura or a colour shows a 3D preview you can turn with a finger.
+- [ ] **Buying.** The confirmation names the item, the price and what will be left. After buying, the item says
+  **Owned**.
+- [ ] **Too little Starlight.** The buy button is dimmed and says how much more is needed.
+- [ ] **Wearing.** Put an aura and a colour on an Amina at rank 5 or more. Remove them and put them back: no charge.
+- [ ] **In battle.**
+  - The aura and the colour show on that Amina.
+  - Switching to another Amina removes them; switching back brings them back.
+  - Targeting rings and move effects stay clear.
+- [ ] **Reduce Motion.** The aura is still (no rising motes).
+- [ ] **Battery Saver.** The aura is thinner.
+- [ ] **3D creatures off.** Battles still work. The style preview shows a still ring of the aura's colours.
+- [ ] **Titles.** In the profile's Mastery tab, choose a title; it shows under your name with its emblem.
+
+## 15. Island decorations (Phase 21A; use "Every cosmetic owned")
+
+- [ ] **The Build menu.** The six Starlight decorations are in **Decor**, free, up to four of each per island.
+- [ ] **Placing.** Place, move, rotate and store each one on all four islands. A fifth of the same kind on one island
+  is refused.
+- [ ] **Looks and size.** Each sits well on every island, at the right scale, with no flicker.
+- [ ] **No bonus.** None of them produces anything.
+
+## 16. Phase 21A: battery, temperature and a long session
+
+- [ ] **Shop and previews.** Spend 10 minutes in the shop and style sheets, turning previews. Note the battery drop and
+  how warm the phone gets.
+- [ ] **Battles with an aura.** Play 30 minutes of Survival or Celestial battles with an aura worn. Compare the battery
+  and temperature with section 11.
+- [ ] **Backgrounding.** Background the game on the result card after a rank-up, then come back. The rank and Starlight
+  are kept (also after closing Safari completely).
+- [ ] **Save.** Export, then import. Ranks, Starlight, owned cosmetics, what each Amina wears and placed decorations
+  are unchanged.
+
 ## When you have finished
 
 Use **Restore my save** in the Developer panel, then check that your own island is back. You also have the exported
-file from the start. Send the marked list with any screenshots.
+file from the start. Send the marked list with any screenshots. Physical-device results will be recorded separately from the
+automated results.

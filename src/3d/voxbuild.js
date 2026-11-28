@@ -462,6 +462,9 @@ const XSIZE = { skiff: [3, 2], lighthouse: [2.5, 2.5], jetty: [1, 4.5], plaza: [
 export function extraSize(kind, w, h, maxY) { XSIZE[kind] = [w, h, maxY || 40]; }
 export function extraModel(kind, variant) { const k = 'x|' + kind + '|' + (variant === 2 ? 2 : variant ? 1 : 0); /* Phase 20B: a third look (2) for cleared entrances */ if (cache.has(k)) return cache.get(k); if (!X[kind]) return null; const sz = XSIZE[kind] || [2, 2]; const m = new Model(sz[0], sz[1], sz[2] || 40, 0, 3, -18); X[kind](m, variant); const out = m.build(); cache.set(k, out); return out; }
 export const hasExtra = (kind) => !!X[kind];
+// Phase 21A (diagnostics only): which cached model a geometry belongs to
+export const cacheSize = () => cache.size; // Phase 21A (diagnostics only)
+export function cacheKeyOf(g) { let k = null; cache.forEach((v, key) => { if (!k && [v.geo, v.glow, v.lod && v.lod.geo, v.lod && v.lod.glow].indexOf(g) >= 0) k = key; }); return k; }
 export function disposeCache() { cache.forEach((v) => { [v.geo, v.glow, v.lod && v.lod.geo, v.lod && v.lod.glow].forEach((g) => g && g.dispose()); }); cache.clear(); }
 export { keyOf };
 // Phase 2: the construction kit is shared with the environment library (src/3d/library), which builds on it and

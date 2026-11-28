@@ -1,0 +1,495 @@
+{
+ "touch": {
+  "iPhone SE (1st)": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 16
+   },
+   "party picker": {
+    "over": [],
+    "n": 16
+   },
+   "equipment": {
+    "over": [],
+    "n": 16
+   },
+   "collection": {
+    "over": [],
+    "n": 16
+   },
+   "profile": {
+    "over": [],
+    "n": 6
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 7
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 12
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 2
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 8 / SE": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 16
+   },
+   "equipment": {
+    "over": [],
+    "n": 16
+   },
+   "collection": {
+    "over": [],
+    "n": 16
+   },
+   "profile": {
+    "over": [],
+    "n": 7
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 16
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 13
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 13 mini / X": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 16
+   },
+   "party picker": {
+    "over": [],
+    "n": 16
+   },
+   "equipment": {
+    "over": [],
+    "n": 10
+   },
+   "collection": {
+    "over": [],
+    "n": 16
+   },
+   "profile": {
+    "over": [],
+    "n": 7
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 16
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 14
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 14": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 16
+   },
+   "equipment": {
+    "over": [],
+    "n": 16
+   },
+   "collection": {
+    "over": [],
+    "n": 16
+   },
+   "profile": {
+    "over": [],
+    "n": 7
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 16
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 14
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 15 Pro Max": {
+   "island HUD": {
+    "over": [],
+    "n": 18
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 3
+   },
+   "equipment": {
+    "over": [],
+    "n": 10
+   },
+   "collection": {
+    "over": [],
+    "n": 18
+   },
+   "profile": {
+    "over": [],
+    "n": 7
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 18
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 14
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 11
+   }
+  },
+  "summary": [
+   {
+    "kind": "other",
+    "n": 435,
+    "beforeMin": 18,
+    "beforeMedian": 37,
+    "afterMin": 29,
+    "afterMedian": 44,
+    "afterP10": 38
+   },
+   {
+    "kind": "close",
+    "n": 27,
+    "beforeMin": 29,
+    "beforeMedian": 34,
+    "afterMin": 44,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "tab",
+    "n": 46,
+    "beforeMin": 22,
+    "beforeMedian": 26,
+    "afterMin": 37,
+    "afterMedian": 44,
+    "afterP10": 40
+   },
+   {
+    "kind": "button",
+    "n": 39,
+    "beforeMin": 30,
+    "beforeMedian": 35,
+    "afterMin": 40,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "small button",
+    "n": 20,
+    "beforeMin": 29,
+    "beforeMedian": 34,
+    "afterMin": 42,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "chip",
+    "n": 32,
+    "beforeMin": 22,
+    "beforeMedian": 26,
+    "afterMin": 25,
+    "afterMedian": 43,
+    "afterP10": 37
+   },
+   {
+    "kind": "shop tile",
+    "n": 22,
+    "beforeMin": 124,
+    "beforeMedian": 124,
+    "afterMin": 73,
+    "afterMedian": 92,
+    "afterP10": 73
+   }
+  ],
+  "under": [
+   "iPhone SE (1st) · Starlight shop · Aminas 54×37",
+   "iPhone SE (1st) · Starlight shop · Starlight shop 82×37",
+   "iPhone SE (1st) · Starlight shop · Rewards 58×37",
+   "iPhone SE (1st) · Starlight shop · Auras 0/5 67×37",
+   "iPhone SE (1st) · Starlight shop · Colour appearances 0/6 140×37",
+   "iPhone SE (1st) · Starlight shop · Close 70×40",
+   "iPhone 8 / SE · profile · None 45×38",
+   "iPhone 13 mini / X · profile · None 45×25",
+   "iPhone 14 · profile · None 46×37"
+  ],
+  "underCount": 9
+ },
+ "cleanup": {
+  "battles": {
+   "before": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 0,
+    "c3dFps": 9.5,
+    "drawn": 61,
+    "starts": 1,
+    "loopRunning": false,
+    "targetFps": 30,
+    "pixelRatio": 1,
+    "drawCalls": 28,
+    "triangles": 23208,
+    "geometries": 8,
+    "textures": 3,
+    "templates": 3,
+    "live": false
+   },
+   "afterFour": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 0,
+    "c3dFps": 3,
+    "drawn": 96,
+    "starts": 5,
+    "loopRunning": false,
+    "targetFps": 30,
+    "pixelRatio": 1,
+    "drawCalls": 25,
+    "triangles": 23604,
+    "geometries": 10,
+    "textures": 3,
+    "templates": 3,
+    "live": false
+   },
+   "afterEight": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 0,
+    "c3dFps": 0.9,
+    "drawn": 129,
+    "starts": 9,
+    "loopRunning": false,
+    "targetFps": 30,
+    "pixelRatio": 1,
+    "drawCalls": 25,
+    "triangles": 23604,
+    "geometries": 10,
+    "textures": 3,
+    "templates": 3,
+    "live": false
+   }
+  },
+  "previewFrames": {
+   "none": {
+    "p50": 16.7,
+    "p95": 33.4
+   },
+   "withCosmetics": {
+    "p50": 16.7,
+    "p95": 33.3
+   }
+  },
+  "preview": {
+   "after8": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 4,
+    "c3dFps": 29.5,
+    "drawn": 447,
+    "starts": 10,
+    "loopRunning": true,
+    "targetFps": 60,
+    "pixelRatio": 1,
+    "drawCalls": 5,
+    "triangles": 6254,
+    "geometries": 13,
+    "textures": 4,
+    "templates": 3,
+    "live": true
+   },
+   "after24": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 4,
+    "c3dFps": 33.4,
+    "drawn": 592,
+    "starts": 10,
+    "loopRunning": true,
+    "targetFps": 60,
+    "pixelRatio": 1,
+    "drawCalls": 5,
+    "triangles": 6254,
+    "geometries": 13,
+    "textures": 4,
+    "templates": 3,
+    "live": true
+   }
+  }
+ },
+ "decor": {
+  "starter": {
+   "placed": 6,
+   "calls": [
+    77,
+    89,
+    89
+   ],
+   "tris": [
+    145853,
+    147287,
+    151145
+   ],
+   "count": 24
+  },
+  "verdant": {
+   "placed": 6,
+   "calls": [
+    85,
+    97,
+    97
+   ],
+   "tris": [
+    152204,
+    153266,
+    157862
+   ],
+   "count": 24
+  },
+  "obsidian": {
+   "placed": 6,
+   "calls": [
+    68,
+    80,
+    80
+   ],
+   "tris": [
+    117770,
+    119096,
+    122936
+   ],
+   "count": 24
+  },
+  "celestial": {
+   "placed": 6,
+   "calls": [
+    44,
+    56,
+    56
+   ],
+   "tris": [
+    116756,
+    118346,
+    123098
+   ],
+   "count": 24
+  }
+ }
+}

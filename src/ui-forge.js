@@ -128,9 +128,11 @@
     const all = R.items(s), cnt = (k) => all.filter((it) => D.ITEMS[it.id].slot === k).length;
     const filt = '<div class="ffilt">' + [[null, 'All', all.length], ['weapon', 'Weapons', cnt('weapon')], ['armour', 'Armour', cnt('armour')], ['charm', 'Charms', cnt('charm')]].map(([k, t, n]) => '<button class="fchip' + ((fs.slot || null) === k ? ' on' : '') + '" data-act="fFilt" data-slot="' + (k || '') + '">' + t + ' <span class="muted">' + n + '</span></button>').join('') + '</div>';
     const rows = G().choices(s, inst.uid, fs.slot || null).sort((x, y) => D.GEAR_SLOTS.indexOf(x.def.slot) - D.GEAR_SLOTS.indexOf(y.def.slot) || (y.mine - x.mine) || y.gain - x.gain || y.def.tier - x.def.tier || x.item.iid - y.item.iid);
+    // Phase 21A: per slot, the free item that would add most to this Amina is marked "Recommended" (a hint only)
+    const rec = {}; rows.forEach((c) => { if (!c.wearer && c.gain > 0 && (!rec[c.def.slot] || c.gain > rec[c.def.slot].gain)) rec[c.def.slot] = c; });
     const inv = rows.length ? rows.map((c) => {
       const w = c.wearer, wBusy = c.preview.reason === 'busy';
-      const tag = w ? '<span class="wtag ' + (c.mine ? 'mine' : '') + '">' + (c.mine ? 'Equipped' : 'On ' + esc(D.SPECIES[w.sp].name) + ' (Lv ' + w.lv + ')') + '</span>' : '<span class="wtag free">In the bag</span>';
+      const tag = (rec[c.def.slot] === c ? '<span class="wtag rec21">' + I('star') + 'Recommended</span>' : '') + (w ? '<span class="wtag ' + (c.mine ? 'mine' : '') + '">' + (c.mine ? 'Equipped' : 'On ' + esc(D.SPECIES[w.sp].name) + ' (Lv ' + w.lv + ')') + '</span>' : '<span class="wtag free">In the bag</span>');
       const btn = busy || wBusy ? (wBusy && !busy ? '<small class="muted">Its wearer is in a dungeon run</small>' : '') : c.mine ? '<button class="btn small ghost" data-act="fUnequip" data-slot="' + c.def.slot + '">Remove</button>' : '<button class="btn small gold" data-act="fEquip" data-iid="' + c.item.iid + '">' + (w ? 'Move here' : 'Equip') + '</button>';
       return itemRow(c.item.id, '<div class="fi-act">' + tag + btn + '</div>', w ? 'worn' : '', 'data-id="' + c.item.id + '" data-iid="' + c.item.iid + '"', c.mine ? '' : '<div class="gx-ds">' + P().deltaChips(c.preview.diff) + '</div>');
     }).join('') : '<p class="muted">' + (all.length ? 'No ' + (fs.slot === 'armour' ? 'armour' : fs.slot + 's') + ' yet.' : 'No equipment yet.') + ' Craft, merge or buy some in the other tabs.</p>';

@@ -79,7 +79,14 @@
     t20dKeys: { label: 'Before The Two Keys (Lv 60)', make: () => { const s = base(60, 9); s.story.scenes.c_arrival = 1; s.story.scenes.c_mount = 'seen'; return s; } },
     t20dKeysLow: { label: 'Before The Two Keys (Lv 52, gear unworn)', make: () => { const s = base(52, 9); s.story.scenes.c_arrival = 1; ['ironclub', 'reefplate', 'moonstone', 'basaltmail'].forEach((id) => R.grantItem(s, id)); s.res.food = 15000; return s; } },
     t20dDone: { label: 'Campaign complete', make: () => { const s = base(60, 10); s.story.scenes.c_arrival = 1; s.story.scenes.c_mount = 'seen'; s.campaign.bosses.celestial = true; R.grantItem(s, 'keeperemblem'); R.grantItem(s, 'entityeye'); s.c20 = { seen: {}, done: Date.now(), mastery: 'eligible', celebrate: 1 }; return s; } },
+    // Phase 21A: Mastery and the Starlight shop. Test saves are marked flags.dev, and their Starlight stays in them: Restore
+    // brings back the player's own save exactly as it was.
+    t21aOpen: { label: 'Mastery just opened (Lv 60, rank 0)', make: () => { const s = SC.t20dDone.make(); delete s.c20.celebrate; s.flags.dev = true; return s; } },
+    t21aShop: { label: 'Mastery ranks 4 / 6 / 11, 900 Starlight', make: () => { const s = SC.t21aOpen.make(); const M = R.M21, at = [4, 6, 11, 0];
+      s.aminas.forEach((a, i) => { if (at[i]) a.m21 = { r: at[i], x: Math.round(M.need(at[i]) * 0.4), s: 0, t: 0 }; }); s.m21 = { sl: 900, earned: 900, spent: 0, own: {}, log: [], seen: Date.now() }; return s; } },
+    t21aAll: { label: 'Every cosmetic owned (one Amina rank 20)', make: () => { const s = SC.t21aShop.make(); s.aminas[2].m21 = { r: 20, x: 9000, s: 3, t: 0 }; Object.keys(D.COSMETICS).forEach((k) => { s.m21.own[k] = Date.now(); }); s.m21.earned = 5000; s.m21.spent = 3260; s.m21.sl = 1740; return s; } },
   };
+  UI.devScenarios = SC; // for the automated browser tests (the developer build only)
   let armed = null, armT = 0;
   const arm = (k, el) => { if (armed === k && Date.now() - armT < 4000) { armed = null; return true; } armed = k; armT = Date.now(); if (el) { el.dataset.label = el.dataset.label || el.textContent; el.textContent = 'Tap again: your save is kept on this device first'; setTimeout(() => { if (el.isConnected && el.dataset.label) el.textContent = el.dataset.label; }, 4000); } return false; };
   const load = (s) => { S.state = s; S.sanitize(s); s.currentIsland = 'celestial'; R.drain && R.drain(); S.save(); UI.closeAll(); UI.showIsland(true); };
@@ -88,7 +95,7 @@
     const r = dev0.apply(this, arguments);
     const ov = [...document.querySelectorAll('#modal-root .overlay')].pop(), at = ov && ov.querySelector('.row-actions');
     const store = ls(), has = !!(store && store.getItem(KEY));
-    if (at) at.insertAdjacentHTML('afterend', '<div class="dev20d"><div class="section-t">Phase 20D test scenarios (this device only)</div><div class="row-actions">' +
+    if (at) at.insertAdjacentHTML('afterend', '<div class="dev20d"><div class="section-t">Phase 20D and 21A test scenarios (this device only)</div><div class="row-actions">' +
       Object.keys(SC).map((k) => '<button class="btn small" data-act="t20d" data-k="' + k + '">' + SC[k].label + '</button>').join('') +
       '<button class="btn small gold" data-act="t20dRestore"' + (has ? '' : ' disabled') + '>Restore my save</button></div></div>');
     return r;

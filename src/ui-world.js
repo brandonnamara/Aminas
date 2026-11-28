@@ -52,9 +52,11 @@
   // Smoothly centre the camera on a world point (respects reduced motion).
   UI.panTo = function (wx, wy, z) {
     const c = camFor(UI.wv.iid), to = clampCam({ x: wx, y: wy, z: z || Math.max(c.z, 0.62) });
-    if (UI.calm()) { Object.assign(c, to); applyCam(); return; }
-    const from = { x: c.x, y: c.y, z: c.z }, t0 = performance.now(), dur = 420;
-    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); c.x = from.x + (to.x - from.x) * e; c.y = from.y + (to.y - from.y) * e; c.z = from.z + (to.z - from.z) * e; applyCam(); if (k < 1) requestAnimationFrame(step); };
+    if (UI.calm()) { Object.assign(c, to); applyCam(); UI.panning = 0; return; }
+    // Phase 21A: UI.panning is the number of camera moves still under way (0 when the view has settled), so a tap or a
+    // test can wait for the camera rather than for time; under heavy load a move can take far longer than its 420 ms
+    const from = { x: c.x, y: c.y, z: c.z }, t0 = performance.now(), dur = 420; UI.panning = (UI.panning | 0) + 1;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); c.x = from.x + (to.x - from.x) * e; c.y = from.y + (to.y - from.y) * e; c.z = from.z + (to.z - from.z) * e; applyCam(); if (k < 1) requestAnimationFrame(step); else UI.panning = Math.max(0, (UI.panning | 0) - 1); };
     requestAnimationFrame(step);
   };
   UI.focusFoot = function (x, y, w, h, z) { const [cx, cy] = Iso.center(x, y, w, h); UI.panTo(cx, cy - 30, z); };
