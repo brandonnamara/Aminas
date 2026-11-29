@@ -140,6 +140,9 @@
   };
   wrapPay(R, 'resolveBattle', attach);
   if (R.Survival) wrapPay(R.Survival, 'resolve', attach);
+  // Phase 21B: the Island Boss rematch pays battle XP through its own resolve; it is wrapped the same way (exported
+  // for that one use, so the rule "Mastery only inside a won battle's pay-out" stays in this file)
+  M._wrapPay = (obj, key) => wrapPay(obj, key, attach);
 
   /* ================================================================ unlock */
   // shown once: st.m21.seen. A save that completes the campaign gets it after the completion card; an older completed

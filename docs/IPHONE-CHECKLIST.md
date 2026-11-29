@@ -1,4 +1,4 @@
-# Physical iPhone test checklist (Phase 21A; Phase 20D sections kept)
+# Physical iPhone test checklist (Phase 21B; Phase 20D and 21A sections kept)
 
 This is for the project owner, on a real iPhone. None of it has been done by Claude: every result so far comes from
 automated simulation or from headless Chromium with software WebGL. Please note the device, the iOS version and the
@@ -6,12 +6,12 @@ browser (Safari, or added to the Home Screen) with your results.
 
 **Before you start**
 
-1. Open the development preview (Aminas UI 8, v52) in Safari, in **landscape**.
+1. Open the development preview (Aminas UI 8, v53) in Safari, in **landscape**.
 2. Export your save first: **Settings → Export save file**. Keep the file.
 3. Charge to about 80%, unplug, and note the battery percentage and the time.
 
 **Shortcuts for testing** are in the **Developer panel** (**Settings**, then tap the version number seven times), under
-**Phase 20D and 21A test scenarios**:
+**Phase 20D and 21A test scenarios** (the 21B ones are listed there too):
 
 - How the buttons work:
   - Each button keeps a copy of your current save on the phone, then loads a ready-made save.
@@ -24,6 +24,8 @@ browser (Safari, or added to the Home Screen) with your results.
   - **Mastery just opened (Lv 60, rank 0).** The Mastery announcement shows on arrival.
   - **Mastery ranks 4 / 6 / 11, 900 Starlight.** For the shop, wearing cosmetics and battles with an aura.
   - **Every cosmetic owned (one Amina rank 20).** For decorations, titles and every aura and colour.
+  - **21B: Endgame hub, some trials done.** For the Endgame hub, advanced trials and rematches.
+  - **21B: Companion wears an aura (rank 11).** For auras on the island.
   - Test saves are marked as such; Starlight earned in them stays in them.
 - **Restore my save** puts your own save back exactly. Use it when you have finished.
 
@@ -188,6 +190,74 @@ Use "Mastery just opened" first, then "Mastery ranks 4 / 6 / 11, 900 Starlight".
   are kept (also after closing Safari completely).
 - [ ] **Save.** Export, then import. Ranks, Starlight, owned cosmetics, what each Amina wears and placed decorations
   are unchanged.
+
+## 17. The Endgame hub (Phase 21B; use "21B: Endgame hub, some trials done")
+
+- [ ] **Where it is.** **Battle** shows a third card, **Endgame**. On a save before the end of the story there is no
+  such card.
+- [ ] **The hub.** It shows Starlight, trials done (21 / 120), rematches won (1 / 4) and the best Mastery rank. Each of
+  the nine entries opens its screen: Mastery, the Starlight shop, advanced trials, rematches, Survival, Island
+  Defence, Hide & Seek, the Codex and the endgame achievements.
+- [ ] **Safe areas.** Nothing in the hub, the trial list or the rematch screen sits under the notch or the Dynamic
+  Island, and the bottom buttons clear the home indicator.
+
+## 18. Advanced trials (Phase 21B)
+
+- [ ] **The list.** **Advanced trials** shows ten dungeons per island with three marks each. Tapping one opens its
+  dungeon, with **Advanced trials** under the standard challenges.
+- [ ] **Duo Trial.** **Begin** opens the party picker with room for two. A third Amina cannot be added. The rules show
+  before entry. In battle, a line under the dungeon label reads "Duo Trial · 0 of 10 won".
+- [ ] **Endurance Trial.** After each won battle, health is **not** restored (only the springs between sections help).
+  The result card says "no after-battle mending".
+- [ ] **Tactical Trial.** It starts at the guardian. The picker shows which answers your party has (guard, soak, stun,
+  switch). Guard the charged move: the battle line counts it. Let one land unguarded: a message says the attempt is
+  over and the fight can still be finished.
+- [ ] **Completion.** Finishing a trial shows "… Trial complete" on the result card, with its Starlight. Doing it
+  again pays no more Starlight.
+- [ ] **Leaving and restarting.** Leave mid-attempt: the attempt ends. **Restart the attempt** starts it again from its
+  first battle.
+- [ ] **Closing the game mid-battle.** Start a trial battle, then close Safari completely and reopen. The dungeon
+  screen says the attempt was interrupted and offers a restart. (This is on purpose: reloading cannot undo a lost
+  fight.)
+- [ ] **A strong party.** With level-60 Aminas on a Starter guardian, the Tactical picker says you may need to hold
+  back for a turn or two. Is that clear and comfortable?
+
+## 19. Island Boss rematches (Phase 21B)
+
+- [ ] **The screen.** Four bosses, each with its level, the recommended level, a tactics note and your record.
+- [ ] **The Two Keys.** A rematch plays both stages in one battle, with its own music. No story scene plays and
+  nothing unlocks. The result card shows the first win's Starlight once.
+- [ ] **Again and Back.** **Again** starts a fresh encounter; **Back to rematches** returns to the list.
+- [ ] **Leaving.** Leaving a rematch mid-fight records nothing.
+
+## 20. Island companion auras (Phase 21B; use "21B: Companion wears an aura")
+
+- [ ] **On the island.** The companion shows small rising motes in its aura's colours, behind it. Its shape is easy
+  to read, and the motes never cover its face.
+- [ ] **Only when worn.** Aminas without an aura show nothing. Remove the aura in the Mastery screen: it disappears
+  from the island.
+- [ ] **Quality.** High: six motes. Balanced: four. Battery Saver: no motes, only a faint glow at the feet.
+- [ ] **Reduce Motion.** The motes hold still.
+- [ ] **3D island off.** The aura still shows on the 2D island.
+- [ ] **Smoothness.** Panning the island with two auras worn feels the same as without them.
+
+## 21. Touch accuracy (Phase 21B)
+
+- [ ] **Small phones.** On the smallest phone you have, the Mastery tabs, shop categories, Collection filters and the
+  dungeon list's island chips each respond to a tap just outside them.
+- [ ] **Never a purchase by accident.** Tap just outside **Buy** on a purchase confirmation, outside **Leave** or
+  **Restart**, and outside the reset button in Settings. Nothing happens; only a direct tap works.
+
+## 22. Phase 21B: a long session, battery and backgrounding
+
+- [ ] **Extended Survival.** Play Survival for 30 minutes with an aura worn on the island and in battle. Note the
+  battery drop and how warm the phone gets, and compare with sections 11 and 16.
+- [ ] **Rematches back to back.** Play ten rematches in a row. The game stays smooth, with no slowdown by the tenth.
+- [ ] **Backgrounding.** Background the game in the middle of a trial (between battles), then come back. The attempt
+  is still eligible. Do the same during a battle and come back after a minute: the battle continues (backgrounding
+  is not closing).
+- [ ] **Save.** Export, then import. Trials completed, rematch records, titles, Starlight and worn cosmetics are
+  unchanged.
 
 ## When you have finished
 

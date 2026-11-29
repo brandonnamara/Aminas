@@ -1,0 +1,3594 @@
+{
+ "note": "Phase 21B simulation (tools/p21b-sim.js): rule-level, scripted agent, real game rules; 4.5 s per turn, 12 s per battle, 30 s per attempt. Not real gameplay and not an iPhone.",
+ "seeds": [
+  11,
+  22
+ ],
+ "attemptsPerSeed": 4,
+ "matrix": {
+  "forgottenroad": {
+   "name": "The Forgotten Road",
+   "island": "starter",
+   "rec": 4,
+   "boss": "The Waywarden",
+   "req": "It has no charged move. Break both of its barriers with special moves, then win.",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.6,
+    "turns": 25,
+    "holds": 24,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before raising a barrier to break.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 2.1,
+    "holds": 2.1,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before raising a barrier to break.": 8
+    }
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "gatheringhall": {
+   "name": "The Gathering Hall",
+   "island": "starter",
+   "rec": 5,
+   "boss": "The Lamplighter",
+   "req": "Answer every Lights Out it lands (at least one); none may land unanswered.",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "reliquary": {
+   "name": "The Overgrown Reliquary",
+   "island": "starter",
+   "rec": 6,
+   "boss": "Rootbound Sentinel",
+   "req": "Answer every Root Crush it lands (at least one); none may land unanswered.",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 3,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {},
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "drownedsteps": {
+   "name": "The Drowned Steps",
+   "island": "starter",
+   "rec": 8,
+   "boss": "The Tidewarden",
+   "req": "Answer every Undertow it lands (at least one); none may land unanswered.",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "coldkiln": {
+   "name": "The Cold Kiln",
+   "island": "starter",
+   "rec": 10,
+   "boss": "The Kiln Mother",
+   "req": "Answer every Kiln Flare it lands (at least one); none may land unanswered.",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 3,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {},
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "hollowveil": {
+   "name": "The Hollow Veil",
+   "island": "starter",
+   "rec": 12,
+   "boss": "Keeper of Unsaid Things",
+   "req": "Answer every Unsaid Verdict it lands (at least one); none may land unanswered.",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "lanternorchard": {
+   "name": "The Lantern Orchard",
+   "island": "starter",
+   "rec": 14,
+   "boss": "The Orchard Keeper",
+   "req": "Answer every Lamp Glare it lands (at least one); none may land unanswered.",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4.4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "windstair": {
+   "name": "The Windworn Stair",
+   "island": "starter",
+   "rec": 16,
+   "boss": "The Weathervane",
+   "req": "Answer every Gale Force it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "resonancescar": {
+   "name": "The Resonance Scar",
+   "island": "starter",
+   "rec": 18,
+   "boss": "The Echo at the Centre",
+   "req": "Answer every Resonant Collapse it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "heartwood": {
+   "name": "The Heartwood",
+   "island": "starter",
+   "rec": 20,
+   "boss": "The Heartwood Stag",
+   "req": "Answer every Prismfall it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 3,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "v_mossgate": {
+   "name": "The Mossgate Steps",
+   "island": "verdant",
+   "rec": 22,
+   "boss": "The Moss Bastion",
+   "req": "Answer every Root Crush it lands (at least one); none may land unanswered.",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10.3,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10.3,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.6,
+    "turns": 25,
+    "holds": 24,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Root Crush landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 1.5,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 3,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {},
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "v_aqueduct": {
+   "name": "The Drowned Aqueduct",
+   "island": "verdant",
+   "rec": 24,
+   "boss": "The Sluice Warden",
+   "req": "Answer every Floodgate it lands (at least one); none may land unanswered.",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 10,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.9,
+    "turns": 3,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "v_spore": {
+   "name": "Spore Hollow",
+   "island": "verdant",
+   "rec": 25,
+   "boss": "The Spore Mother",
+   "req": "Answer every Spore Bloom it lands (at least one); none may land unanswered.",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 12,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 12,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {},
+    "team": [
+     "emberix",
+     "zephyr",
+     "cannonis"
+    ]
+   }
+  },
+  "v_archive": {
+   "name": "The Ivy Archive",
+   "island": "verdant",
+   "rec": 27,
+   "boss": "The Archivist",
+   "req": "Answer every Archive Seal it lands (at least one); none may land unanswered.",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.3,
+    "turns": 23.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.3,
+    "turns": 23.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.97,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.1,
+    "turns": 5,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 6.8,
+    "holds": 0,
+    "answers": 2.3,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 75,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 1.5,
+    "answers": 0.8,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2
+    },
+    "team": [
+     "cannonis",
+     "emberix",
+     "cannonis"
+    ]
+   }
+  },
+  "v_glow": {
+   "name": "The Glowworm Terraces",
+   "island": "verdant",
+   "rec": 28,
+   "boss": "The Lantern Wyrm",
+   "req": "Answer every Ember Canopy it lands (at least one); none may land unanswered.",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 12,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 12,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.1,
+    "turns": 5.1,
+    "holds": 0,
+    "answers": 1.1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {},
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "v_twinshrine": {
+   "name": "The Twin Shrine",
+   "island": "verdant",
+   "rec": 30,
+   "boss": "The Dawn Warden",
+   "req": "Answer every Twin Eclipse it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 12.3,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 12.3,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1.1,
+    "turns": 5,
+    "holds": 2,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Twin Eclipse landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "v_canopy": {
+   "name": "The Canopy Walk",
+   "island": "verdant",
+   "rec": 31,
+   "boss": "The Canopy Squall",
+   "req": "Answer every Gale Force it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 11.9,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.4,
+    "turns": 11.9,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2,
+    "turns": 17.5,
+    "holds": 15,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Gale Force landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 6,
+    "holds": 0,
+    "answers": 2,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "v_moonwell": {
+   "name": "The Moonwell",
+   "island": "verdant",
+   "rec": 33,
+   "boss": "The Moonwell Serpent",
+   "req": "Answer every Tidal Hymn it lands (at least one); none may land unanswered.",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 11.1,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.3,
+    "turns": 11.1,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.6,
+    "turns": 26,
+    "holds": 24,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Tidal Hymn landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 1,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "v_choir": {
+   "name": "The Choir of Roots",
+   "island": "verdant",
+   "rec": 34,
+   "boss": "The Third Voice",
+   "req": "Answer every Resonant Collapse it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.7,
+    "turns": 16,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.7,
+    "turns": 16,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.4,
+    "turns": 22.3,
+    "holds": 18.4,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Resonant Collapse landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 6,
+    "holds": 0,
+    "answers": 2,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "v_elderroot": {
+   "name": "The Elder Root",
+   "island": "verdant",
+   "rec": 36,
+   "boss": "The Forest Crown",
+   "req": "Answer every Crown of Thorns it lands (at least one); none may land unanswered. Break each barrier it raises with a special move (it announces each one a turn ahead).",
+   "sl": 6,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4,
+    "turns": 20,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4,
+    "turns": 20,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.1,
+    "turns": 5,
+    "holds": 1,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 7,
+    "holds": 1,
+    "answers": 2,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 0,
+    "minutes": 0.8,
+    "turns": 2,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before raising a barrier to break.": 8
+    },
+    "team": [
+     "emberix",
+     "zephyr",
+     "cannonis"
+    ]
+   }
+  },
+  "o_cinder": {
+   "name": "The Cinder Steps",
+   "island": "obsidian",
+   "rec": 38,
+   "boss": "The Cinder Warden",
+   "req": "Answer every Ashfall it lands (at least one); none may land unanswered.",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.8,
+    "turns": 30.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.8,
+    "turns": 30.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.92,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.1,
+    "turns": 5,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.4,
+    "turns": 9.6,
+    "holds": 0,
+    "answers": 3.4,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 38,
+    "minutes": 1,
+    "turns": 4.5,
+    "holds": 1,
+    "answers": 0.6,
+    "lowHp": 1,
+    "why": {
+     "Ashfall landed unanswered.": 2,
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 3
+    },
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "o_kilns": {
+   "name": "The Glasswick Kilns",
+   "island": "obsidian",
+   "rec": 39,
+   "boss": "The Glassblower",
+   "req": "Answer every Molten Glaze it lands (at least one); none may land unanswered.",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.2,
+    "turns": 22.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.2,
+    "turns": 22.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.99,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 6.5,
+    "holds": 0,
+    "answers": 1.8,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 38,
+    "minutes": 1,
+    "turns": 3.9,
+    "holds": 1.6,
+    "answers": 0.6,
+    "lowHp": 1,
+    "why": {
+     "Molten Glaze landed unanswered.": 2,
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 3
+    },
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "o_rookery": {
+   "name": "The Basalt Rookery",
+   "island": "obsidian",
+   "rec": 40,
+   "boss": "The Rookery Matriarch",
+   "req": "Answer every Cinder Dive it lands (at least one); none may land unanswered.",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.8,
+    "turns": 17.1,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.8,
+    "turns": 17.1,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.99,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 7,
+    "holds": 0,
+    "answers": 2,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 2,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {},
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "o_quench": {
+   "name": "The Quench Pools",
+   "island": "obsidian",
+   "rec": 41,
+   "boss": "The Quenchwarden",
+   "req": "Answer every Cold Quench it lands (at least one); none may land unanswered.",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.6,
+    "turns": 27.9,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.6,
+    "turns": 27.9,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.95,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1.4,
+    "turns": 9,
+    "holds": 4,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Cold Quench landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "o_seams": {
+   "name": "The Deep Seams",
+   "island": "obsidian",
+   "rec": 42,
+   "boss": "The Lamp-Eater",
+   "req": "Answer every Blackout it lands (at least one); none may land unanswered.",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.9,
+    "turns": 31.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.99,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.9,
+    "turns": 31.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.9,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1.8,
+    "turns": 15,
+    "holds": 12,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Blackout landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 6.9,
+    "holds": 0,
+    "answers": 2.1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "o_gallery": {
+   "name": "The Mirror Gallery",
+   "island": "obsidian",
+   "rec": 43,
+   "boss": "The Dusk Warden",
+   "req": "Answer every Night Glass it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.8,
+    "turns": 17.8,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 3.8,
+    "turns": 17.8,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.99,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.1,
+    "turns": 19.1,
+    "holds": 17.6,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Night Glass landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "o_hollows": {
+   "name": "The Magenta Hollows",
+   "island": "obsidian",
+   "rec": 44,
+   "boss": "The Lantern Below",
+   "req": "Answer every Shatterlight it lands (at least one); none may land unanswered. An unanswered move would ring an echo, so answer the first.",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.1,
+    "turns": 34.8,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.89,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.1,
+    "turns": 34.8,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.77,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1,
+    "turns": 4.6,
+    "holds": 0.5,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Shatterlight landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.1,
+    "turns": 6,
+    "holds": 0,
+    "answers": 1.5,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "o_orchard": {
+   "name": "The Charred Orchard",
+   "island": "obsidian",
+   "rec": 45,
+   "boss": "The Ashbloom",
+   "req": "Answer every Ashbloom it lands (at least one); none may land unanswered.",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.1,
+    "turns": 34.8,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.1,
+    "turns": 34.8,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.88,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.1,
+    "turns": 5,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.4,
+    "turns": 9.5,
+    "holds": 0,
+    "answers": 3.3,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 75,
+    "minutes": 0.9,
+    "turns": 3.3,
+    "holds": 1.5,
+    "answers": 0.8,
+    "lowHp": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2
+    },
+    "team": [
+     "emberix",
+     "zephyr",
+     "cannonis"
+    ]
+   }
+  },
+  "o_bellows": {
+   "name": "The Great Bellows",
+   "island": "obsidian",
+   "rec": 46,
+   "boss": "The Bellows Wind",
+   "req": "Answer every Furnace Draught it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.4,
+    "turns": 38.3,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.98,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.2,
+    "turns": 36.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.82,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.3,
+    "turns": 20.9,
+    "holds": 17.8,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Furnace Draught landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.4,
+    "turns": 9.5,
+    "holds": 0,
+    "answers": 3.3,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "o_forge": {
+   "name": "The Heart of the Forge",
+   "island": "obsidian",
+   "rec": 47,
+   "boss": "The Forge Heart",
+   "req": "Answer every Heart of the Forge it lands (at least one); none may land unanswered. Break each barrier it raises with a special move (it announces each one a turn ahead).",
+   "sl": 10,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 7.1,
+    "turns": 61.1,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.82,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 6.6,
+    "turns": 55,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.7,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 88,
+    "minutes": 1.6,
+    "turns": 12,
+    "holds": 2,
+    "answers": 3.3,
+    "lowHp": 1,
+    "why": {
+     "Heart of the Forge landed unanswered.": 1
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.6,
+    "turns": 11.5,
+    "holds": 2.5,
+    "answers": 3.6,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 63,
+    "minutes": 1.2,
+    "turns": 7.1,
+    "holds": 1.6,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {
+     "Heart of the Forge landed unanswered.": 3
+    },
+    "team": [
+     "cannonis",
+     "kairyu",
+     "cannonis"
+    ]
+   }
+  },
+  "c_cloudstair": {
+   "name": "Cloudstair Landing",
+   "island": "celestial",
+   "rec": 48,
+   "boss": "The Stair Warden",
+   "req": "Answer every Updraft it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.)",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.7,
+    "turns": 29.4,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.7,
+    "turns": 29.4,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.84,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.9,
+    "turns": 29.1,
+    "holds": 24,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Updraft landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.6,
+    "turns": 12,
+    "holds": 0,
+    "answers": 4.5,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "c_starfall": {
+   "name": "Starfall Terrace",
+   "island": "celestial",
+   "rec": 49,
+   "boss": "The Shard Gardener",
+   "req": "Answer every Starfall it lands (at least one); none may land unanswered.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.1,
+    "turns": 34.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.1,
+    "turns": 34.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.89,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1.4,
+    "turns": 8.9,
+    "holds": 3.8,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Starfall landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 7,
+    "holds": 0,
+    "answers": 2,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "c_orrery": {
+   "name": "The Orrery Wheel",
+   "island": "celestial",
+   "rec": 50,
+   "boss": "The Orrery Keeper",
+   "req": "Answer every Orrery Turn it lands (at least one); none may land unanswered.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 7.2,
+    "turns": 62,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.6,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 6.5,
+    "turns": 53.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.7,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 38,
+    "minutes": 1.4,
+    "turns": 8.8,
+    "holds": 0,
+    "answers": 1.5,
+    "lowHp": 1,
+    "why": {
+     "Orrery Turn landed unanswered.": 5
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.6,
+    "turns": 11.9,
+    "holds": 0,
+    "answers": 4.5,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 38,
+    "minutes": 1.2,
+    "turns": 7,
+    "holds": 0,
+    "answers": 0.8,
+    "lowHp": 1,
+    "why": {
+     "Orrery Turn landed unanswered.": 5
+    },
+    "team": [
+     "cannonis",
+     "emberix",
+     "cannonis"
+    ]
+   }
+  },
+  "c_cistern": {
+   "name": "Cloud Sea Cistern",
+   "island": "celestial",
+   "rec": 51,
+   "boss": "The Mist Serpent",
+   "req": "Answer every Cloudburst it lands (at least one); none may land unanswered.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.7,
+    "turns": 29.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.7,
+    "turns": 29.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.89,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2.2,
+    "turns": 19.8,
+    "holds": 16.8,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Cloudburst landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1,
+    "turns": 4,
+    "holds": 0,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "c_lens": {
+   "name": "The Lens Gallery",
+   "island": "celestial",
+   "rec": 52,
+   "boss": "The Focal Lantern",
+   "req": "Answer every Focal Ray it lands (at least one); none may land unanswered. An unanswered move would ring an echo, so answer the first.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 6.5,
+    "turns": 52.8,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.6,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.9,
+    "turns": 45.1,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.71,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1.4,
+    "turns": 9.3,
+    "holds": 3.8,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Focal Ray landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 7.3,
+    "holds": 0,
+    "answers": 2.1,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "c_twinhall": {
+   "name": "The Hall of Two Doors",
+   "island": "celestial",
+   "rec": 53,
+   "boss": "The Dusk Steward",
+   "req": "Answer every Twin Dusk it lands (at least one); none may land unanswered.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.8,
+    "turns": 30.3,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.8,
+    "turns": 30.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.81,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2,
+    "turns": 16.9,
+    "holds": 13.9,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Twin Dusk landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.2,
+    "turns": 7,
+    "holds": 0,
+    "answers": 2,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "c_chart": {
+   "name": "The Chart Room",
+   "island": "celestial",
+   "rec": 54,
+   "boss": "The Hour Clerk",
+   "req": "Answer every Hour Seal it lands (at least one); none may land unanswered. Break each barrier it raises with a special move (it announces each one a turn ahead).",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 6.7,
+    "turns": 56.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.6,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 6.5,
+    "turns": 53.4,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.68,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 38,
+    "minutes": 2.1,
+    "turns": 18.3,
+    "holds": 4,
+    "answers": 5.1,
+    "lowHp": 1,
+    "why": {
+     "Hour Seal landed unanswered.": 5
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 88,
+    "minutes": 2.9,
+    "turns": 29.5,
+    "holds": 6.1,
+    "answers": 11.5,
+    "lowHp": 1,
+    "why": {
+     "Hour Seal landed unanswered.": 1
+    }
+   },
+   "tacticSwitch": {
+    "n": 8,
+    "success": 38,
+    "minutes": 1.3,
+    "turns": 8.3,
+    "holds": 1.3,
+    "answers": 1,
+    "lowHp": 1,
+    "why": {
+     "Hour Seal landed unanswered.": 5
+    },
+    "team": [
+     "cannonis",
+     "emberix",
+     "cannonis"
+    ]
+   }
+  },
+  "c_bellloft": {
+   "name": "The Bell Loft",
+   "island": "celestial",
+   "rec": 55,
+   "boss": "The Cracked Bell",
+   "req": "Answer every Bell Toll it lands (at least one); none may land unanswered. (It cannot be resisted, so switching does not answer it.) An unanswered move would ring an echo, so answer the first.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.4,
+    "turns": 38.9,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.96,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.4,
+    "turns": 38.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.69,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1.4,
+    "turns": 8.8,
+    "holds": 2.5,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Bell Toll landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.3,
+    "turns": 7.4,
+    "holds": 0,
+    "answers": 2.3,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "c_dome": {
+   "name": "The Shadowed Dome",
+   "island": "celestial",
+   "rec": 56,
+   "boss": "The Night Curator",
+   "req": "Answer every Umbral Hush it lands (at least one); none may land unanswered.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.8,
+    "turns": 30.6,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 4.8,
+    "turns": 31.1,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.76,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 1.3,
+    "turns": 8,
+    "holds": 3,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {
+     "Umbral Hush landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.8,
+    "turns": 15,
+    "holds": 0,
+    "answers": 5.9,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  },
+  "c_threshold": {
+   "name": "The Threshold",
+   "island": "celestial",
+   "rec": 57,
+   "boss": "The Two Keys",
+   "req": "Answer each Key’s charged move (Keeper’s Dawn and The Closing Door) every time it lands; none may land unanswered.",
+   "sl": 16,
+   "duo": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.4,
+    "turns": 38.5,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 1,
+    "why": {}
+   },
+   "endure": {
+    "n": 8,
+    "success": 100,
+    "minutes": 5.6,
+    "turns": 41.4,
+    "holds": 0,
+    "answers": 0,
+    "lowHp": 0.69,
+    "why": {}
+   },
+   "tactic": {
+    "n": 8,
+    "success": 0,
+    "minutes": 2,
+    "turns": 17.6,
+    "holds": 9.4,
+    "answers": 0.8,
+    "lowHp": 1,
+    "why": {
+     "Keeper’s Dawn landed unanswered.": 8
+    }
+   },
+   "tacticGuard": {
+    "n": 8,
+    "success": 100,
+    "minutes": 1.7,
+    "turns": 14,
+    "holds": 1.3,
+    "answers": 3.8,
+    "lowHp": 1,
+    "why": {}
+   },
+   "tacticSwitch": {
+    "na": "its move cannot be resisted"
+   }
+  }
+ },
+ "duo": {
+  "o_cinder": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_kilns": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_rookery": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_quench": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_seams": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_gallery": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_hollows": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_orchard": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_bellows": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 50,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "o_forge": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_cloudstair": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_starfall": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_orrery": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_cistern": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_lens": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_twinhall": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_chart": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_bellloft": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 100
+  },
+  "c_dome": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 88,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 63
+  },
+  "c_threshold": {
+   "Lumifern + Cannonis (geared)": 100,
+   "Terraflora + Zeep (guards, no gear)": 100,
+   "Kairyu + Gaiaroki (no gear)": 100,
+   "Lumifern + Cannonis, no gear, moves Lv 1": 88
+  }
+ },
+ "twoKeys": {
+  "Lumifern + Cannonis (geared, moves 5)": {
+   "n": 8,
+   "success": 100,
+   "minutes": 5.4,
+   "turns": 38.5,
+   "holds": 0,
+   "answers": 0,
+   "lowHp": 1,
+   "why": {},
+   "lostAtBattle": []
+  },
+  "Lumifern + Cannonis, no gear, moves 1": {
+   "n": 8,
+   "success": 88,
+   "minutes": 7.5,
+   "turns": 66.3,
+   "holds": 0,
+   "answers": 0,
+   "lowHp": 0.54,
+   "why": {
+    "The party was defeated, which ends the attempt.": 1
+   },
+   "lostAtBattle": [
+    10
+   ]
+  },
+  "Terraflora + Zeep (guards)": {
+   "n": 8,
+   "success": 100,
+   "minutes": 6.5,
+   "turns": 53,
+   "holds": 0,
+   "answers": 0,
+   "lowHp": 0.83,
+   "why": {},
+   "lostAtBattle": []
+  },
+  "Umbrit + Zeep (dark + metal)": {
+   "n": 8,
+   "success": 100,
+   "minutes": 6,
+   "turns": 46.5,
+   "holds": 0,
+   "answers": 0,
+   "lowHp": 0.9,
+   "why": {},
+   "lostAtBattle": []
+  },
+  "Lumifern + Cannonis · imperfect play": {
+   "n": 8,
+   "success": 100,
+   "minutes": 5.5,
+   "turns": 39.6,
+   "holds": 0,
+   "answers": 0,
+   "lowHp": 0.97,
+   "why": {},
+   "lostAtBattle": []
+  }
+ },
+ "tactical": {
+  "forgottenroad": {
+   "atLevel": 7,
+   "success": 0,
+   "holds": 24,
+   "answers": 0,
+   "at60holds": 24,
+   "kinds": {}
+  },
+  "gatheringhall": {
+   "atLevel": 8,
+   "success": 0,
+   "holds": 1.5,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "reliquary": {
+   "atLevel": 9,
+   "success": 0,
+   "holds": 24,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "drownedsteps": {
+   "atLevel": 11,
+   "success": 0,
+   "holds": 2,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "coldkiln": {
+   "atLevel": 13,
+   "success": 100,
+   "holds": 0,
+   "answers": 1,
+   "at60holds": 2,
+   "kinds": {
+    "switch": 8
+   }
+  },
+  "hollowveil": {
+   "atLevel": 15,
+   "success": 0,
+   "holds": 0,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "lanternorchard": {
+   "atLevel": 17,
+   "success": 0,
+   "holds": 2,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "windstair": {
+   "atLevel": 19,
+   "success": 0,
+   "holds": 2,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "resonancescar": {
+   "atLevel": 21,
+   "success": 0,
+   "holds": 4.8,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "heartwood": {
+   "atLevel": 23,
+   "success": 0,
+   "holds": 22.8,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "v_mossgate": {
+   "atLevel": 25,
+   "success": 38,
+   "holds": 0,
+   "answers": 1.4,
+   "at60holds": 24,
+   "kinds": {
+    "switch": 8,
+    "soak": 3
+   }
+  },
+  "v_aqueduct": {
+   "atLevel": 27,
+   "success": 0,
+   "holds": 10.6,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "v_spore": {
+   "atLevel": 28,
+   "success": 0,
+   "holds": 0,
+   "answers": 1,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8
+   }
+  },
+  "v_archive": {
+   "atLevel": 30,
+   "success": 0,
+   "holds": 0,
+   "answers": 1.9,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8,
+    "soak": 7
+   }
+  },
+  "v_glow": {
+   "atLevel": 31,
+   "success": 75,
+   "holds": 0,
+   "answers": 1.8,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8,
+    "soak": 6
+   }
+  },
+  "v_twinshrine": {
+   "atLevel": 33,
+   "success": 0,
+   "holds": 13.3,
+   "answers": 0,
+   "at60holds": 2,
+   "kinds": {}
+  },
+  "v_canopy": {
+   "atLevel": 34,
+   "success": 0,
+   "holds": 16.4,
+   "answers": 0,
+   "at60holds": 15,
+   "kinds": {}
+  },
+  "v_moonwell": {
+   "atLevel": 36,
+   "success": 0,
+   "holds": 4,
+   "answers": 0,
+   "at60holds": 24,
+   "kinds": {}
+  },
+  "v_choir": {
+   "atLevel": 37,
+   "success": 0,
+   "holds": 4.1,
+   "answers": 0,
+   "at60holds": 18.4,
+   "kinds": {}
+  },
+  "v_elderroot": {
+   "atLevel": 39,
+   "success": 75,
+   "holds": 0.9,
+   "answers": 1.8,
+   "at60holds": 1,
+   "kinds": {
+    "switch": 14
+   }
+  },
+  "o_cinder": {
+   "atLevel": 41,
+   "success": 75,
+   "holds": 0,
+   "answers": 1.8,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8,
+    "soak": 6
+   }
+  },
+  "o_kilns": {
+   "atLevel": 42,
+   "success": 75,
+   "holds": 0,
+   "answers": 1.8,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8,
+    "soak": 6
+   }
+  },
+  "o_rookery": {
+   "atLevel": 43,
+   "success": 75,
+   "holds": 0,
+   "answers": 1.6,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8,
+    "soak": 5
+   }
+  },
+  "o_quench": {
+   "atLevel": 44,
+   "success": 0,
+   "holds": 3,
+   "answers": 0,
+   "at60holds": 4,
+   "kinds": {}
+  },
+  "o_seams": {
+   "atLevel": 45,
+   "success": 0,
+   "holds": 0,
+   "answers": 0,
+   "at60holds": 12,
+   "kinds": {}
+  },
+  "o_gallery": {
+   "atLevel": 46,
+   "success": 0,
+   "holds": 14.4,
+   "answers": 0,
+   "at60holds": 17.6,
+   "kinds": {}
+  },
+  "o_hollows": {
+   "atLevel": 47,
+   "success": 0,
+   "holds": 0,
+   "answers": 0,
+   "at60holds": 0.5,
+   "kinds": {}
+  },
+  "o_orchard": {
+   "atLevel": 48,
+   "success": 38,
+   "holds": 0,
+   "answers": 1,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8
+   }
+  },
+  "o_bellows": {
+   "atLevel": 49,
+   "success": 0,
+   "holds": 11.9,
+   "answers": 0,
+   "at60holds": 17.8,
+   "kinds": {}
+  },
+  "o_forge": {
+   "atLevel": 50,
+   "success": 13,
+   "holds": 2,
+   "answers": 3.4,
+   "at60holds": 2,
+   "kinds": {
+    "switch": 22,
+    "soak": 5
+   }
+  },
+  "c_cloudstair": {
+   "atLevel": 51,
+   "success": 0,
+   "holds": 13,
+   "answers": 0.3,
+   "at60holds": 24,
+   "kinds": {
+    "soak": 2
+   }
+  },
+  "c_starfall": {
+   "atLevel": 52,
+   "success": 0,
+   "holds": 10.4,
+   "answers": 0,
+   "at60holds": 3.8,
+   "kinds": {}
+  },
+  "c_orrery": {
+   "atLevel": 53,
+   "success": 0,
+   "holds": 0,
+   "answers": 1.6,
+   "at60holds": 0,
+   "kinds": {
+    "switch": 8,
+    "soak": 5
+   }
+  },
+  "c_cistern": {
+   "atLevel": 54,
+   "success": 0,
+   "holds": 10.3,
+   "answers": 0.1,
+   "at60holds": 16.8,
+   "kinds": {
+    "soak": 1
+   }
+  },
+  "c_lens": {
+   "atLevel": 55,
+   "success": 0,
+   "holds": 0,
+   "answers": 0,
+   "at60holds": 3.8,
+   "kinds": {}
+  },
+  "c_twinhall": {
+   "atLevel": 56,
+   "success": 0,
+   "holds": 17.5,
+   "answers": 0,
+   "at60holds": 13.9,
+   "kinds": {}
+  },
+  "c_chart": {
+   "atLevel": 57,
+   "success": 38,
+   "holds": 7.4,
+   "answers": 9.4,
+   "at60holds": 4,
+   "kinds": {
+    "switch": 71,
+    "soak": 4
+   }
+  },
+  "c_bellloft": {
+   "atLevel": 58,
+   "success": 0,
+   "holds": 0,
+   "answers": 0,
+   "at60holds": 2.5,
+   "kinds": {}
+  },
+  "c_dome": {
+   "atLevel": 59,
+   "success": 0,
+   "holds": 4.5,
+   "answers": 0,
+   "at60holds": 3,
+   "kinds": {}
+  },
+  "c_threshold": {
+   "atLevel": 60,
+   "success": 0,
+   "holds": 9.4,
+   "answers": 0.8,
+   "at60holds": 9.4,
+   "kinds": {
+    "soak": 6
+   }
+  },
+  "waywarden": {
+   "3": 100,
+   "4": 100,
+   "5": 0,
+   "6": 0,
+   "8": 0,
+   "10": 0,
+   "12": 0,
+   "16": 0,
+   "60": 0
+  }
+ },
+ "rematch": {
+  "heartwood": {
+   "name": "The Heartwood Stag",
+   "lv": 24,
+   "rec": 20,
+   "teams": {
+    "Balanced trio · 60 · best gear · moves 5": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    },
+    "Balanced trio · 60 · no gear · moves 1": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    },
+    "Guard trio (Terraflora, Zeep, Acinus) · 60": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    },
+    "Swift trio (Zephyr, Umbrit, Kairyu) · 60": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    },
+    "Two Aminas (Lumifern + Cannonis, geared)": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    },
+    "Two Aminas, no gear, moves 1": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    },
+    "Imperfect play · balanced trio · no gear": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    },
+    "Basic attacks only · balanced trio · no gear": {
+     "win": 100,
+     "turns": 2,
+     "hpLeft": 99,
+     "minutes": 0.68
+    },
+    "Basic attacks only · balanced trio · best gear": {
+     "win": 100,
+     "turns": 1,
+     "hpLeft": 100,
+     "minutes": 0.61
+    }
+   }
+  },
+  "v_elderroot": {
+   "name": "The Forest Crown",
+   "lv": 39,
+   "rec": 36,
+   "teams": {
+    "Balanced trio · 60 · best gear · moves 5": {
+     "win": 100,
+     "turns": 4.1,
+     "hpLeft": 100,
+     "minutes": 0.84
+    },
+    "Balanced trio · 60 · no gear · moves 1": {
+     "win": 100,
+     "turns": 7,
+     "hpLeft": 92,
+     "minutes": 1.06
+    },
+    "Guard trio (Terraflora, Zeep, Acinus) · 60": {
+     "win": 100,
+     "turns": 5,
+     "hpLeft": 100,
+     "minutes": 0.91
+    },
+    "Swift trio (Zephyr, Umbrit, Kairyu) · 60": {
+     "win": 100,
+     "turns": 3,
+     "hpLeft": 96,
+     "minutes": 0.76
+    },
+    "Two Aminas (Lumifern + Cannonis, geared)": {
+     "win": 100,
+     "turns": 4.1,
+     "hpLeft": 100,
+     "minutes": 0.84
+    },
+    "Two Aminas, no gear, moves 1": {
+     "win": 100,
+     "turns": 7,
+     "hpLeft": 89,
+     "minutes": 1.06
+    },
+    "Imperfect play · balanced trio · no gear": {
+     "win": 100,
+     "turns": 7.1,
+     "hpLeft": 92,
+     "minutes": 1.06
+    },
+    "Basic attacks only · balanced trio · no gear": {
+     "win": 100,
+     "turns": 11.2,
+     "hpLeft": 73,
+     "minutes": 1.37
+    },
+    "Basic attacks only · balanced trio · best gear": {
+     "win": 100,
+     "turns": 6,
+     "hpLeft": 92,
+     "minutes": 0.98
+    }
+   }
+  },
+  "o_forge": {
+   "name": "The Forge Heart",
+   "lv": 50,
+   "rec": 47,
+   "teams": {
+    "Balanced trio · 60 · best gear · moves 5": {
+     "win": 100,
+     "turns": 14.5,
+     "hpLeft": 76,
+     "minutes": 1.62
+    },
+    "Balanced trio · 60 · no gear · moves 1": {
+     "win": 100,
+     "turns": 16.3,
+     "hpLeft": 61,
+     "minutes": 1.76
+    },
+    "Guard trio (Terraflora, Zeep, Acinus) · 60": {
+     "win": 100,
+     "turns": 9.5,
+     "hpLeft": 99,
+     "minutes": 1.24
+    },
+    "Swift trio (Zephyr, Umbrit, Kairyu) · 60": {
+     "win": 100,
+     "turns": 13.2,
+     "hpLeft": 65,
+     "minutes": 1.52
+    },
+    "Two Aminas (Lumifern + Cannonis, geared)": {
+     "win": 100,
+     "turns": 14.5,
+     "hpLeft": 66,
+     "minutes": 1.62
+    },
+    "Two Aminas, no gear, moves 1": {
+     "win": 100,
+     "turns": 16.3,
+     "hpLeft": 44,
+     "minutes": 1.76
+    },
+    "Imperfect play · balanced trio · no gear": {
+     "win": 100,
+     "turns": 16.6,
+     "hpLeft": 61,
+     "minutes": 1.78
+    },
+    "Basic attacks only · balanced trio · no gear": {
+     "win": 100,
+     "turns": 25.1,
+     "hpLeft": 42,
+     "minutes": 2.41
+    },
+    "Basic attacks only · balanced trio · best gear": {
+     "win": 100,
+     "turns": 17.9,
+     "hpLeft": 63,
+     "minutes": 1.87
+    }
+   }
+  },
+  "c_threshold": {
+   "name": "The Two Keys",
+   "lv": 60,
+   "rec": 57,
+   "teams": {
+    "Balanced trio · 60 · best gear · moves 5": {
+     "win": 100,
+     "turns": 7.5,
+     "hpLeft": 82,
+     "minutes": 1.1
+    },
+    "Balanced trio · 60 · no gear · moves 1": {
+     "win": 100,
+     "turns": 14.3,
+     "hpLeft": 42,
+     "minutes": 1.61
+    },
+    "Guard trio (Terraflora, Zeep, Acinus) · 60": {
+     "win": 100,
+     "turns": 13,
+     "hpLeft": 90,
+     "minutes": 1.51
+    },
+    "Swift trio (Zephyr, Umbrit, Kairyu) · 60": {
+     "win": 100,
+     "turns": 11.1,
+     "hpLeft": 65,
+     "minutes": 1.37
+    },
+    "Two Aminas (Lumifern + Cannonis, geared)": {
+     "win": 100,
+     "turns": 7.5,
+     "hpLeft": 75,
+     "minutes": 1.1
+    },
+    "Two Aminas, no gear, moves 1": {
+     "win": 100,
+     "turns": 14.3,
+     "hpLeft": 18,
+     "minutes": 1.61
+    },
+    "Imperfect play · balanced trio · no gear": {
+     "win": 100,
+     "turns": 15.5,
+     "hpLeft": 37,
+     "minutes": 1.7
+    },
+    "Basic attacks only · balanced trio · no gear": {
+     "win": 17,
+     "turns": 18.5,
+     "hpLeft": 10,
+     "minutes": 1.92
+    },
+    "Basic attacks only · balanced trio · best gear": {
+     "win": 100,
+     "turns": 14.6,
+     "hpLeft": 51,
+     "minutes": 1.63
+    }
+   }
+  }
+ },
+ "economy": {
+  "replay:starter": {
+   "label": "Replay every Sunlit Sanctuary dungeon",
+   "xpPerMinute": 68,
+   "minutes": 32.5,
+   "losses": 0,
+   "masteryRanksPerHour": 0.35,
+   "starlightPerHourPerMember": 12,
+   "starlightPerHourParty": 37
+  },
+  "replay:verdant": {
+   "label": "Replay every Verdant Wilds dungeon",
+   "xpPerMinute": 142,
+   "minutes": 35.3,
+   "losses": 0,
+   "masteryRanksPerHour": 0.73,
+   "starlightPerHourPerMember": 26,
+   "starlightPerHourParty": 77
+  },
+  "replay:obsidian": {
+   "label": "Replay every Obsidian Reach dungeon",
+   "xpPerMinute": 150,
+   "minutes": 47.6,
+   "losses": 0,
+   "masteryRanksPerHour": 0.77,
+   "starlightPerHourPerMember": 27,
+   "starlightPerHourParty": 81
+  },
+  "replay:celestial": {
+   "label": "Replay every Celestial Crown dungeon",
+   "xpPerMinute": 203,
+   "minutes": 54.6,
+   "losses": 0,
+   "masteryRanksPerHour": 1.04,
+   "starlightPerHourPerMember": 37,
+   "starlightPerHourParty": 110
+  },
+  "survival20": {
+   "label": "Survival to wave 20",
+   "xpPerMinute": 617,
+   "minutes": 6.7,
+   "losses": 0,
+   "masteryRanksPerHour": 3.17,
+   "starlightPerHourPerMember": 111,
+   "starlightPerHourParty": 333
+  },
+  "survival40": {
+   "label": "Survival to wave 40",
+   "xpPerMinute": 636,
+   "minutes": 13.1,
+   "losses": 0,
+   "masteryRanksPerHour": 3.27,
+   "starlightPerHourPerMember": 114,
+   "starlightPerHourParty": 343
+  },
+  "duo:starter": {
+   "label": "Duo Trial attempts, every Sunlit Sanctuary dungeon",
+   "xpPerMinute": 202,
+   "minutes": 32.5,
+   "losses": 0,
+   "masteryRanksPerHour": 1.04,
+   "starlightPerHourPerMember": 36,
+   "starlightPerHourParty": 73
+  },
+  "endure:starter": {
+   "label": "Endurance Trial attempts, every Sunlit Sanctuary dungeon",
+   "xpPerMinute": 202,
+   "minutes": 32.5,
+   "losses": 0,
+   "masteryRanksPerHour": 1.04,
+   "starlightPerHourPerMember": 36,
+   "starlightPerHourParty": 109
+  },
+  "tactic:starter": {
+   "label": "Tactical Trial attempts, every Sunlit Sanctuary dungeon",
+   "xpPerMinute": 99,
+   "minutes": 11.1,
+   "losses": 8,
+   "masteryRanksPerHour": 0.51,
+   "starlightPerHourPerMember": 18,
+   "starlightPerHourParty": 53
+  },
+  "duo:verdant": {
+   "label": "Duo Trial attempts, every Verdant Wilds dungeon",
+   "xpPerMinute": 423,
+   "minutes": 35.4,
+   "losses": 0,
+   "masteryRanksPerHour": 2.17,
+   "starlightPerHourPerMember": 76,
+   "starlightPerHourParty": 152
+  },
+  "endure:verdant": {
+   "label": "Endurance Trial attempts, every Verdant Wilds dungeon",
+   "xpPerMinute": 423,
+   "minutes": 35.4,
+   "losses": 0,
+   "masteryRanksPerHour": 2.17,
+   "starlightPerHourPerMember": 76,
+   "starlightPerHourParty": 228
+  },
+  "tactic:verdant": {
+   "label": "Tactical Trial attempts, every Verdant Wilds dungeon",
+   "xpPerMinute": 152,
+   "minutes": 15.1,
+   "losses": 6,
+   "masteryRanksPerHour": 0.78,
+   "starlightPerHourPerMember": 27,
+   "starlightPerHourParty": 82
+  },
+  "duo:obsidian": {
+   "label": "Duo Trial attempts, every Obsidian Reach dungeon",
+   "xpPerMinute": 442,
+   "minutes": 48.3,
+   "losses": 0,
+   "masteryRanksPerHour": 2.27,
+   "starlightPerHourPerMember": 79,
+   "starlightPerHourParty": 159
+  },
+  "endure:obsidian": {
+   "label": "Endurance Trial attempts, every Obsidian Reach dungeon",
+   "xpPerMinute": 442,
+   "minutes": 48,
+   "losses": 0,
+   "masteryRanksPerHour": 2.27,
+   "starlightPerHourPerMember": 79,
+   "starlightPerHourParty": 238
+  },
+  "tactic:obsidian": {
+   "label": "Tactical Trial attempts, every Obsidian Reach dungeon",
+   "xpPerMinute": 242,
+   "minutes": 13.2,
+   "losses": 6,
+   "masteryRanksPerHour": 1.24,
+   "starlightPerHourPerMember": 44,
+   "starlightPerHourParty": 131
+  },
+  "duo:celestial": {
+   "label": "Duo Trial attempts, every Celestial Crown dungeon",
+   "xpPerMinute": 464,
+   "minutes": 54.9,
+   "losses": 0,
+   "masteryRanksPerHour": 2.38,
+   "starlightPerHourPerMember": 83,
+   "starlightPerHourParty": 167
+  },
+  "endure:celestial": {
+   "label": "Endurance Trial attempts, every Celestial Crown dungeon",
+   "xpPerMinute": 469,
+   "minutes": 54.1,
+   "losses": 0,
+   "masteryRanksPerHour": 2.41,
+   "starlightPerHourPerMember": 84,
+   "starlightPerHourParty": 253
+  },
+  "tactic:celestial": {
+   "label": "Tactical Trial attempts, every Celestial Crown dungeon",
+   "xpPerMinute": 217,
+   "minutes": 17.9,
+   "losses": 10,
+   "masteryRanksPerHour": 1.11,
+   "starlightPerHourPerMember": 39,
+   "starlightPerHourParty": 117
+  },
+  "rematch:heartwood": {
+   "label": "Rematch: The Heartwood Stag (×5)",
+   "xpPerMinute": 304,
+   "minutes": 3,
+   "losses": 0,
+   "masteryRanksPerHour": 1.56,
+   "starlightPerHourPerMember": 55,
+   "starlightPerHourParty": 164
+  },
+  "rematch:v_elderroot": {
+   "label": "Rematch: The Forest Crown (×5)",
+   "xpPerMinute": 343,
+   "minutes": 4.2,
+   "losses": 0,
+   "masteryRanksPerHour": 1.76,
+   "starlightPerHourPerMember": 62,
+   "starlightPerHourParty": 185
+  },
+  "rematch:o_forge": {
+   "label": "Rematch: The Forge Heart (×5)",
+   "xpPerMinute": 224,
+   "minutes": 7.8,
+   "losses": 0,
+   "masteryRanksPerHour": 1.15,
+   "starlightPerHourPerMember": 40,
+   "starlightPerHourParty": 121
+  },
+  "rematch:c_threshold": {
+   "label": "Rematch: The Two Keys (×5)",
+   "xpPerMinute": 524,
+   "minutes": 5.4,
+   "losses": 0,
+   "masteryRanksPerHour": 2.69,
+   "starlightPerHourPerMember": 94,
+   "starlightPerHourParty": 283
+  },
+  "proposalNoTaper": {
+   "duo:celestial": {
+    "xpPerMinute": 608,
+    "masteryRanksPerHour": 3.12
+   },
+   "endure:celestial": {
+    "xpPerMinute": 614,
+    "masteryRanksPerHour": 3.15
+   },
+   "tactic:celestial": {
+    "xpPerMinute": 261,
+    "masteryRanksPerHour": 1.34
+   },
+   "endure:verdant": {
+    "xpPerMinute": 564,
+    "masteryRanksPerHour": 2.9
+   },
+   "rematch:o_forge": {
+    "xpPerMinute": 299,
+    "masteryRanksPerHour": 1.54
+   },
+   "rematch:c_threshold": {
+    "xpPerMinute": 524,
+    "masteryRanksPerHour": 2.69
+   }
+  },
+  "survivalGap": {
+   "celestialFoeLevels": [
+    45,
+    60
+   ],
+   "meanTaperAt60": 0.31,
+   "survivalFoeLevel": "party average − 3 + 0.6 × wave, up to the cap: level 60 from wave 5 for a level-60 party (no taper)",
+   "note": "Celestial foes are levels 49–60; at level 60 most are 3+ levels below and pay 25–75%. Survival foes are at the party level from wave 5, so they pay 100%, and its fights are short."
+  },
+  "starlight": {
+   "shop": 3260,
+   "trialsTotal": 1050,
+   "rematchTotal": 150,
+   "byIsland": {
+    "starter": 3,
+    "verdant": 6,
+    "obsidian": 10,
+    "celestial": 16
+   },
+   "oneTimeTotal": 1200,
+   "shareOfShop": 37,
+   "hoursAllTrials": 20.6
+  }
+ },
+ "levelMatched": {
+  "forgottenroad": {
+   "lv": 6,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 25
+  },
+  "gatheringhall": {
+   "lv": 7,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "reliquary": {
+   "lv": 8,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "drownedsteps": {
+   "lv": 10,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "coldkiln": {
+   "lv": 12,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "hollowveil": {
+   "lv": 14,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "lanternorchard": {
+   "lv": 16,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "windstair": {
+   "lv": 18,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "resonancescar": {
+   "lv": 20,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "heartwood": {
+   "lv": 22,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_mossgate": {
+   "lv": 24,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_aqueduct": {
+   "lv": 26,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_spore": {
+   "lv": 27,
+   "duo": 88,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_archive": {
+   "lv": 29,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_glow": {
+   "lv": 30,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 38
+  },
+  "v_twinshrine": {
+   "lv": 32,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_canopy": {
+   "lv": 33,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_moonwell": {
+   "lv": 35,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_choir": {
+   "lv": 36,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "v_elderroot": {
+   "lv": 38,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_cinder": {
+   "lv": 40,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 50
+  },
+  "o_kilns": {
+   "lv": 41,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_rookery": {
+   "lv": 42,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_quench": {
+   "lv": 43,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_seams": {
+   "lv": 44,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_gallery": {
+   "lv": 45,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_hollows": {
+   "lv": 46,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_orchard": {
+   "lv": 47,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_bellows": {
+   "lv": 48,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "o_forge": {
+   "lv": 49,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_cloudstair": {
+   "lv": 50,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_starfall": {
+   "lv": 51,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_orrery": {
+   "lv": 52,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_cistern": {
+   "lv": 53,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_lens": {
+   "lv": 54,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_twinhall": {
+   "lv": 55,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_chart": {
+   "lv": 56,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 75
+  },
+  "c_bellloft": {
+   "lv": 57,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_dome": {
+   "lv": 58,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  },
+  "c_threshold": {
+   "lv": 59,
+   "duo": 100,
+   "endure": 100,
+   "tacticGuard": 100
+  }
+ }
+}

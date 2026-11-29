@@ -8,7 +8,8 @@
    - a tap that hits a control directly always goes to it; only a tap on nothing tappable is redirected, to the one
      control whose effective area contains it;
    - taps on the island itself (buildings, Aminas, the ground) are never taken by HUD controls further than 8 px away.
-   UI.tapAreas() returns the areas, for the tests and the developer panel. */
+   UI.tapAreas() returns the areas, for the tests and the developer panel.
+   Phase 21B: purchases, confirmations, spending, releasing, resets, leaving and restarting need a direct hit (UI.tapRisky). */
 (function (root) {
   'use strict';
   const A = root.A, UI = A && A.UI; if (!UI || typeof document === 'undefined') return;
@@ -45,6 +46,10 @@
     return out;
   }
   UI.tapAreas = areas;
+  // Phase 21B: controls that spend, buy, destroy, confirm or leave are never reached by a redirected tap, only by a
+  // direct hit on the control itself (they still take part in the areas above, so no neighbour grows into them)
+  const RISKY = '#cf-yes, #m21-yes, #o16-yes, #sf-yes, #sf-undo-yes, .danger, ' + ['m21Buy', 'fBuy', 'fConfirm', 'fCraft', 'fMerge', 'gxConfirm', 'evoGo', 'hHatchNow', 'hUpgrade', 'hbConfirm', 'bmConfirm', 'upgrade', 'restore', 'removeObs', 'releaseAsk', 'resetAsk', 't20dRestore', 'dropRun', 'e21Restart', 'bRetreat', 'raidAttack', 'defRaid', 'claim', 'cxClaim', 'dClaim'].map((k) => '[data-act="' + k + '"]').join(', ');
+  UI.tapRisky = (el) => !!(el && el.matches && el.matches(RISKY));
   const tappable = (t) => !!(t && t.closest && t.closest(SEL));
   document.addEventListener('click', (ev) => {
     if (!ev.isTrusted || ev.defaultPrevented || tappable(ev.target)) return; // a direct hit always wins
@@ -52,7 +57,7 @@
     const L = layer(), world = L === document.body && ev.target && ev.target.closest && ev.target.closest('#world, #iso, .world, canvas');
     const hit = areas(L).filter((a) => x >= a.left && x <= a.right && y >= a.top && y <= a.bottom)
       .filter((a) => !world || (x >= a.box.left - WORLD_SLOP && x <= a.box.right + WORLD_SLOP && y >= a.box.top - WORLD_SLOP && y <= a.box.bottom + WORLD_SLOP));
-    if (hit.length !== 1) return; // none, or (never by construction) more than one: leave the tap alone
+    if (hit.length !== 1 || UI.tapRisky(hit[0].el)) return; // none, more than one (never by construction), or a control that needs a direct hit
     ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
     UI.lastSlop = { at: Date.now(), act: hit[0].el.dataset.act || hit[0].el.id || hit[0].el.className };
     hit[0].el.click();

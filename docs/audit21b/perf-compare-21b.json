@@ -1,0 +1,249 @@
+{
+ "islands": [
+  {
+   "iid": "starter",
+   "load": 2959,
+   "calls": 77,
+   "tris": 145853,
+   "geos": 136,
+   "tex": 4,
+   "gpuMB": 34.66,
+   "heap": 114,
+   "idle": {
+    "p50": 16.7,
+    "p95": 16.7
+   },
+   "cam": {
+    "p50": 450,
+    "p95": 550
+   }
+  },
+  {
+   "iid": "verdant",
+   "load": 4364,
+   "calls": 85,
+   "tris": 152204,
+   "geos": 232,
+   "tex": 4,
+   "gpuMB": 47.5,
+   "heap": 112,
+   "idle": {
+    "p50": 16.7,
+    "p95": 16.7
+   },
+   "cam": {
+    "p50": 399.9,
+    "p95": 516.6
+   }
+  },
+  {
+   "iid": "obsidian",
+   "load": 2411,
+   "calls": 68,
+   "tris": 117770,
+   "geos": 271,
+   "tex": 4,
+   "gpuMB": 41.9,
+   "heap": 115,
+   "idle": {
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "cam": {
+    "p50": 350,
+    "p95": 433.3
+   }
+  },
+  {
+   "iid": "celestial",
+   "load": 2326,
+   "calls": 44,
+   "tris": 116756,
+   "geos": 298,
+   "tex": 4,
+   "gpuMB": 42.57,
+   "heap": 102,
+   "idle": {
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "cam": {
+    "p50": 316.6,
+    "p95": 400
+   }
+  }
+ ],
+ "tiers": [
+  {
+   "iid": "starter",
+   "tier": "high",
+   "calls": 50,
+   "tris": 130199,
+   "p50": 16.7,
+   "p95": 16.8
+  },
+  {
+   "iid": "starter",
+   "tier": "balanced",
+   "calls": 50,
+   "tris": 127409,
+   "p50": 16.7,
+   "p95": 16.7
+  },
+  {
+   "iid": "starter",
+   "tier": "saver",
+   "calls": 50,
+   "tris": 77548,
+   "p50": 16.7,
+   "p95": 16.7
+  },
+  {
+   "iid": "verdant",
+   "tier": "high",
+   "calls": 62,
+   "tris": 138188,
+   "p50": 16.7,
+   "p95": 16.8
+  },
+  {
+   "iid": "verdant",
+   "tier": "balanced",
+   "calls": 62,
+   "tris": 135548,
+   "p50": 16.7,
+   "p95": 16.7
+  },
+  {
+   "iid": "verdant",
+   "tier": "saver",
+   "calls": 62,
+   "tris": 78088,
+   "p50": 16.7,
+   "p95": 16.8
+  },
+  {
+   "iid": "obsidian",
+   "tier": "high",
+   "calls": 45,
+   "tris": 108068,
+   "p50": 16.7,
+   "p95": 16.8
+  },
+  {
+   "iid": "obsidian",
+   "tier": "balanced",
+   "calls": 45,
+   "tris": 105560,
+   "p50": 16.7,
+   "p95": 16.7
+  },
+  {
+   "iid": "obsidian",
+   "tier": "saver",
+   "calls": 45,
+   "tris": 63814,
+   "p50": 16.7,
+   "p95": 16.7
+  },
+  {
+   "iid": "celestial",
+   "tier": "high",
+   "calls": 26,
+   "tris": 108308,
+   "p50": 16.7,
+   "p95": 16.7
+  },
+  {
+   "iid": "celestial",
+   "tier": "balanced",
+   "calls": 26,
+   "tris": 106538,
+   "p50": 16.7,
+   "p95": 16.7
+  },
+  {
+   "iid": "celestial",
+   "tier": "saver",
+   "calls": 26,
+   "tris": 66814,
+   "p50": 16.7,
+   "p95": 16.7
+  }
+ ],
+ "battles": [
+  {
+   "iid": "starter",
+   "d": "heartwood",
+   "loadMs": 3250,
+   "calls": 35,
+   "tris": 25354,
+   "geos": 52,
+   "tex": 7,
+   "fps": {
+    "p50": 166.6,
+    "p95": 200
+   },
+   "heap": 107
+  },
+  {
+   "iid": "verdant",
+   "d": "v_elderroot",
+   "loadMs": 3151,
+   "calls": 35,
+   "tris": 27590,
+   "geos": 55,
+   "tex": 7,
+   "fps": {
+    "p50": 166.7,
+    "p95": 199.9
+   },
+   "heap": 122
+  },
+  {
+   "iid": "obsidian",
+   "d": "o_forge",
+   "loadMs": 3237,
+   "calls": 36,
+   "tris": 25978,
+   "geos": 59,
+   "tex": 7,
+   "fps": {
+    "p50": 166.8,
+    "p95": 183.4
+   },
+   "heap": 110
+  },
+  {
+   "iid": "celestial",
+   "d": "c_threshold",
+   "loadMs": 3398,
+   "calls": 35,
+   "tris": 26642,
+   "geos": 58,
+   "tex": 7,
+   "fps": {
+    "p50": 183.4,
+    "p95": 366.7
+   },
+   "heap": 114
+  }
+ ],
+ "transitions": {
+  "twoKeysMs": 5995,
+  "roundMs": 2395
+ },
+ "session": {
+  "before": {
+   "geos": 36,
+   "tex": 3,
+   "templates": 12
+  },
+  "after": {
+   "geos": 36,
+   "tex": 3,
+   "templates": 12
+  },
+  "heap": 110
+ }
+}

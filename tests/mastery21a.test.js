@@ -101,7 +101,7 @@ const elig = () => { const s = at60(clone(base)); M.announced(s); return s; };
   const er = R.evoCheck(ev, ae.uid).ok ? R.evolve(ev, ae.uid) : null; const ae2 = R.inst(ev, ae.uid);
   ok(er && ae2 && ae2.sp === spE.evo.to && JSON.stringify(ae2.m21) === me0, 'an Amina that evolves at 60 keeps its Mastery (' + spE.name + ' → ' + D.SPECIES[spE.evo.to].name + ', same uid)');
   // achievements: five added, none replaced
-  ok(D.ACHIEVEMENTS.filter((x) => x.m21).length === 5 && D.ACHIEVEMENTS.length === 24, 'five Mastery achievements added; the 19 earlier ones unchanged');
+  ok(D.ACHIEVEMENTS.filter((x) => x.m21).length === 5 && D.ACHIEVEMENTS.filter((x) => !x.e21).length === 24, 'five Mastery achievements added; the 19 earlier ones unchanged'); // Phase 21B adds its own (marked e21), counted in tests/endgame21b.test.js
   R.Ach.check(s, true); ok(s.ach.m21_first && s.ach.m21_attuned && s.ach.m21_ascendant && !s.ach.m21_chorus, 'they are earned from the Mastery record');
 }
 

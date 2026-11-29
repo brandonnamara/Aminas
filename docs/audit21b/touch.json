@@ -1,0 +1,194 @@
+{
+ "touch": {
+  "iPhone SE (1st)": {
+   "Endgame hub": {
+    "n": 4,
+    "over": []
+   },
+   "advanced trials": {
+    "n": 9,
+    "over": []
+   },
+   "dungeon trials": {
+    "n": 10,
+    "over": []
+   },
+   "trial party picker": {
+    "n": 3,
+    "over": []
+   },
+   "rematches": {
+    "n": 4,
+    "over": []
+   },
+   "endgame achievements": {
+    "n": 3,
+    "over": []
+   },
+   "Starlight shop": {
+    "n": 9,
+    "over": []
+   },
+   "profile": {
+    "n": 6,
+    "over": []
+   }
+  },
+  "iPhone 8 / SE": {
+   "Endgame hub": {
+    "n": 5,
+    "over": []
+   },
+   "advanced trials": {
+    "n": 10,
+    "over": []
+   },
+   "dungeon trials": {
+    "n": 11,
+    "over": []
+   },
+   "trial party picker": {
+    "n": 3,
+    "over": []
+   },
+   "rematches": {
+    "n": 5,
+    "over": []
+   },
+   "endgame achievements": {
+    "n": 3,
+    "over": []
+   },
+   "Starlight shop": {
+    "n": 9,
+    "over": []
+   },
+   "profile": {
+    "n": 7,
+    "over": []
+   }
+  },
+  "iPhone 13 mini / X": {
+   "Endgame hub": {
+    "n": 8,
+    "over": []
+   },
+   "advanced trials": {
+    "n": 10,
+    "over": []
+   },
+   "dungeon trials": {
+    "n": 11,
+    "over": []
+   },
+   "trial party picker": {
+    "n": 3,
+    "over": []
+   },
+   "rematches": {
+    "n": 5,
+    "over": []
+   },
+   "endgame achievements": {
+    "n": 3,
+    "over": []
+   },
+   "Starlight shop": {
+    "n": 9,
+    "over": []
+   },
+   "profile": {
+    "n": 6,
+    "over": []
+   }
+  },
+  "iPhone 14": {
+   "Endgame hub": {
+    "n": 8,
+    "over": []
+   },
+   "advanced trials": {
+    "n": 10,
+    "over": []
+   },
+   "dungeon trials": {
+    "n": 11,
+    "over": []
+   },
+   "trial party picker": {
+    "n": 3,
+    "over": []
+   },
+   "rematches": {
+    "n": 5,
+    "over": []
+   },
+   "endgame achievements": {
+    "n": 3,
+    "over": []
+   },
+   "Starlight shop": {
+    "n": 9,
+    "over": []
+   },
+   "profile": {
+    "n": 7,
+    "over": []
+   }
+  },
+  "iPhone 15 Pro Max": {
+   "Endgame hub": {
+    "n": 8,
+    "over": []
+   },
+   "advanced trials": {
+    "n": 10,
+    "over": []
+   },
+   "dungeon trials": {
+    "n": 12,
+    "over": []
+   },
+   "trial party picker": {
+    "n": 3,
+    "over": []
+   },
+   "rematches": {
+    "n": 5,
+    "over": []
+   },
+   "endgame achievements": {
+    "n": 3,
+    "over": []
+   },
+   "Starlight shop": {
+    "n": 14,
+    "over": []
+   },
+   "profile": {
+    "n": 7,
+    "over": []
+   }
+  },
+  "summary": {
+   "controls": 274,
+   "medianMin": 44,
+   "under": [
+    "iPhone SE (1st) · dungeon trials · Cloudstair LandingBattle 10 of 141×41 (drawn 141×38)",
+    "iPhone 8 / SE · advanced trials · 3The Orrery WheelRecommended 5 618×42 (drawn 618×47)",
+    "iPhone 8 / SE · dungeon trials · Cloudstair LandingBattle 10 of 168×43 (drawn 168×42)",
+    "iPhone 8 / SE · profile · None 45×27 (drawn 45×26)",
+    "iPhone 13 mini / X · dungeon trials · Cloudstair LandingBattle 10 of 168×43 (drawn 168×42)",
+    "iPhone 13 mini / X · dungeon trials · Starfall TerraceBattle 10 of 1 168×33 (drawn 168×42)",
+    "iPhone 14 · profile · None 46×27 (drawn 46×27)",
+    "iPhone 15 Pro Max · dungeon trials · Sanctuary 79×34 (drawn 79×21)",
+    "iPhone 15 Pro Max · dungeon trials · Wilds 52×34 (drawn 52×21)",
+    "iPhone 15 Pro Max · dungeon trials · Reach 55×35 (drawn 55×21)",
+    "iPhone 15 Pro Max · dungeon trials · Crown 57×35 (drawn 57×21)",
+    "iPhone 15 Pro Max · profile · None 48×35 (drawn 48×30)"
+   ]
+  }
+ },
+ "aura": {},
+ "release": {}
+}

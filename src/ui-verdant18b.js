@@ -10,7 +10,7 @@
   const { esc } = UI.h, I = A.Art.icon;
   const st = () => S.state;
   const V = R.V18;
-  const dev = () => { try { return /[?&]dev18\b/.test(root.location.search); } catch (e) { return false; } };
+  const dev = () => { try { return !!D.DEV_TOOLS && /[?&]dev18\b/.test(root.location.search); } catch (e) { return false; } }; // Phase 21B: developer builds only
   const placeIds = () => D.V18.sites.filter((s) => !s.part).map((s) => s.id);
 
   const stateTag = (k) => k === 'open' ? '<span class="tagp play">Open</span>' : k === 'sealed' ? '<span class="tagp v18-sealed">' + I('lock') + ' Sealed</span>' : '<span class="tagp sealed">' + I('lock') + ' Locked</span>';

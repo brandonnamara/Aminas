@@ -232,6 +232,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   ok((await ev(() => A.UI.HSR.m.seeker.face)) === f0 && Math.abs((await camNow()).yaw - c0.yaw) > 0.6, 'turning the camera does not turn the Seeker');
   await ev(() => A.UI.HSR.view.setCamera(-Math.PI * 0.75, null)); await frames(2);
   await down(2, C.x + 60, C.y - 40); await up(2); await frames(1);
+  // Phase 21B: wait for the turn itself (up to 3 s) instead of a single frame: under heavy machine load the tap is handled later
+  await page.waitForFunction((f) => A.UI.HSR.m.seeker.face !== f, f0, { timeout: 3000 }).catch(() => {});
   ok((await ev(() => A.UI.HSR.m.seeker.face)) !== f0, 'a short tap on the island still turns the Seeker to face that spot (a drag does not)');
   // three fingers: walking, turning the camera and attacking together
   await openSpirit(); const a0 = await ev(() => { const s = A.UI.HSR.m.seeker; s.nextAttack = 0; return { a: s.attacks, x: s.x, z: s.z }; }); c0 = await camNow();

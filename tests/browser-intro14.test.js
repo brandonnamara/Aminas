@@ -54,6 +54,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   /* ---- untouched: it ends by itself ---- */
   await enter(ids[0], 9); await watchIntro();
   await page.waitForFunction(() => window.__intro.goneAt != null, null, { timeout: 40000 }).catch(() => {}); await sleep(400);
+  // Phase 21B: then wait (up to 3 s) for the card, the skip catcher and the camera move to be cleared away; the timing
+  // assertion below is unchanged (it uses the recorded goneAt, not this wait)
+  await page.waitForFunction(() => !document.querySelector('.b-bossin') && !document.querySelector('.b-skip') && !(A.UI.B.stage.introOn && A.UI.B.stage.introOn()), null, { timeout: 3000 }).catch(() => {});
   const alone = await ev(() => Object.assign({ left: !document.querySelector('.b-bossin') && !document.querySelector('.b-skip') && !(A.UI.B.stage.introOn && A.UI.B.stage.introOn()) }, window.__intro));
   // the introduction itself lasts about 2.5 s at most: counted from the battle opening, or from the camera's start
   // when the 3D stage took longer than that to mount (the card then covers the loading)

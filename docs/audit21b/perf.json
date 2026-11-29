@@ -1,0 +1,324 @@
+{
+ "note": "Phase 21B (tools/p21b-perf.js): Chromium + SwiftShader software WebGL, 844×390, DPR 2. Not an iPhone: relative numbers only.",
+ "aura": {
+  "high": {
+   "without": {
+    "calls": 41,
+    "tris": 114796,
+    "geos": 44,
+    "tex": 2,
+    "nodes": 2417,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "n": 106
+    },
+    "cam": {
+     "p50": 666.7,
+     "p95": 849.9
+    },
+    "heap": 38
+   },
+   "withAuras": {
+    "calls": 27,
+    "tris": 109364,
+    "geos": 44,
+    "tex": 2,
+    "nodes": 2425,
+    "auras": 1,
+    "motes": 6,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "n": 111
+    },
+    "cam": {
+     "p50": 683.3,
+     "p95": 750
+    },
+    "heap": 38
+   }
+  },
+  "balanced": {
+   "without": {
+    "calls": 28,
+    "tris": 108730,
+    "geos": 44,
+    "tex": 2,
+    "nodes": 2436,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "n": 151
+    },
+    "cam": {
+     "p50": 400.1,
+     "p95": 466.6
+    },
+    "heap": 39
+   },
+   "withAuras": {
+    "calls": 28,
+    "tris": 108730,
+    "geos": 44,
+    "tex": 2,
+    "nodes": 2442,
+    "auras": 1,
+    "motes": 4,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "n": 151
+    },
+    "cam": {
+     "p50": 433.3,
+     "p95": 466.7
+    },
+    "heap": 39
+   }
+  },
+  "saver": {
+   "without": {
+    "calls": 22,
+    "tris": 66162,
+    "geos": 52,
+    "tex": 2,
+    "nodes": 2436,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "n": 150
+    },
+    "cam": {
+     "p50": 266.6,
+     "p95": 350
+    },
+    "heap": 39
+   },
+   "withAuras": {
+    "calls": 22,
+    "tris": 66162,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2438,
+    "auras": 1,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "n": 150
+    },
+    "cam": {
+     "p50": 250.1,
+     "p95": 316.7
+    },
+    "heap": 39
+   }
+  },
+  "twoD": {
+   "without": {
+    "calls": 26,
+    "tris": 108308,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2436,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "n": 151
+    },
+    "heap": 39
+   },
+   "withAuras": {
+    "calls": 26,
+    "tris": 108308,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2444,
+    "auras": 1,
+    "motes": 6,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "n": 151
+    },
+    "heap": 39
+   }
+  }
+ },
+ "menus": {
+  "hub": {
+   "medianMs": 101.9,
+   "maxMs": 107.7
+  },
+  "trials": {
+   "medianMs": 86.4,
+   "maxMs": 145.4
+  },
+  "dungeonWithTrials": {
+   "medianMs": 113.5,
+   "maxMs": 190.1
+  },
+  "rematches": {
+   "medianMs": 85,
+   "maxMs": 105.7
+  },
+  "achievements": {
+   "medianMs": 111.1,
+   "maxMs": 132.7
+  },
+  "starlightShop": {
+   "medianMs": 93.7,
+   "maxMs": 134.4
+  }
+ },
+ "rematches": {
+  "n": 12,
+  "loadMs": {
+   "median": 1591,
+   "max": 1932
+  },
+  "before": {
+   "c3": null,
+   "nodes": 2650,
+   "heap": 39
+  },
+  "after": {
+   "c3": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 0,
+    "c3dFps": 2.3,
+    "drawn": 69,
+    "starts": 12,
+    "loopRunning": false,
+    "targetFps": 30,
+    "pixelRatio": 1.5,
+    "drawCalls": 35,
+    "triangles": 26642,
+    "geometries": 12,
+    "textures": 2,
+    "templates": 4,
+    "live": false
+   },
+   "nodes": 2444,
+   "heap": 57
+  }
+ },
+ "trials": {
+  "n": 12,
+  "loadMs": {
+   "median": 1439,
+   "max": 1631
+  },
+  "before": {
+   "c3": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 0,
+    "c3dFps": 2.3,
+    "drawn": 69,
+    "starts": 12,
+    "loopRunning": false,
+    "targetFps": 30,
+    "pixelRatio": 1.5,
+    "drawCalls": 35,
+    "triangles": 26642,
+    "geometries": 12,
+    "textures": 2,
+    "templates": 4,
+    "live": false
+   },
+   "nodes": 2444,
+   "heap": 57
+  },
+  "after": {
+   "c3": {
+    "ctx": {
+     "lost": false,
+     "events": {
+      "lost": 0,
+      "restored": 0
+     }
+    },
+    "programs": 0,
+    "c3dFps": 2.4,
+    "drawn": 140,
+    "starts": 24,
+    "loopRunning": false,
+    "targetFps": 30,
+    "pixelRatio": 1.5,
+    "drawCalls": 31,
+    "triangles": 31138,
+    "geometries": 18,
+    "textures": 2,
+    "templates": 6,
+    "live": false
+   },
+   "nodes": 2444,
+   "heap": 69
+  }
+ },
+ "transitions": {
+  "trips": 16,
+  "msPerTrip": 2981,
+  "before": {
+   "calls": 26,
+   "tris": 108308,
+   "geos": 55,
+   "tex": 2,
+   "nodes": 2444,
+   "auras": 1,
+   "motes": 6
+  },
+  "afterRound1": {
+   "calls": 26,
+   "tris": 108308,
+   "geos": 201,
+   "tex": 4,
+   "nodes": 2444,
+   "auras": 1,
+   "motes": 6,
+   "heap": 102
+  },
+  "afterRound4": {
+   "calls": 26,
+   "tris": 108308,
+   "geos": 201,
+   "tex": 4,
+   "nodes": 2444,
+   "auras": 1,
+   "motes": 6,
+   "heap": 104
+  }
+ },
+ "session": {
+  "start": {
+   "heap": 37,
+   "nodes": 2526
+  },
+  "end": {
+   "heap": 104,
+   "nodes": 2444
+  },
+  "errors": []
+ }
+}

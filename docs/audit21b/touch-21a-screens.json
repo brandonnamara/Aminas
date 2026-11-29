@@ -1,0 +1,316 @@
+{
+ "touch": {
+  "iPhone SE (1st)": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 3
+   },
+   "equipment": {
+    "over": [],
+    "n": 10
+   },
+   "collection": {
+    "over": [],
+    "n": 16
+   },
+   "profile": {
+    "over": [],
+    "n": 6
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 7
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 9
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 2
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 8 / SE": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 3
+   },
+   "equipment": {
+    "over": [],
+    "n": 10
+   },
+   "collection": {
+    "over": [],
+    "n": 16
+   },
+   "profile": {
+    "over": [],
+    "n": 7
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 16
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 9
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 13 mini / X": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 3
+   },
+   "equipment": {
+    "over": [],
+    "n": 10
+   },
+   "collection": {
+    "over": [],
+    "n": 29
+   },
+   "profile": {
+    "over": [],
+    "n": 6
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 7
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 9
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 14": {
+   "island HUD": {
+    "over": [],
+    "n": 16
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 3
+   },
+   "equipment": {
+    "over": [],
+    "n": 10
+   },
+   "collection": {
+    "over": [],
+    "n": 29
+   },
+   "profile": {
+    "over": [],
+    "n": 7
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 7
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 9
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 9
+   }
+  },
+  "iPhone 15 Pro Max": {
+   "island HUD": {
+    "over": [],
+    "n": 18
+   },
+   "dungeon selection": {
+    "over": [],
+    "n": 12
+   },
+   "party picker": {
+    "over": [],
+    "n": 3
+   },
+   "equipment": {
+    "over": [],
+    "n": 10
+   },
+   "collection": {
+    "over": [],
+    "n": 18
+   },
+   "profile": {
+    "over": [],
+    "n": 7
+   },
+   "Mastery: Aminas": {
+    "over": [],
+    "n": 18
+   },
+   "Starlight shop": {
+    "over": [],
+    "n": 14
+   },
+   "shop item": {
+    "over": [],
+    "n": 3
+   },
+   "style sheet": {
+    "over": [],
+    "n": 4
+   },
+   "build menu": {
+    "over": [],
+    "n": 11
+   }
+  },
+  "summary": [
+   {
+    "kind": "other",
+    "n": 281,
+    "beforeMin": 15,
+    "beforeMedian": 38,
+    "afterMin": 25,
+    "afterMedian": 44,
+    "afterP10": 37
+   },
+   {
+    "kind": "close",
+    "n": 40,
+    "beforeMin": 29,
+    "beforeMedian": 34,
+    "afterMin": 44,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "button",
+    "n": 66,
+    "beforeMin": 30,
+    "beforeMedian": 37,
+    "afterMin": 44,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "small button",
+    "n": 26,
+    "beforeMin": 29,
+    "beforeMedian": 34,
+    "afterMin": 27,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "tab",
+    "n": 64,
+    "beforeMin": 22,
+    "beforeMedian": 27,
+    "afterMin": 44,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "chip",
+    "n": 51,
+    "beforeMin": 22,
+    "beforeMedian": 26,
+    "afterMin": 27,
+    "afterMedian": 44,
+    "afterP10": 44
+   },
+   {
+    "kind": "shop tile",
+    "n": 5,
+    "beforeMin": 124,
+    "beforeMedian": 124,
+    "afterMin": 75,
+    "afterMedian": 75,
+    "afterP10": 75
+   }
+  ],
+  "under": [
+   "iPhone SE (1st) · Mastery: Aminas · Style 65×27",
+   "iPhone 8 / SE · profile · None 45×27",
+   "iPhone 13 mini / X · collection · All 40×44",
+   "iPhone 14 · profile · None 46×27",
+   "iPhone 15 Pro Max · profile · None 48×35"
+  ],
+  "underCount": 5,
+  "u44": [
+   "profile · chip · None 45×27",
+   "collection · chip · All 40×44",
+   "collection · chip · All 40×44",
+   "profile · chip · None 46×27",
+   "profile · chip · None 48×35"
+  ]
+ },
+ "cleanup": {},
+ "decor": {}
+}

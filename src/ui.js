@@ -614,7 +614,7 @@
     const save = () => { if (st().starter) S.save(); };
     document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
     root.addEventListener('pagehide', save); root.addEventListener('beforeunload', save);
-    if (/[?&]scene=livingpixel/.test(root.location.search) && UI.livingPixelScene) { UI.livingPixelScene(); return; }
+    if (D.DEV_TOOLS && /[?&]scene=livingpixel/.test(root.location.search) && UI.livingPixelScene) { UI.livingPixelScene(); return; } // Phase 21B: developer builds only
     UI.showTitle();
   };
 })(typeof window !== 'undefined' ? window : globalThis);
