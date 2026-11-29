@@ -203,7 +203,11 @@
     egg.readyAt = R.now(); st.stats.gemsSpent = (st.stats.gemsSpent | 0) + gems; R.emit('hatchNow', { slot, gems });
     return { ok: true, gems };
   };
-  const exRec = (st) => { const k = today(); if (!st.essEx || st.essEx.day !== k) st.essEx = { day: k, gems: 0 }; return st.essEx; };
+  // Phase 22B: the exchange's day never comes back. A new local day starts a new allowance only when it is later than the
+  // recorded one (day numbers, as daily tasks use), so setting the clock back or crossing time zones westwards cannot
+  // restore an allowance already used. A record from before 22B (no day number) behaves as before.
+  const dayOrd = () => { const d = new Date(R.now()); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+  const exRec = (st) => { const k = today(), o = dayOrd(); if (!st.essEx || (st.essEx.day !== k && !((st.essEx.ord | 0) > o))) st.essEx = { day: k, ord: o, gems: 0 }; return st.essEx; };
   R.Essence.exchangeLeft = (st) => Math.max(0, D.GEMS17.exchangeDaily - exRec(st).gems);
   R.Essence.exchange = function (st, el, gems) {
     gems = Math.floor(+gems || 0); if (!D.ELEMENTS[el] || gems <= 0) return { ok: false, reason: 'invalid' };

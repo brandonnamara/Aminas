@@ -36,7 +36,7 @@ function server() {
 }
 (async () => {
   const REL = path.join(TMP, 'rel'), DEVB = path.join(TMP, 'dev'), REL2 = path.join(TMP, 'rel2');
-  const inv = build(['--out', REL]), invDev = build(['--dev', '--out', DEVB]), inv2 = build(['--out', REL2, '--salt', 'update-test']);
+  const inv = build(['--out', REL]), invDev = build(['--dev', '--out', DEVB]), inv2 = build(['--out', REL2, '--salt', 'update-test', '--touch', 'src/ui.js']);   // Phase 22B: unchanged files are copied, not downloaded, so the update changes ui.js for the failure test
   ok(inv.build !== inv2.build && inv.files === inv2.files, 'two builds of the same code with different ids (an update for the tests): ' + inv.build + ', ' + inv2.build);
   const srv = await server(); const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const errors = [], external = [];
@@ -52,7 +52,9 @@ function server() {
   const toTitle = (page) => page.waitForFunction(() => window.A && A.UI && A.UI.screen === 'title', null, { timeout: 120000 });
   const newSave = (ev) => ev(() => { const s = A.State.newGame(); s.phase = 'play'; s.introDone = true; s.starter = 'lumifern'; s.avatar = { made: true, name: 'Rowan', look: null }; A.Rules.addAmina(s, 'lumifern', 5); s.res.food = 500; ['hollow', 'tidegate', 'moonshrine', 'hatchery', 'reliquarygate'].forEach((k) => { s.struct[k] = true; if (s.buildings[k]) Object.assign(s.buildings[k], { level: 1, state: 'built' }); }); s.flags.r1 = s.flags.r2 = true; s.settings.sfx = s.settings.music = false; A.State.state = s; A.State.save(); return localStorage.getItem(A.Data.SAVE_KEY).length; });
   // the game itself re-saves when a page is hidden or closed, which refreshes its save time: compare everything else
-  const VOLATILE = ['lastSaved'];
+  const VOLATILE = ['lastSaved', 'clock'];   // Phase 22B: the save also records the latest time it has seen (clock.hw)
+  // Phase 22B: the game's own caches: a build's core (aminas-app-<build>), its detail packs (aminas-pack-<build>-<pack>), and aminas-meta
+  const gameCaches = (ci) => Object.keys(ci).filter((n) => /^aminas-(app|pack)-/.test(n)).sort();
   const diffKeys = (a, b) => { const x = JSON.parse(a), y = JSON.parse(b); return [...new Set(Object.keys(x).concat(Object.keys(y)))].filter((k) => JSON.stringify(x[k]) !== JSON.stringify(y[k])); };
   const saveRaw = (ev) => ev(() => localStorage.getItem(A.Data.SAVE_KEY));
 
@@ -94,19 +96,21 @@ function server() {
     await page.exposeFunction('__of22', (s) => seen.push(s));
     await page.addInitScript(() => { const t = setInterval(() => { if (window.A && A.Offline && A.Offline.on) { clearInterval(t); window.__of22(A.Offline.state); A.Offline.on((o) => window.__of22(o.state + (o.state === 'preparing' ? ':' + o.done + '/' + o.total : ''))); } }, 5); });
     await page.goto(srv.url); await toTitle(page); await newSave(ev);
-    const ready = await waitState(page, ['ready']); const st = await ev(async () => ({ ok: await A.Offline.verify(), total: A.Offline.total }));
+    const ready = await waitState(page, ['ready']) && await page.waitForFunction(() => A.Offline.packs.lite && A.Offline.packs.lite.state === 'ready', null, { timeout: 150000 }).then(() => true).catch(() => false); const st = await ev(async () => ({ ok: await A.Offline.verify(), total: A.Offline.total }));
     const ci = await cacheInfo(ev), name = 'aminas-app-' + inv.build;
-    ok(ready && st.ok && ci[name] === inv.files + 1 && Object.keys(ci).length === 1, 'offline preparation completes and verifies: ' + inv.files + ' files and the marker in "' + name + '", no other cache');
+    ok(ready && st.ok && ci[name] === inv.core.files + 1 && gameCaches(ci).join() === [name, 'aminas-pack-' + inv.build + '-lite'].join() && Object.keys(ci).length === 3, 'offline preparation completes and verifies: ' + inv.core.files + ' core files and the marker in "' + name + '", the phone\'s detail pack, the small aminas-meta record, nothing else (' + Object.keys(ci).join(', ') + ')');
     const order = seen.map((s) => s.split(':')[0]); const iReady = order.indexOf('ready'), iPrep = order.indexOf('preparing');
     ok(iPrep >= 0 && iReady > iPrep && seen.filter((s) => /^preparing:/.test(s)).length >= 2, 'the states go preparing (with file counts) before ready: ' + [...new Set(order)].join(' → '));
     const set1 = await ev(() => { A.UI.closeAll(); A.UI.settings(); const r = document.querySelector('.of22-row'); return r ? r.dataset.of22 + ' | ' + r.textContent : ''; });
-    ok(/^ready \| Offline play ready/.test(set1), 'Settings shows "Offline play ready" (' + set1.slice(0, 60) + ')');
+    ok(/^ready \| Core game ready offline/.test(set1), 'Settings shows "Core game ready offline" (' + set1.slice(0, 60) + ')');
     const sv = await saveRaw(ev);
     if (on(3)) {
       await ctx.setOffline(true); srv.log = [];
       await page.reload(); await toTitle(page);
       const off = await ev(() => ({ onLine: navigator.onLine, ctl: !!navigator.serviceWorker.controller, build: window.AMINAS_BUILD.id, has: A.State.hasSave() }));
-      ok(!off.onLine && off.ctl && off.build === inv.build && off.has && srv.log.length === 0, 'with the network off the game reopens from its offline copy (no request reached the server) and finds the save');
+      // Phase 22B: Chromium's offline emulation does not cover the browser's own update check for /sw.js on a reload (seen intermittently)
+      const gameReq = srv.log.filter((p) => p !== '/sw.js');
+      ok(!off.onLine && off.ctl && off.build === inv.build && off.has && gameReq.length === 0, 'with the network off the game reopens from its offline copy (no request from the game reached the server) and finds the save' + (off.ctl && off.has && !gameReq.length ? '' : ' ' + JSON.stringify(off) + ' ' + srv.log.slice(0, 5).join(' ')));
       const sv2 = await saveRaw(ev); const dk = diffKeys(sv, sv2); ok(dk.every((k) => VOLATILE.includes(k)), 'the save is the same after preparing offline play and reopening (differs only in ' + (dk.join(', ') || 'nothing') + ')');
       await ev(() => { A.Perf.reportSlow = () => {}; A.UI.acts.continue ? A.UI.acts.continue() : A.UI.showIsland(true); });
       const isl = await page.waitForFunction(() => A.UI.screen === 'island' && A.VoxIsland && A.VoxIsland.ready(), null, { timeout: 90000 }).then(() => true).catch(() => false);
@@ -158,7 +162,7 @@ function server() {
       const ci = await cacheInfo(ev); const t = await ev(() => A.Offline.text()[0]);
       ok(f && Object.keys(ci).length === 0 && /failed/.test(t), 'a file that fails its SHA-256 check: preparation fails, no partial cache is kept, "Offline preparation failed"' + (f && !Object.keys(ci).length ? '' : ' ' + JSON.stringify({ f, ci, t, why: await ev(() => A.Offline.why) })));
       ok(await ev(() => A.UI.screen === 'title' && !!A.Data), 'the game keeps running online after the failure'); await ctx.close(); }
-    srv.fault = { 'assets/models/farm.glb': 404 };
+    srv.fault = { 'assets/portraits/pyrohawk.webp': 404 };   // Phase 22B: a core file (a High-detail model is not downloaded on a phone at all)
     { const { ctx, page, ev } = await ctxNew(); await page.goto(srv.url); await toTitle(page);
       const f = await waitState(page, ['failed']); await page.waitForFunction(() => A.Offline.reg && !A.Offline.reg.installing, null, { timeout: 60000 }).catch(() => {}); const ci = await cacheInfo(ev);
       ok(f && Object.keys(ci).length === 0, 'a missing file (404): preparation fails cleanly' + (f && !Object.keys(ci).length ? '' : ' ' + JSON.stringify({ f, ci, st: await state(ev), why: await ev(() => A.Offline.why) }))); await ctx.close(); }
@@ -185,21 +189,21 @@ function server() {
   /* ===== 6. updates and saves ===== */
   if (on(6)) {
     srv.root = REL; srv.fault = {}; const { ctx, page, ev } = await ctxNew(); await page.goto(srv.url); await toTitle(page); await newSave(ev);
-    await waitState(page, ['ready']); await page.reload(); await toTitle(page); await ev(() => A.State.save());   // the save as the game itself writes it after loading it
+    await waitState(page, ['ready']); await page.waitForFunction(() => A.Offline.packs.lite && A.Offline.packs.lite.state === 'ready', null, { timeout: 150000 }).catch(() => {}); await page.reload(); await toTitle(page); await ev(() => A.State.save());   // the save as the game itself writes it after loading it
     const sv = await saveRaw(ev);
     ok(await ev(() => !!navigator.serviceWorker.controller), 'build 1 is in charge after a reopen');
     // a new build whose preparation fails: build 1 stays in charge, its cache untouched
     srv.root = REL2; srv.fault = { 'src/ui.js': 'corrupt' };
-    await ev(() => A.Offline.reg.update().catch(() => {})); await sleep(4000);
+    await ev(() => A.Offline.reg.update().catch(() => {})); await page.waitForFunction(() => A.Offline.update && A.Offline.update.state === 'failed', null, { timeout: 120000 }).catch(() => {}); await page.waitForFunction(() => A.Offline.reg && !A.Offline.reg.installing, null, { timeout: 60000 }).catch(() => {}); await sleep(500);
     const ci1 = await cacheInfo(ev);
-    ok(Object.keys(ci1).join() === 'aminas-app-' + inv.build && ci1['aminas-app-' + inv.build] === inv.files + 1, 'a new build that fails to prepare: the working build\'s cache is untouched and no second cache is left');
+    ok(gameCaches(ci1).join() === ['aminas-app-' + inv.build, 'aminas-pack-' + inv.build + '-lite'].join() && ci1['aminas-app-' + inv.build] === inv.core.files + 1, 'a new build that fails to prepare: the working build\'s caches are untouched and no second build\'s cache is left (' + JSON.stringify(ci1) + ')');
     await ctx.setOffline(true); await page.reload(); await toTitle(page);
     ok(await ev((b) => window.AMINAS_BUILD.id === b && A.State.hasSave(), inv.build), '… and the game still opens offline on the working build, with the save');
     await ctx.setOffline(false);
     // a new build that prepares correctly: stored beside build 1, not activated while the game is open
     srv.fault = {}; await ev(() => A.Offline.reg.update().catch(() => {}));
-    const upd = await waitState(page, ['update'], 120000); const ci2 = await cacheInfo(ev);
-    ok(upd && ci2['aminas-app-' + inv.build] && ci2['aminas-app-' + inv2.build] === inv2.files + 1, 'a new build prepares beside the working one ("update prepared")');
+    const upd = await page.waitForFunction(() => A.Offline.update && A.Offline.update.state === 'ready', null, { timeout: 150000 }).then(() => true).catch(() => false); await sleep(500); const ci2 = await cacheInfo(ev);
+    ok(upd && ci2['aminas-app-' + inv.build] && ci2['aminas-app-' + inv2.build] === inv2.core.files + 1, 'a new build prepares beside the working one ("update ready")' + (upd ? '' : ' ' + JSON.stringify(ci2)));
     await page.reload(); await toTitle(page);
     ok(await ev((b) => window.AMINAS_BUILD.id === b, inv.build), 'while a game window stays open, the new build does not take over (even across a reload)');
     { const dk = diffKeys(sv, await saveRaw(ev)); ok(dk.every((k) => VOLATILE.includes(k)), 'the save is unchanged through the failed and the prepared update (differs only in ' + (dk.join(', ') || 'nothing') + ')'); }
@@ -208,7 +212,7 @@ function server() {
     await p2.waitForFunction((b) => navigator.serviceWorker.controller && window.AMINAS_BUILD.id === b, inv2.build, { timeout: 30000 }).catch(() => {});
     if ((await p2.evaluate(() => window.AMINAS_BUILD.id)) !== inv2.build) { await p2.reload(); await p2.waitForFunction(() => window.A && A.UI && A.UI.screen === 'title', null, { timeout: 120000 }); }
     const after = await p2.evaluate(async () => ({ build: window.AMINAS_BUILD.id, caches: await caches.keys(), save: localStorage.getItem(A.Data.SAVE_KEY), keys: Object.keys(localStorage).filter((k) => /^aminas/.test(k)).sort() }));
-    ok(after.build === inv2.build && after.caches.join() === 'aminas-app-' + inv2.build, 'with every game window closed the new build takes over on the next launch; only its cache remains');
+    ok(after.build === inv2.build && after.caches.filter((n) => /^aminas-(app|pack)-/.test(n)).sort().join() === ['aminas-app-' + inv.build, 'aminas-app-' + inv2.build, 'aminas-pack-' + inv.build + '-lite', 'aminas-pack-' + inv2.build + '-lite'].sort().join(), 'with every game window closed the new build takes over on the next launch; the previous build is kept as a fallback (Phase 22B), nothing else (' + after.caches.join(', ') + ')');
     ok(diffKeys(sv, after.save).every((k) => VOLATILE.includes(k)) && after.keys.indexOf('aminas-light-shadow-save-v1') >= 0, 'the save survives the update untouched (' + after.keys.join(', ') + ')');
     await ctx.close();
   }
@@ -222,7 +226,7 @@ function server() {
       if (name === 'landscape') {
         await page.waitForFunction(() => A.Offline && A.Offline.state === 'ready', null, { timeout: 120000 }).catch(() => {}); await sleep(400);
         const t = await page.evaluate(() => ({ title: document.title, line: (document.querySelector('.title-wrap .of22-row') || {}).textContent || '', menu: document.querySelectorAll('.title-wrap .menu .btn').length, rot: getComputedStyle(document.querySelector('#rotate')).display }));
-        ok(t.title === 'Aminas: Light & Shadow' && /Offline play ready/.test(t.line) && t.menu >= 3 && t.rot === 'none', 'landscape launch: the existing title screen, its menu, and a one-line offline status under it');
+        ok(t.title === 'Aminas: Light & Shadow' && /Core game ready offline/.test(t.line) && t.menu >= 3 && t.rot === 'none', 'landscape launch: the existing title screen, its menu, and a one-line offline status under it');
         if (SH) await page.screenshot({ path: path.join(SH, 'p22-title.jpg'), type: 'jpeg', quality: 85 });
         await page.evaluate(() => { A.UI.settings(); }); await sleep(700); await page.evaluate(() => { const r = document.querySelector('.sh-body .of22-slot'), b = r && r.closest('.sh-body'); if (b) b.scrollTop = r.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 30; }); await sleep(800); if (SH) await page.screenshot({ path: path.join(SH, 'p22-settings.jpg'), type: 'jpeg', quality: 85 });
       } else {

@@ -13,3 +13,18 @@ body.calm .of22-wait b::before { animation: none; }
 .of22-title .of22-row { display: inline-grid; margin: 0; padding: 5px 14px; border-radius: 999px; background: rgba(18, 16, 46, .55); }
 .of22-title .of22-row b { font-size: .78rem; }
 .of22-title small { display: none; }
+/* Phase 22B: quality packs, updates, save notes */
+.of22-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.of22-packs { display: grid; gap: 4px; margin: .2rem 0 .4rem; }
+.of22-pack { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+.of22-pack span { font-size: .82rem; font-weight: 700; }
+.of22-pack span i { font-style: normal; font-weight: 600; font-size: .68rem; color: var(--gold); margin-left: 6px; }
+.of22-pack small { grid-column: 1; color: var(--muted); font-size: .72rem; }
+.of22-pack .btn { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; }
+.of22-pack[data-state="ready"] small { color: var(--good); }
+.of22-pack[data-state="failed"] small { color: var(--bad); }
+.of22-store { font-size: .72rem; margin: .2rem 0 .4rem; }
+.of22-title .of22-row + .of22-row { margin-top: 6px; }
+.sv22-due { font-size: .72rem; margin-top: 8px; text-align: center; max-width: 320px; }
+.sv22-newer { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--sab, 0px) + 28px); width: min(560px, calc(100% - 32px)); margin: 0; font-size: .8rem; text-align: center; z-index: 2; }
+.title-wrap:has(.sv22-newer) .of22-title { visibility: hidden; }   /* the newer-save notice takes the readiness line's place */

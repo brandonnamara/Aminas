@@ -26,7 +26,8 @@ ok(inv.assets.every((a) => crypto.createHash('sha256').update(fs.readFileSync(pa
 // the service worker
 const sw = rd(REL, 'sw.js');
 ok(sw.includes("const BUILD = '" + inv.build + "'") && !/clients\.claim\(/.test(sw.replace(/\/\*[\s\S]*?\*\//g, '')), 'sw.js carries this build and never claims open pages');
-ok(/caches\.delete\(CACHE\)/.test(sw) && /n\.startsWith\(PREFIX\) && n !== CACHE/.test(sw), 'sw.js deletes its own cache when preparation fails, and only older aminas-app caches on activation');
+// Phase 22B: a build now has a core cache and detail-pack caches, and keeps the previous build on activation
+ok(/for \(const n of added\) await caches\.delete\(n\)/.test(sw) && /if \(!n\.startsWith\(APP\) && !n\.startsWith\(PACK\)\) continue;/.test(sw) && /if \(!keep\.has\(b\)\) await caches\.delete\(n\)/.test(sw), 'sw.js deletes the caches it added when preparation fails, and on activation only other builds\' aminas-app and aminas-pack caches (keeping the previous build)');
 ok(/req\.method !== 'GET'/.test(sw) && /u\.origin !== self\.location\.origin/.test(sw) && /if \(!key\) return;/.test(sw), 'sw.js answers only same-origin GETs for the game\'s own files; everything else goes to the network untouched');
 ok(!/localStorage|indexedDB/.test(sw.replace(/\/\*[\s\S]*?\*\//g, '')), 'sw.js never touches player-save storage (its code; the header comment explains why)');
 // the source tree: three.js no longer comes from a CDN

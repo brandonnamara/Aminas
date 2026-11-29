@@ -48,7 +48,9 @@ const TOUCH = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 const wantLite = (slot) => !!(slot.lite && !A.ModelSlots.forceFull && (TOUCH || (A.Perf && ((A.Perf.saver && A.Perf.saver()) || (A.Perf.tier && A.Perf.tier().id !== 'high')))));
 // Battery saver uses a third, much lighter file where the slot has one (--tris 6000 --color 512 --normal 256 --err 0.03)
 const isSaver = () => !!(A.Perf && ((A.Perf.saver && A.Perf.saver()) || A.Perf.forceTier === 'saver'));
-const fileFor = (slot) => (slot.saver && !A.ModelSlots.forceFull && isSaver() ? slot.saver : wantLite(slot) ? slot.lite : slot.url);
+const fileFor0 = (slot) => (slot.saver && !A.ModelSlots.forceFull && isSaver() ? slot.saver : wantLite(slot) ? slot.lite : slot.url);
+// Phase 22B: offline, the best model file that is stored when the wanted one's detail pack is not (src/offline22a.js)
+const fileFor = (slot) => { const f = fileFor0(slot); return A.Offline && A.Offline.modelFile ? A.Offline.modelFile(slot, f) || f : f; };
 // changes whenever a slot, a model's loading state or the wanted file changes, so the island knows to redraw
 export const signature = () => Object.keys(D.BUILDING_MODELS || {}).map((t) => { const sl = slotFor(t), e = cache.get(t); return sl ? t + ':' + fileFor(sl) + ':' + (e ? e.state : '') : ''; }).join('|');
 // The model file. Hosts that cannot serve .glb (the development preview) carry the same bytes as base64 in

@@ -1,0 +1,160 @@
+{
+ "note": "Chromium + SwiftShader on localhost as a phone (touch, 844x390, DPR 2); not an iPhone. Times are this machine's and only compare the two builds. Storage is Chromium's navigator.storage.estimate(), which includes overhead; Safari may count differently.",
+ "builds": {
+  "22A release (1f7baf0)": {
+   "sizes": {
+    "allMB": 15.3,
+    "allGzipMB": 9.57,
+    "coreMB": 4.96,
+    "coreGzipMB": 2.38,
+    "liteMB": 1.79,
+    "fullMB": 7.66,
+    "saverMB": 0.88,
+    "phoneDownloadMB": 15.3,
+    "phoneDownloadGzipMB": 9.57
+   },
+   "cold": {
+    "titleMs": 427,
+    "island3dMs": 2372,
+    "servedKB": 19283
+   },
+   "offlinePrep": {
+    "state": "ready",
+    "msAfterIsland": 8438,
+    "servedMBTotal": 18.83
+   },
+   "storageOneVersionMB": 15.4,
+   "warm": {
+    "titleMs": 315,
+    "island3dMs": 1202,
+    "servedKB": 0,
+    "controlled": true
+   },
+   "offline": {
+    "titleMs": 737,
+    "island3dMs": 1578,
+    "servedKB": 0
+   },
+   "transitions": {
+    "before": {
+     "calls": 0,
+     "tris": 0,
+     "geos": 0,
+     "tex": 0,
+     "nodes": 2737,
+     "heap": 28.5
+    },
+    "ms": [
+     4960,
+     4085,
+     2657,
+     831,
+     2648,
+     2644,
+     2959,
+     900,
+     2280,
+     2411
+    ],
+    "after": {
+     "calls": 77,
+     "tris": 143901,
+     "geos": 164,
+     "tex": 4,
+     "nodes": 2752,
+     "heap": 51.3
+    },
+    "medianMs": 2648,
+    "maxMs": 4960
+   },
+   "idleFrames20s": 1122,
+   "update": {
+    "ms": 401560,
+    "downloadedMB": 15.32,
+    "storageBothMB": 30.8,
+    "state": "update"
+   },
+   "errors": []
+  },
+  "22B release": {
+   "sizes": {
+    "allMB": 15.32,
+    "allGzipMB": 9.58,
+    "coreMB": 4.98,
+    "coreGzipMB": 2.39,
+    "liteMB": 1.79,
+    "fullMB": 7.66,
+    "saverMB": 0.88,
+    "phoneDownloadMB": 6.78,
+    "phoneDownloadGzipMB": 3.83
+   },
+   "cold": {
+    "titleMs": 399,
+    "island3dMs": 2197,
+    "servedKB": 8879
+   },
+   "offlinePrep": {
+    "state": "ready",
+    "msAfterIsland": 9337,
+    "servedMBTotal": 10.47
+   },
+   "storageOneVersionMB": 6.9,
+   "warm": {
+    "titleMs": 309,
+    "island3dMs": 1199,
+    "servedKB": 0,
+    "controlled": true
+   },
+   "offline": {
+    "titleMs": 806,
+    "island3dMs": 1565,
+    "servedKB": 0
+   },
+   "transitions": {
+    "before": {
+     "calls": 78,
+     "tris": 140790,
+     "geos": 79,
+     "tex": 2,
+     "nodes": 2732,
+     "heap": 28.6
+    },
+    "ms": [
+     4781,
+     2937,
+     5273,
+     874,
+     2495,
+     2579,
+     2598,
+     849,
+     2376,
+     2494
+    ],
+    "after": {
+     "calls": 77,
+     "tris": 143901,
+     "geos": 164,
+     "tex": 4,
+     "nodes": 2732,
+     "heap": 51.5
+    },
+    "medianMs": 2579,
+    "maxMs": 5273
+   },
+   "idleFrames20s": 1077,
+   "allPacks": {
+    "ms": 283,
+    "downloadedMB": 8.54,
+    "storageMB": 15.5
+   },
+   "update": {
+    "ms": 2398,
+    "downloadedMB": 0.1,
+    "storageBothMB": 30.9,
+    "state": "ready"
+   },
+   "errors": []
+  }
+ }
+}

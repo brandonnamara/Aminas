@@ -22,7 +22,12 @@ for (const a of inv.assets) { if (!ok(exists(a.path), 'inventory lists a missing
 const walkAll = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAll(path.join(d, e.name)) : [path.relative(OUT, path.join(d, e.name)).split(path.sep).join('/')]));
 const onDisk = walkAll(OUT), extras = onDisk.filter((p) => !listed.has(p) && !['sw.js', 'asset-inventory.json'].includes(p));
 ok(extras.length === 0, 'files in the build but not in the inventory: ' + extras.join(', '));
-ok(info && info.id === inv.build && info.files === inv.files, 'build-info.js does not match the inventory');
+const coreN = inv.assets.filter((a) => a.pack === 'core').length;
+ok(info && info.id === inv.build && info.files === coreN && info.schema === inv.schema && info.channel === inv.channel, 'build-info.js does not match the inventory');
+// Phase 22B: packs. Every model is in exactly one quality pack, nothing else is, and the packs match build-info
+ok(inv.assets.every((a) => (/^assets\/models\/.*\.glb$/.test(a.path) ? a.pack !== 'core' : a.pack === 'core')), 'only building models belong to quality packs');
+ok(['full', 'lite', 'saver'].every((k) => inv.packs[k] && info.packs[k] && info.packs[k].files === inv.packs[k].files && info.packs[k].bytes === inv.packs[k].bytes), 'the full, lite and saver packs exist and match build-info.js');
+ok(/^\d+\.\d+\.\d+(-[a-z]+)?$/.test(inv.version || ''), 'a version string (' + inv.version + ')');
 
 // 2. page references and module imports
 const html = read('index.html').toString();
@@ -72,7 +77,8 @@ const sw = read('sw.js').toString();
 const chk = cp.spawnSync(process.execPath, ['--check', path.join(OUT, 'sw.js')], { encoding: 'utf8' }); ok(chk.status === 0, 'sw.js does not parse: ' + chk.stderr);
 const m = sw.match(/const ASSETS = (\[.*\]);/); const swAssets = m ? JSON.parse(m[1]) : [];
 ok(sw.includes("const BUILD = '" + inv.build + "'"), 'sw.js build id differs from the inventory');
-ok(swAssets.length === inv.files && swAssets.every((a) => listed.has(a[0]) && listed.get(a[0]).sha256 === a[1] && listed.get(a[0]).bytes === a[2]), 'sw.js inventory differs from asset-inventory.json');
+ok(swAssets.length === inv.files && swAssets.every((a) => listed.has(a[0]) && listed.get(a[0]).sha256 === a[1] && listed.get(a[0]).bytes === a[2] && listed.get(a[0]).pack === a[3]), 'sw.js inventory differs from asset-inventory.json');
+ok(new RegExp('const BUILD = \'' + inv.build + '\', SCHEMA = ' + inv.schema + ';').test(sw), 'sw.js carries the save schema');
 ok(!/skipWaiting/.test(sw.split("addEventListener('install'")[1].split("addEventListener('activate'")[0]), 'sw.js must not skip waiting on install');
 ok(!/clients\.claim/.test(strip(sw)), 'sw.js must not claim open pages');
 
@@ -85,7 +91,8 @@ if (!DEV) {
   ['src/bench.js', 'src/voxel-proto15.js', 'src/voxel-proto15d.js', 'src/voxel-roster15-species.js', 'src/voxel-roster15.js'].forEach((p) => ok(!exists(p) && !html.includes(p), 'release: developer-only ' + p + ' is excluded'));
   ok(!onDisk.some((p) => p.startsWith('assets/portraits15/')), 'release: prototype portraits are excluded');
   ok(info && !info.dev && !/^dev-/.test(info.id), 'release: build id and flags');
-} else ok(info && info.dev && /^dev-/.test(info.id), 'developer build: id starts with dev- (its caches never share a name with a release)');
+  ok(['test', 'rc', 'prod'].includes(info.channel), 'release: a test, rc or prod channel');
+} else ok(info && info.dev && /^dev-/.test(info.id) && info.channel === 'dev', 'developer build: id starts with dev- and channel dev (its caches never share a name with a release)');
 ok(!onDisk.some((p) => /^(tests|tools|docs|godot)\//.test(p)), 'no tests, tools, docs or godot folders');
 
 const kb = (n) => (n / 1024).toFixed(0) + ' KB';
