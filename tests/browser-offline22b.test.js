@@ -124,7 +124,7 @@ function server() {
     const est1 = await ev(async () => (await navigator.storage.estimate()).usage);
     // a new version appears on the server
     srv.root = V2; srv.served = 0;
-    await ev(() => A.Offline.reg.update());
+    await ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update());
     ok(await waitUpd(page, ['downloading', 'ready']), 'an update is found and downloads beside the working version');
     ok(await waitUpd(page, ['ready']), 'the update is ready');
     const u = await ev(() => Object.assign({}, A.Offline.update)); const est2 = await ev(async () => (await navigator.storage.estimate()).usage);
@@ -157,7 +157,7 @@ function server() {
     await sleep(1000); const ci2 = await cacheInfo(ev);
     ok(ci2['aminas-app-' + inv1.build] && ci2['aminas-app-' + inv2.build], 'the previous version is kept beside the new one');
     // a third version: the oldest is removed once it takes over
-    srv.root = V3; await ev(() => A.Offline.reg.update()); await waitUpd(page, ['ready']); const est3 = await ev(async () => (await navigator.storage.estimate()).usage);
+    srv.root = V3; await ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update()); await waitUpd(page, ['ready']); const est3 = await ev(async () => (await navigator.storage.estimate()).usage);
     await island(page, ev); await ev(() => { A.UI.closeAll(); A.UI.settings(); }); const pre2 = await ev(() => { A.State.save(); return localStorage.getItem(A.Data.SAVE_KEY); }); const nav3 = page.waitForNavigation({ timeout: 60000 }).catch(() => null); await ev(() => document.querySelector('[data-act="of22Update"]').click()); await nav3; await toTitle(page); await sleep(1500);
     const ci3 = Object.keys(await cacheInfo(ev)).sort();
     ok(!ci3.some((n) => n.indexOf(inv1.build) >= 0) && ci3.some((n) => n === 'aminas-app-' + inv2.build) && ci3.some((n) => n === 'aminas-app-' + inv3.build), 'after a second update only the new and the previous version remain (' + ci3.join(', ') + ')');
@@ -174,14 +174,14 @@ function server() {
   if (on(3)) {
     const prep = async (o) => { srv.root = V1; srv.fault = {}; srv.delay = 0; const c = await ctxNew(o); await c.page.goto(srv.url); await toTitle(c.page); await newSave(c.ev); await waitState(c.page, ['ready']); await waitPack(c.page, 'lite', ['ready']); await c.page.reload(); await toTitle(c.page); return c; };
     const stillWorks = async (c, label) => { await c.ctx.setOffline(true); await c.page.reload(); await toTitle(c.page); const r = await c.ev((b) => window.AMINAS_BUILD.id === b && A.State.hasSave(), inv1.build); const i = r && await island(c.page, c.ev); await c.ctx.setOffline(false); ok(r && i, label + ': the working version still opens offline, with the save and the 3D island'); };
-    const failUpd = async (c) => { await c.ev(() => A.Offline.reg.update().catch(() => {})); const f = await waitUpd(c.page, ['failed'], 120000); await settled(c.page); await sleep(600); return f; };
+    const failUpd = async (c) => { await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {})); const f = await waitUpd(c.page, ['failed'], 120000); await settled(c.page); await sleep(600); return f; };
     for (const [label, fault] of [['a server error (500)', { 'src/ui.js': 500 }], ['a corrupted file', { 'src/rules.js': 'corrupt' }], ['a missing file (404)', { 'src/world.js': 404 }]]) {
       const c = await prep(); srv.root = V2; srv.fault = fault;
       const f = await failUpd(c), ci = Object.keys(await cacheInfo(c.ev));
       ok(f && !ci.some((n) => n.indexOf(inv2.build) >= 0) && /could not be prepared/.test(await c.ev(() => A.Offline.updateText()[0])), label + ' during an update: it fails, nothing of it is kept, "Update could not be prepared"');
       srv.fault = {}; await stillWorks(c, label); await c.ctx.close();
     }
-    { const c = await prep(); srv.root = V2; srv.delay = 40; await c.ev(() => A.Offline.reg.update().catch(() => {}));
+    { const c = await prep(); srv.root = V2; srv.delay = 40; await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {}));
       await c.page.waitForFunction(() => A.Offline.update && A.Offline.update.done > 10, null, { timeout: 60000 }).catch(() => {});
       await c.ctx.setOffline(true); await waitUpd(c.page, ['failed'], 60000); await settled(c.page); await sleep(600);
       ok(!Object.keys(await cacheInfo(c.ev)).some((n) => n.indexOf(inv2.build) >= 0), 'connection lost mid-update: nothing of the new version is kept');
@@ -204,7 +204,7 @@ function server() {
       ok(await waitState(page, ['ready']), 'the browser closed while preparing offline play: on reopening it starts again and completes');
       await ctx.close(); }
     // the current version's core damaged after it took over: the previous version (same save schema) serves the page
-    { const c = await prep(); srv.root = V2; await c.ev(() => A.Offline.reg.update()); await waitUpd(c.page, ['ready']); await island(c.page, c.ev); await c.ev(() => { A.UI.closeAll(); A.UI.settings(); });
+    { const c = await prep(); srv.root = V2; await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update()); await waitUpd(c.page, ['ready']); await island(c.page, c.ev); await c.ev(() => { A.UI.closeAll(); A.UI.settings(); });
       const nav = c.page.waitForNavigation({ timeout: 60000 }).catch(() => null); await c.ev(() => document.querySelector('[data-act="of22Update"]').click()); await nav; await toTitle(c.page);
       await c.ev(async (b) => { const k = await caches.open('aminas-app-' + b); for (const r of (await k.keys()).slice(0, 5)) await k.delete(r); await k.delete(new URL('__aminas/ready.json', location.href).href); }, inv2.build);
       await c.ctx.setOffline(true); await sleep(11000); await c.page.reload(); await toTitle(c.page);
@@ -225,11 +225,11 @@ function server() {
     const checkAll = async (label) => { let bad = []; for (const k of avail) { const now = await ev((raw) => { localStorage.setItem(A.Data.SAVE_KEY, raw); A.State.load(); A.State.save(); return localStorage.getItem(A.Data.SAVE_KEY); }, snaps[k]); if (!same(snaps[k], now)) bad.push(k + ':' + diffKeys(snaps[k], now).join('/')); } ok(bad.length === 0, label + ': ' + avail.length + ' saves (' + avail.join(', ') + ') load and save unchanged' + (bad.length ? ' — changed: ' + bad.join(' ') : '')); };
     await checkAll('version 1');
     // a failed update, an interrupted update, then a successful one
-    srv.root = D2; srv.fault = { 'src/ui2.js': 'corrupt' }; await ev(() => A.Offline.reg.update().catch(() => {})); await waitUpd(page, ['failed'], 120000); await settled(page);
+    srv.root = D2; srv.fault = { 'src/ui2.js': 'corrupt' }; await ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {})); await waitUpd(page, ['failed'], 120000); await settled(page);
     await checkAll('after a failed update');
-    srv.fault = {}; srv.delay = 40; await ev(() => A.Offline.reg.update().catch(() => {})); await page.waitForFunction(() => A.Offline.update && A.Offline.update.done > 5, null, { timeout: 60000 }).catch(() => {}); await ctx.setOffline(true); await waitUpd(page, ['failed'], 60000); await settled(page); await ctx.setOffline(false); srv.delay = 0;
+    srv.fault = {}; srv.delay = 40; await ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {})); await page.waitForFunction(() => A.Offline.update && A.Offline.update.done > 5, null, { timeout: 60000 }).catch(() => {}); await ctx.setOffline(true); await waitUpd(page, ['failed'], 60000); await settled(page); await ctx.setOffline(false); srv.delay = 0;
     await checkAll('after an interrupted update');
-    await ev(() => A.Offline.reg.update()); await waitUpd(page, ['ready']); await ev((raw) => { localStorage.setItem(A.Data.SAVE_KEY, raw); A.State.load(); A.UI.showIsland(true); }, snaps[avail[avail.length - 1]]);
+    await ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update()); await waitUpd(page, ['ready']); await ev((raw) => { localStorage.setItem(A.Data.SAVE_KEY, raw); A.State.load(); A.UI.showIsland(true); }, snaps[avail[avail.length - 1]]);
     await page.waitForFunction(() => A.UI.screen === 'island', null, { timeout: 60000 }).catch(() => {}); await sleep(1500); await ev(() => { A.UI.closeAll(); A.UI.settings(); });
     const nav = page.waitForNavigation({ timeout: 60000 }).catch(() => null); const why = await ev(() => { const b = document.querySelector('[data-act="of22Update"]'); const pre = { safe: A.Offline.safe(), upd: Object.assign({}, A.Offline.update), btn: !!b, ctl: !!navigator.serviceWorker.controller }; if (b) b.click(); return pre; });
     if (!(await nav)) console.log('  info  no restart: ' + JSON.stringify(why) + ' now ' + JSON.stringify(await ev(() => A.Offline.update)));

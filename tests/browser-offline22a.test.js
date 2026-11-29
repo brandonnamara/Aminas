@@ -194,14 +194,14 @@ function server() {
     ok(await ev(() => !!navigator.serviceWorker.controller), 'build 1 is in charge after a reopen');
     // a new build whose preparation fails: build 1 stays in charge, its cache untouched
     srv.root = REL2; srv.fault = { 'src/ui.js': 'corrupt' };
-    await ev(() => A.Offline.reg.update().catch(() => {})); await page.waitForFunction(() => A.Offline.update && A.Offline.update.state === 'failed', null, { timeout: 120000 }).catch(() => {}); await page.waitForFunction(() => A.Offline.reg && !A.Offline.reg.installing, null, { timeout: 60000 }).catch(() => {}); await sleep(500);
+    await ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {})); await page.waitForFunction(() => A.Offline.update && A.Offline.update.state === 'failed', null, { timeout: 120000 }).catch(() => {}); await page.waitForFunction(() => A.Offline.reg && !A.Offline.reg.installing, null, { timeout: 60000 }).catch(() => {}); await sleep(500);
     const ci1 = await cacheInfo(ev);
     ok(gameCaches(ci1).join() === ['aminas-app-' + inv.build, 'aminas-pack-' + inv.build + '-lite'].join() && ci1['aminas-app-' + inv.build] === inv.core.files + 1, 'a new build that fails to prepare: the working build\'s caches are untouched and no second build\'s cache is left (' + JSON.stringify(ci1) + ')');
     await ctx.setOffline(true); await page.reload(); await toTitle(page);
     ok(await ev((b) => window.AMINAS_BUILD.id === b && A.State.hasSave(), inv.build), '… and the game still opens offline on the working build, with the save');
     await ctx.setOffline(false);
     // a new build that prepares correctly: stored beside build 1, not activated while the game is open
-    srv.fault = {}; await ev(() => A.Offline.reg.update().catch(() => {}));
+    srv.fault = {}; await ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {}));
     const upd = await page.waitForFunction(() => A.Offline.update && A.Offline.update.state === 'ready', null, { timeout: 150000 }).then(() => true).catch(() => false); await sleep(500); const ci2 = await cacheInfo(ev);
     ok(upd && ci2['aminas-app-' + inv.build] && ci2['aminas-app-' + inv2.build] === inv2.core.files + 1, 'a new build prepares beside the working one ("update ready")' + (upd ? '' : ' ' + JSON.stringify(ci2)));
     await page.reload(); await toTitle(page);
