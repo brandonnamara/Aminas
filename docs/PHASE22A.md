@@ -15,7 +15,7 @@ or from headless Chromium on `http://localhost` with software WebGL. It is not S
 | Validation | `node tools/validate-release.js dist` (runs automatically after every build) |
 | Service worker | `tools/sw-template.js`, generated into `dist/sw.js`. Each build gets its own cache; every file's SHA-256 is checked before it is kept; a failed install keeps nothing; a new build never takes over by itself |
 | Readiness indicator | `src/offline22a.js` and `.css`: an "Offline play" row in Settings and a small pill on the title screen; one quiet toast, never during a battle |
-| Tests | `tests/release22a.test.js` (16 checks) and `tests/browser-offline22a.test.js` (39 checks) |
+| Tests | `tests/release22a.test.js` (16 checks) and `tests/browser-offline22a.test.js` (41 checks) |
 | Measurements | `tools/p22a-perf.js` (loading, offline copy, island transitions); `docs/audit22a/` |
 
 Files changed in the game: `src/3d/{island3d,runtime,creature3d,voxmesh,arenas,modelslots,hideseek3d}.js` (the 10
