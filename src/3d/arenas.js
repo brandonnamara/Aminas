@@ -6,7 +6,7 @@
    treasure, a glowing kiln mouth, a lectern of unsaid things, a great lantern tree, a weathervane, a crystal crown,
    the heart of the roots). Everything an arena creates is tracked so dispose() frees it when the battle ends. */
 import { THREE } from './creature3d.js';
-import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js/+esm';
+import { mergeGeometries } from '../vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js';
 
 export function tracker() {
   const geos = [], mats = [], texs = [];

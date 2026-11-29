@@ -1,0 +1,105 @@
+{
+ "note": "Chromium + SwiftShader on localhost; not an iPhone. 21C fetches three.js from cdn.jsdelivr.net through this machine's proxy; 22A from its own folder.",
+ "builds": {
+  "21C (c88399f, dev build, three.js from the CDN)": {
+   "cold": {
+    "titleMs": 519,
+    "island3dMs": 2260,
+    "servedKB": 3728
+   },
+   "warm": {
+    "titleMs": 5004,
+    "island3dMs": 5840,
+    "servedKB": 0
+   },
+   "transitions": {
+    "before": {
+     "calls": 78,
+     "tris": 140790,
+     "geos": 79,
+     "tex": 2,
+     "nodes": 2731,
+     "heap": 28.4
+    },
+    "ms": [
+     4964,
+     4001,
+     624,
+     2469,
+     2177,
+     2128,
+     650,
+     2180,
+     2447,
+     2365
+    ],
+    "after": {
+     "calls": 77,
+     "tris": 143901,
+     "geos": 164,
+     "tex": 4,
+     "nodes": 2887,
+     "heap": 51.2
+    },
+    "medianMs": 2365,
+    "maxMs": 4964
+   },
+   "errors": []
+  },
+  "22A release (three.js local, offline copy)": {
+   "cold": {
+    "titleMs": 549,
+    "island3dMs": 2799,
+    "servedKB": 18911
+   },
+   "offlinePrep": {
+    "state": "ready",
+    "msAfterIsland": 6339,
+    "servedKBTotal": 18911
+   },
+   "storage": {
+    "usageMB": 15.4,
+    "quotaMB": 10255
+   },
+   "warm": {
+    "titleMs": 283,
+    "island3dMs": 1242,
+    "servedKB": 0,
+    "controlled": true
+   },
+   "transitions": {
+    "before": {
+     "calls": 78,
+     "tris": 140790,
+     "geos": 79,
+     "tex": 2,
+     "nodes": 2737,
+     "heap": 28.7
+    },
+    "ms": [
+     5654,
+     4270,
+     633,
+     2650,
+     2600,
+     2231,
+     791,
+     2464,
+     2548,
+     2145
+    ],
+    "after": {
+     "calls": 77,
+     "tris": 143901,
+     "geos": 164,
+     "tex": 4,
+     "nodes": 2893,
+     "heap": 51.3
+    },
+    "medianMs": 2548,
+    "maxMs": 5654
+   },
+   "errors": []
+  }
+ }
+}

@@ -31,7 +31,11 @@ const seen = (s, id) => { if (s.story && s.story.pendingScene) R.sceneDone(s, s.
   const missing = refs.filter((u) => !fs.existsSync(path.join(ROOT, u.replace(/^\.?\//, ''))));
   ok(refs.length > 0 && missing.length === 0, 'every local file index.html references exists (' + refs.length + ' checked' + (missing.length ? '; missing ' + missing.join(', ') : '') + ')');
   const src = fs.readdirSync(path.join(ROOT, 'src')).filter((f) => /\.js$/.test(f)).map((f) => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')).join('\n');
-  ok(!/register\(\s*['"][^'"]*sw[^'"]*\.js/.test(src), 'no other script registers a worker either');
+  // Phase 22A: the generated worker (tools/build-release.js writes dist/sw.js) is registered by src/offline22a.js alone,
+  // and only in a release or test build that carries build-info.js; a development page never asks for sw.js
+  const others = fs.readdirSync(path.join(ROOT, 'src')).filter((f) => /\.js$/.test(f) && f !== 'offline22a.js').map((f) => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')).join('\n');
+  const of = fs.readFileSync(path.join(ROOT, 'src/offline22a.js'), 'utf8');
+  ok(!/register\(\s*['"][^'"]*sw[^'"]*\.js/.test(others) && /if \(!B\) \{ set\('dev'\); \}/.test(of) && /root\.AMINAS_BUILD \|\| null/.test(of), 'no other script registers a worker; the offline module registers the generated one only in a build with build-info.js');
 }
 
 /* ================= island greetings survive a busy batch ================= */

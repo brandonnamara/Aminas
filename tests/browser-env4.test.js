@@ -17,6 +17,10 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  o
   // a tier switch recompiles shaders and rebuilds the detail on the next drawn frame; software GL can take seconds
   const settle = (tierId) => page.waitForFunction((t) => { const s = A.VoxIsland.stats(); A.VoxIsland.redraw(); return s.tier === t && window.__lastDetail !== undefined && s.detail !== window.__lastDetail; }, tierId, { timeout: 30000, polling: 500 }).catch(() => null);
   const mark = () => page.evaluate(() => { window.__lastDetail = A.VoxIsland.stats().detail; });
+  // Phase 22A: with three.js local the island can appear before every building model has arrived (one adds ~3,100
+  // triangles a few seconds later on software GL); wait until the building triangle count has held still for 2 s
+  await page.waitForFunction(() => { const n = A.VoxIsland.breakdown().buildings, w = window.__bstable || (window.__bstable = { n: -1, t: 0 }); A.VoxIsland.redraw();
+    if (n !== w.n) { w.n = n; w.t = performance.now(); return false; } return performance.now() - w.t > 2000; }, null, { timeout: 60000, polling: 250 }).catch(() => {});
   const hi = await read();
   ok(hi.st.grade && hi.st.grade.toneMapping === 'neutral' && hi.st.grade.exposure > 1, 'the island is colour-graded (neutral tone mapping, exposure ' + (hi.st.grade && hi.st.grade.exposure) + ')');
   ok(hi.st.tier === 'high' && hi.st.shadowType === 'vsm' && hi.st.shadowMap === 2048, 'High draws soft (variance) shadows from a 2048 map');

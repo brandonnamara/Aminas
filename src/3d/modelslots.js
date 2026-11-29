@@ -3,7 +3,7 @@
    The model is used as it is: geometry, normals, UVs, textures and colours are not altered (no smoothing, no
    re-meshing), so a voxel model keeps its blocks. Only these are set: shadows on, and see-through textures drawn
    as cut-outs so they sort correctly on the island. The loader itself is fetched only when a slot is filled. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
+import * as THREE from '../vendor/three-0.170.0/build/three.module.min.js';
 const A = window.A, D = A.Data;
 const cache = new Map(); // type -> { state: 'loading' | 'ready' | 'failed', root, info, slot, waiters[] }
 export const slotFor = (type) => { const s = (D.BUILDING_MODELS || {})[type]; return s && s.url ? s : null; };
@@ -63,7 +63,7 @@ export function request(type, onReady) {
   e = { state: 'loading', slot, waiters: onReady ? [onReady] : [], info: null, root: null, error: null }; cache.set(type, e);
   const done = (ok, err) => { e.state = ok ? 'ready' : 'failed'; e.error = err ? String(err.message || err) : null; if (!ok) console.warn('Aminas: the ' + type + ' model could not be loaded (' + e.error + '); the built-in model is used.'); e.waiters.splice(0).forEach((f) => { try { f(ok); } catch (x) { /* a redraw must not break loading */ } }); };
   const url = fileFor(slot), lite = url !== slot.url; e.url = url; e.lite = lite; e.saver = url === slot.saver;
-  Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm'), getModel(url)])
+  Promise.all([import('../vendor/three-0.170.0/examples/jsm/loaders/GLTFLoader.js'), getModel(url)])
     .then(([{ GLTFLoader }, buf]) => new Promise((res, rej) => new GLTFLoader().parse(buf, url.replace(/[^/]*$/, ''), (g) => res([g, buf.byteLength]), rej)))
     .then(([g, bytes]) => { const p = prepare(g, slot, bytes); if (!p.info.ok) throw new Error('the model is empty or damaged'); e.root = p.root; e.info = p.info; done(true); })
     .catch((err) => done(false, err));

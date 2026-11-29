@@ -10,7 +10,7 @@
 //  4. Touch: the new screens at five iPhone landscape sizes (no overlapping tap areas), and partly hidden controls at a
 //     list edge never receiving a redirected tap.
 //  5. Developer tools with D.DEV_TOOLS = false: no 21C scenarios, nothing opens Elite or Ascended early.
-//  6. Without the network: three.js's CDN refused; the game falls back to 2D art and stays playable (Phase 22 audit).
+//  6. Without the network and with three.js refused: the game falls back to 2D art and stays playable; no outside host.
 // Run: node tests/browser-elite21c.test.js [shotsDir]   Env: ONLY=123456  AUDIT_OUT=file.json
 const { chromium } = require('playwright'); const serve = require('./server'); const path = require('path'); const fs = require('fs');
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('FAIL  ' + m); } };
@@ -157,14 +157,18 @@ const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)
     ok(await ev(() => document.querySelectorAll('[data-act="c21Asc"]').length === 0), 'the Ascended tab offers nothing to challenge'); await ctx.close();
   }
 
-  /* ===== 6. without the network (for the Phase 22 audit): three.js's CDN blocked ===== */
+  /* ===== 6. without the network, and with three.js unreachable (the 2D fallback) =====
+     Phase 22A: three.js now ships with the game (src/vendor/three-0.170.0), so it is made unreachable here by refusing
+     its local files as well as every outside host; the 2D-fallback checks are as in 21C, and no outside host may be
+     asked for at all (21C allowed cdn.jsdelivr.net, which the game no longer uses). */
   if (on(6)) {
-    const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }); const page = await ctx.newPage(); page.setDefaultTimeout(120000); const ev = (f, a) => page.evaluate(f, a); const ext = [];
+    const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }); const page = await ctx.newPage(); page.setDefaultTimeout(120000); const ev = (f, a) => page.evaluate(f, a); const ext = [], vend = [];
     await page.route((u) => !/^https?:\/\/(127\.0\.0\.1|localhost)/.test(u.toString()) && !/^data:|^blob:/.test(u.toString()), (r) => { ext.push(r.request().url()); r.abort(); });
+    await page.route(/\/src\/vendor\/three-0\.170\.0\//, (r) => { vend.push(r.request().url()); r.abort(); });
     await page.goto(srv.url); await page.waitForFunction(() => window.A && A.UI && A.UI.screen === 'title');
     await ev(() => { A.Perf.reportSlow = () => {}; const s = A.UI.devScenarios.t21cElite.make(); s.settings.sfx = s.settings.music = false; A.State.state = s; A.State.sanitize(s); A.State.save(); A.UI.showIsland(true); }); await sleep(6000);
     const isl = await ev(() => ({ screen: A.UI.screen, three3d: !!(A.VoxIsland && A.VoxIsland.ready()), creatures: document.querySelectorAll('#objs .creature').length }));
-    ok(isl.screen === 'island' && !isl.three3d && isl.creatures > 0, 'with three.js unreachable the island falls back to 2D and works (' + ext.length + ' outside requests refused)');
+    ok(isl.screen === 'island' && !isl.three3d && isl.creatures > 0 && vend.length > 0, 'with three.js unreachable the island falls back to 2D and works (' + vend.length + ' three.js requests refused)');
     await ev(() => { A.UI.closeAll(); const s = A.State.state; A.Rules.C21.startElite(s, 'o_forge', 'duo', s.aminas.slice(0, 2).map((a) => a.uid)); A.State.save(); A.UI.nextEncounter(); });
     await page.waitForFunction(() => !!document.querySelector('#modal-root .overlay'), null, { timeout: 15000 }).catch(() => {});
     await ev(() => { const b = [...document.querySelectorAll('#modal-root .overlay button')].find((x) => /fight|begin|enter|battle/i.test(x.textContent) && !/back|leave/i.test(x.textContent)); if (b) b.click(); });
@@ -172,7 +176,7 @@ const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)
     const bt = await ev(() => ({ battle: A.UI.screen === 'battle', c3d: !!(A.C3D && A.C3D.enabled && A.C3D.enabled()), lv: A.UI.B && A.UI.B.b.enemy.lv }));
     ok(bt.battle && !bt.c3d && bt.lv === 60, 'an Elite battle runs on the 2D battle art; saving works (local storage only)');
     const hosts = [...new Set(ext.map((u) => new URL(u).host))]; report.offline = { refused: ext.length, hosts };
-    ok(hosts.every((h) => h === 'cdn.jsdelivr.net'), 'the only outside host the game asks for is cdn.jsdelivr.net (three.js): ' + hosts.join(', '));
+    ok(ext.length === 0, 'the game asks for no outside host at all (three.js is local since Phase 22A)' + (hosts.length ? ': ' + hosts.join(', ') : ''));
     await ctx.close();
   }
 

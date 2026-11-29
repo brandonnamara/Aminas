@@ -131,6 +131,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   ok(await ev(() => { const c = document.querySelector('.o16-coach'); return c && !c.hidden && /Tap an attack/.test(c.textContent); }), 'first battle, first turn: one short callout ("Your move. Tap an attack.")');
   await shot('o16-coach-moves');
   ok(await ev(() => { const c = document.querySelector('.o16-coach').getBoundingClientRect(); return [...document.querySelectorAll('#b-actions .abtn')].every((b) => { const r = b.getBoundingClientRect(); return r.right <= c.left || r.left >= c.right || r.bottom <= c.top || r.top >= c.bottom; }); }), 'the callout never covers a move button');
+  // Phase 22A: act only once the battle accepts input (under a loaded machine the intro can still be running after a
+  // fixed pause, and a tap then does nothing); then the callout must be gone within the same short moment as before
+  await page.waitForFunction(() => A.UI.B && !A.UI.B.busy && document.querySelector('#b-actions .abtn.ready'), null, { timeout: 30000 }).catch(() => {});
   await ev(() => document.querySelector('#b-actions .abtn.ready').click()); await sleep(300);
   ok(await ev(() => document.querySelector('.o16-coach').hidden), 'the callout goes away as soon as the player acts');
   const on3 = await play();

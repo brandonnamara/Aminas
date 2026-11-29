@@ -2,7 +2,7 @@
    mesh() emits only the faces that touch air, with per-vertex ambient occlusion (the soft darkening in corners that
    makes block art read as solid), one quad per exposed face, vertex colours, and one BufferGeometry per grid, so a
    whole island or building is a single draw call. Colours are packed 0xRRGGBB + 1 (so 0 stays "empty"). */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
+import * as THREE from '../vendor/three-0.170.0/build/three.module.min.js';
 
 export class VoxGrid {
   // x0,y0,z0: integer origin (in voxels) of cell [0,0,0]; nx,ny,nz: size. y is up.

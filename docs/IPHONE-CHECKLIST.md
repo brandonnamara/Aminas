@@ -1,4 +1,4 @@
-# Physical iPhone test checklist (Phase 21C; Phase 20D, 21A and 21B sections kept)
+# Physical iPhone test checklist (Phase 22A; earlier sections kept)
 
 This is for the project owner, on a real iPhone. None of it has been done by Claude: every result so far comes from
 automated simulation or from headless Chromium with software WebGL. Please note the device, the iOS version and the
@@ -6,7 +6,7 @@ browser (Safari, or added to the Home Screen) with your results.
 
 **Before you start**
 
-1. Open the development preview (Aminas UI 8, v55) in Safari, in **landscape**.
+1. Open the development preview ("Aminas: Light & Shadow", v56) in Safari, in **landscape**.
 2. Export your save first: **Settings → Export save file**. Keep the file.
 3. Charge to about 80%, unplug, and note the battery percentage and the time.
 
@@ -325,6 +325,52 @@ Use "Mastery just opened" first, then "Mastery ranks 4 / 6 / 11, 900 Starlight".
   indicator.
 - [ ] **Save.** Export, then import. Elite ticks, Ascended records, titles, the Ascendant Light and Starlight are
   unchanged.
+
+## 29. Installed app and offline play (Phase 22A)
+
+**What has and has not been tested.** Automated: in Chromium on a computer (not Safari, not an iPhone), the release
+build prepares its offline copy, reopens with the network off, keeps saves through updates and refuses broken files.
+Not tested: anything in this section on a real iPhone.
+
+**Before you start.** The development preview on claude.ai **cannot** do this section. It runs inside claude.ai,
+where service workers are not allowed and "Add to Home Screen" saves a claude.ai page (Settings there shows
+"Development build"). You need the **release build** (`node tools/build-release.js`, folder `dist/`) served from an
+**HTTPS** address you choose (for example a private GitHub Pages site or any static host). Serve `sw.js` with
+`Cache-Control: no-cache`.
+
+**A save in Safari is not shared with the Home Screen app.** Export your save in Safari first (**Settings → Export
+save file**); you will import it into the app in step 4.
+
+1. [ ] **Open in Safari.** Open the HTTPS address in Safari, in landscape. The tab title reads "Aminas: Light &
+   Shadow". On the title screen a small pill reads "Downloading the game", then "Preparing offline play", then
+   "Offline play ready". Note how long that takes on your connection.
+2. [ ] **Add to Home Screen.** Tap Share, then **Add to Home Screen**. The icon is the night sky with the half-violet,
+   half-gold moon; the name is "Aminas". Note whether the icon looks right (no white edges, nothing cut off).
+3. [ ] **Open the installed app.** It opens without Safari's address bar, in landscape. The notch or Dynamic Island
+   and the home indicator do not cover buttons, and the status bar does not cover the top of the title screen. Turn
+   the phone to portrait: the "Please rotate" screen appears.
+4. [ ] **Import your save** in the app (**Settings → Import save file**). Your progress appears.
+5. [ ] **Complete offline preparation in the app.** Settings → **Offline play** reads "Offline play ready" (the app has
+   its own storage, so it prepares again). Keep the app open, with a connection, until it does.
+6. [ ] **Close the app completely** (swipe it away in the app switcher).
+7. [ ] **Turn on Airplane Mode** (and Wi-Fi off).
+8. [ ] **Reopen the app from the Home Screen.** It reaches the title screen. **Continue** loads your save.
+9. [ ] **3D.** The 3D island draws (note whether a building's model appears a moment after the island, and how long
+   it takes); enter a dungeon and play one battle in 3D. Switch 3D off in Settings: the 2D
+   island works too.
+10. [ ] **Saves offline.** Play for 10 minutes (a battle, a building, collect something). Close the app, reopen it
+    (still offline): everything you did is there. Export a save file while offline.
+11. [ ] **Back online.** Turn Airplane Mode off and reopen the app. Nothing changes and nothing is lost; Settings still
+    reads "Offline play ready".
+12. [ ] **Battery.** Note the battery before and after 30 minutes of offline play in the app; compare with sections 11,
+    16, 22 and 28.
+13. [ ] **Temperature.** Note whether the phone is cool, warm or hot after 30 minutes.
+14. [ ] **Storage.** In iPhone Settings → General → iPhone Storage, note the space the app or Safari uses (about 15 MB
+    for the game's files is expected, plus the save). Note it again after a week without opening the app, and check
+    the save is still there.
+15. [ ] **A failure you can cause.** Clear the app's data (delete the Home Screen icon), add it again, and turn on
+    Airplane Mode **before** opening it. iOS cannot open a web app whose files never arrived: note exactly what it
+    shows.
 
 ## When you have finished
 

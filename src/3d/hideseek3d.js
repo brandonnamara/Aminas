@@ -21,7 +21,7 @@
    which is always relative to the screen. So that scenery between the camera and the player never hides the player
    from themselves, the player's own Seeker shows through it as a flat silhouette, and the marker over the player's
    own disguise is always drawn on top. Neither is ever shown for anyone else. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
+import * as THREE from '../vendor/three-0.170.0/build/three.module.min.js';
 import { VoxGrid, meshGrid, hash, pick } from './voxmesh.js';
 import { PAL, TV, DV, UNIT_PX, HEIGHT_PX, LIGHT } from './voxstyle.js';
 import * as VB from './voxbuild.js';
@@ -206,7 +206,7 @@ export function createView(host, map, m, opts) {
   dispose.push(silMark, silDraw);
   function addSilhouette(obj) { const list = []; obj.traverse((x) => { if (x.isMesh && !x.isSkinnedMesh && !x.userData.sil) list.push(x); }); list.forEach((x) => { const a = new THREE.Mesh(x.geometry, silMark), b = new THREE.Mesh(x.geometry, silDraw); a.renderOrder = 10; b.renderOrder = 11; a.userData.sil = b.userData.sil = true; a.frustumCulled = b.frustumCulled = false; x.add(a); x.add(b); }); return list.length; }
   let silParts = opts.silhouette ? addSilhouette(seekerObj) : 0;
-  if (glb[sk.look]) import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm').then(({ GLTFLoader }) => new GLTFLoader().load(glb[sk.look], (g) => {
+  if (glb[sk.look]) import('../vendor/three-0.170.0/examples/jsm/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().load(glb[sk.look], (g) => {
     if (disposed) return; const o = g.scene; const box = new THREE.Box3().setFromObject(o), hgt = box.max.y - box.min.y || 1; o.scale.setScalar(1.36 / hgt);
     const wrap = new THREE.Group(); wrap.add(o); wrap.userData = { glb: true, P: {} }; scene.remove(seekerObj); seekerObj = wrap; scene.add(wrap); if (opts.silhouette) silParts = addSilhouette(wrap);
     if (g.animations && g.animations.length) { mixer = new THREE.AnimationMixer(o); g.animations.forEach((c) => { const n = c.name.toLowerCase(); ['idle', 'walk', 'attack', 'reveal'].forEach((k) => { if (n.indexOf(k) >= 0 && !clips[k]) clips[k] = mixer.clipAction(c); }); }); if (clips.idle) clips.idle.play(); }

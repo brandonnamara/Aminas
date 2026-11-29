@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12102e"/><stop offset=".55" stop-color="#2e2160"/><stop offset="1" stop-color="#5a3f8f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="430" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe89a" stop-opacity=".45"/><stop offset=".55" stop-color="#ffd86b" stop-opacity=".12"/><stop offset="1" stop-color="#ffd86b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d4a9e"/><stop offset="1" stop-color="#252a6a"/></linearGradient>
+    <clipPath id="moon"><circle cx="512" cy="430" r="196"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <g fill="#fff8ec">
+    <circle cx="168" cy="190" r="7" opacity=".8"/><circle cx="262" cy="320" r="5" opacity=".6"/><circle cx="832" cy="214" r="8" opacity=".85"/>
+    <circle cx="886" cy="380" r="5" opacity=".55"/><circle cx="150" cy="470" r="5" opacity=".5"/><circle cx="744" cy="120" r="5" opacity=".6"/>
+    <circle cx="310" cy="128" r="4" opacity=".5"/>
+  </g>
+  <circle cx="512" cy="430" r="330" fill="url(#glow)"/>
+  <g clip-path="url(#moon)">
+    <rect x="300" y="220" width="212" height="420" fill="#4a3590"/>
+    <rect x="512" y="220" width="212" height="420" fill="#ffe89a"/>
+  </g>
+  <circle cx="512" cy="430" r="196" fill="none" stroke="#ffd86b" stroke-opacity=".55" stroke-width="6"/>
+  <rect x="0" y="744" width="1024" height="280" fill="url(#sea)"/>
+  <path d="M150 770 C 250 700, 380 690, 470 700 C 520 640, 600 640, 640 700 C 760 690, 860 720, 900 770 C 760 812, 300 816, 150 770 Z" fill="#1e1a3e"/>
+  <path d="M300 840 h 140 M 590 860 h 170 M 380 900 h 110" stroke="#8fa0e6" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/>
+</svg>

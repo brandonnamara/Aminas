@@ -11,8 +11,8 @@
      Any node may be missing; clips simply skip absent nodes. Animation clips are named
      idle | move | attack | hit | victory | defeat. All except `defeat` start and end on the rest pose, so a
      one-shot always hands back to `idle` cleanly. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
-import { mergeGeometries, mergeVertices } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js/+esm';
+import * as THREE from '../vendor/three-0.170.0/build/three.module.min.js';
+import { mergeGeometries, mergeVertices } from '../vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js';
 
 export const VERSION = '1.0.0';
 export const CLIP_NAMES = ['idle', 'move', 'attack', 'hit', 'victory', 'defeat'];

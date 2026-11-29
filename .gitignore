@@ -8,3 +8,7 @@ assets/library/glb/
 godot/.godot/
 godot/validation_*.png
 godot/validation_report.json
+
+# release builds (regenerate with: node tools/build-release.js)
+dist/
+dist-dev/

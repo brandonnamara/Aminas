@@ -11,7 +11,7 @@
    small details; shadows are drawn once per change, not every frame; the scene only redraws when the camera or the
    island changes, plus a slow ambient tick (water, swaying leaves, drifting clouds and motes) that stops at rest,
    in the background and in Battery saver. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
+import * as THREE from '../vendor/three-0.170.0/build/three.module.min.js';
 import { VoxGrid, meshGrid, mergeGeo, hash, pick } from './voxmesh.js';
 import { PAL, TV, DV, UNIT_PX, HEIGHT_PX, MAGIC, LIGHT } from './voxstyle.js';
 import * as VB from './voxbuild.js';

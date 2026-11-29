@@ -1,0 +1,1459 @@
+{
+ "build": "22baf1a694c3",
+ "dev": false,
+ "files": 207,
+ "bytes": 16038746,
+ "gzipBytes": 10032433,
+ "threejs": "0.170.0",
+ "assets": [
+  {
+   "path": "assets/models/farm-lite.glb",
+   "sha256": "384e90569b2dde688cb9338af86a2c6ffec1561ff99824753b588c27fc9f78fe",
+   "bytes": 828076,
+   "gzip": 641247,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/farm-saver.glb",
+   "sha256": "cae3bd06e5bf7837f7158a807597eb887d583cc9a40fae57603a293180de6b20",
+   "bytes": 437412,
+   "gzip": 310212,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/farm.glb",
+   "sha256": "2bb13956b1b7de615f6e546494eb09632b79c58227cb62d609e21eacdd7ca983",
+   "bytes": 3066516,
+   "gzip": 1874258,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/hab_fire-lite.glb",
+   "sha256": "854d059b8be1ef628b80f820f8ad0fc4fe07d74337c3dec085b78fa28fd53ec6",
+   "bytes": 392120,
+   "gzip": 332793,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/hab_fire-saver.glb",
+   "sha256": "617ad0dc85ccf266aea4b8e08e42bc2f5bf5e94e61090398c744299f2db2e6af",
+   "bytes": 188728,
+   "gzip": 152096,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/hab_fire.glb",
+   "sha256": "44fa0edd767ae59b9d590dd5e35f1ad05dbf1efb5ae8551936486e7a0897b1d4",
+   "bytes": 2055156,
+   "gzip": 1688484,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/hatchery-lite.glb",
+   "sha256": "066daacbc2477f8144afa34bfaa524473c9837152ca64022e637b2974395755d",
+   "bytes": 660940,
+   "gzip": 532165,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/hatchery-saver.glb",
+   "sha256": "c84f234c4d8efb3123723b0afcd2735371eaa61ff281998b13c3eaf36eb4cf8e",
+   "bytes": 296016,
+   "gzip": 219921,
+   "group": "models"
+  },
+  {
+   "path": "assets/models/hatchery.glb",
+   "sha256": "0b6e734b09fb08e462a8e839cbf0c2d487e084981e127812749a06d8e8089ab3",
+   "bytes": 2914300,
+   "gzip": 1781983,
+   "group": "models"
+  },
+  {
+   "path": "assets/portraits/acinus.webp",
+   "sha256": "f3bc2414b6ebda8660ff6a14905fc99558a0631cab0bd62fda416d22743bfead",
+   "bytes": 19062,
+   "gzip": 18930,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aeolus.webp",
+   "sha256": "5f59dcebc2c3e14308e7b6fc20ed8e94d1750b09cfc72d5326e4604dd23cc731",
+   "bytes": 19720,
+   "gzip": 19545,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aimza.webp",
+   "sha256": "13190dedd784cfd048a520180e592b95e0485f0aaac14f84ec651cef20e61679",
+   "bytes": 19878,
+   "gzip": 19746,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aimza2.webp",
+   "sha256": "7570a62c4617b88e2d955f94e4999f8d719e88cae631b3f82b37828732a6eccf",
+   "bytes": 18834,
+   "gzip": 18671,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aimza3.webp",
+   "sha256": "5c32040636cdbef531d7caaf98bc916ad608acac687e8a71c3951128ce5951d3",
+   "bytes": 17930,
+   "gzip": 17767,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aquaflora.webp",
+   "sha256": "26d02a91bfb10d57ebb6a871d32ce06652cbf784a1a1551dccb24381d62dfb36",
+   "bytes": 18032,
+   "gzip": 17887,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aquaflora2.webp",
+   "sha256": "29b47c6fe3f037344b79f2900917053c6f3f316d6f2a01d66752f34075c37c47",
+   "bytes": 21820,
+   "gzip": 21669,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aquaflora3.webp",
+   "sha256": "17a7704cff0918fd48a5bff699cd005ba8e723a724d1fee492d9a22e351afd4d",
+   "bytes": 22174,
+   "gzip": 22037,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/atem.webp",
+   "sha256": "6301749169343d98747b638b613eb80044e59347513c59dbf2e458e89e247027",
+   "bytes": 20980,
+   "gzip": 20852,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/atem1.webp",
+   "sha256": "fafd5d76a83c6bbd9225a2d8afcf9b2a1008e4d786c5bca78e8b8f127d0b7817",
+   "bytes": 16818,
+   "gzip": 16674,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/atem2.webp",
+   "sha256": "65b3c1f5e7143872b4ec7129244189496cacac46fd412ea25f77e4cb468aee2a",
+   "bytes": 17246,
+   "gzip": 17123,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/aurelith.webp",
+   "sha256": "01e139b1a0859e0124acac7a84febcceddb015bed31aa67f7d5ebf2fb7631f6a",
+   "bytes": 19838,
+   "gzip": 19713,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/berrant.webp",
+   "sha256": "dc9cdc9f476cb0b94bc99f7e0e820edb287cdb175ca7b0ed75011e593472ffe3",
+   "bytes": 22264,
+   "gzip": 22103,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/calyxar.webp",
+   "sha256": "5d9ff90d28318d574cb66833746e62d746abb6d943d3556ac57e5ed236c9258f",
+   "bytes": 23518,
+   "gzip": 23353,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/cannonis.webp",
+   "sha256": "37ccc1525ca289a9d06acc1b6d483bfc64df6ea200078a6f52f442f2f7ca2694",
+   "bytes": 25114,
+   "gzip": 24996,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/duskmantle.webp",
+   "sha256": "39e125041f8452c0140cd0cbe077cac0be8a55de0b48f4ece4749c34d03d144b",
+   "bytes": 14442,
+   "gzip": 14306,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/eclipsar.webp",
+   "sha256": "1d5d86dfa7054bf925a813c187cec7c9c71eea4c10854569551a16b1a5b9dfad",
+   "bytes": 18712,
+   "gzip": 18556,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/emberix.webp",
+   "sha256": "b0ba579b7c71016fee5111bab08ded8b86878697a24b576a16d44bdbad97f9fd",
+   "bytes": 25988,
+   "gzip": 25860,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/emberkai.webp",
+   "sha256": "952d4ba18b61c5fa84afade67bcfe95052f0ae0598d63dee82210b890d86a96e",
+   "bytes": 22292,
+   "gzip": 22149,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/entity.webp",
+   "sha256": "b36ddb978656b36a6d8b4ec7048a89a6b424cd4477e1c9c9b77f9a7cfe35c5b2",
+   "bytes": 11426,
+   "gzip": 11286,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/flaremon.webp",
+   "sha256": "3c48371648cdfca6d1c04fe36e2a2bd5410a7b53c31369b47807982c017075c8",
+   "bytes": 27586,
+   "gzip": 27453,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/gaiaroki.webp",
+   "sha256": "4d20474f50cd6f962effc636e9ed9655ef2750e88ccd3ac79c43ab2243f02afb",
+   "bytes": 20126,
+   "gzip": 19996,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/igniflare.webp",
+   "sha256": "4837a9a3722fdf4e0cd5784454242f06a2ec8c3d8ce8d2e6abc6d56806dd78c5",
+   "bytes": 14610,
+   "gzip": 14481,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/ignivor.webp",
+   "sha256": "0b3c01f65ac1776965f9da9e4f9bcb3e746ea4c0024794dbe04328ec6b949226",
+   "bytes": 18772,
+   "gzip": 18587,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/infernokai.webp",
+   "sha256": "a2164984ce810ce1fa1cfe92372396a86e9a5f0c0337814e41529062ea0f4149",
+   "bytes": 25796,
+   "gzip": 25659,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/infernox.webp",
+   "sha256": "8aa748437812739f63180d3596102f7f54ea8d7a604cd5b8a508abad5f5eb13b",
+   "bytes": 29688,
+   "gzip": 29545,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/kairyu.webp",
+   "sha256": "91173b7d426bf223b3f394a081a6a5fd49acebe85ad65017ed43d49a3eb5b62b",
+   "bytes": 23824,
+   "gzip": 23688,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/lumi.webp",
+   "sha256": "587c1c0f8e827d38b55317224441db0d3ad12af047d3523d47d3191e33a8419a",
+   "bytes": 20488,
+   "gzip": 20355,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/lumi2.webp",
+   "sha256": "2fd34e3c25057e1c9865968b6c42583f9d4e7f9806c301938ad1f1b15d011b62",
+   "bytes": 19234,
+   "gzip": 19052,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/lumi3.webp",
+   "sha256": "3f8a59b26fde6bb24e2270f80379ad5f5f56c966f17f3f03d9bead35fed09ca4",
+   "bytes": 25138,
+   "gzip": 24995,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/lumifern.webp",
+   "sha256": "aef74777bc571ff8bd871bf201d26c2203610361bceae4512f15b9cab92796a7",
+   "bytes": 14770,
+   "gzip": 14631,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/meta.webp",
+   "sha256": "e1fc154a8bb5d69a412a1cdaf531f56789d4afc26c816e7ee20025b1543c61f3",
+   "bytes": 19118,
+   "gzip": 18991,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/meta1.webp",
+   "sha256": "14972ff399a83c189876df761db9706596edf8f395c35acaae513712532f4066",
+   "bytes": 15926,
+   "gzip": 15790,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/meta2.webp",
+   "sha256": "603f5853d8a6234346c910d9fc0ae9741e549a7f69b9dd2b9ec5ad98c5b82b2b",
+   "bytes": 18022,
+   "gzip": 17876,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/oceanfang.webp",
+   "sha256": "02ce5254ce649ff62e2ff2282a352c1bc299a24f6e1fbc5d5e8c92cbe05de83f",
+   "bytes": 26854,
+   "gzip": 26712,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyrocell.webp",
+   "sha256": "982ca281a44f30dbf4ad198834facfeff27513b007e79fb76951b56c11ce70b8",
+   "bytes": 14462,
+   "gzip": 14272,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyrocore.webp",
+   "sha256": "bb21e93ee2c4a057741c22971b4215f15ded1fbe2b9b5bdce1b381bf15a6083d",
+   "bytes": 17458,
+   "gzip": 17317,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyroforge.webp",
+   "sha256": "af81bce7182bcb4afe61305b0400584adf5ee02ec13300d925ae275a861f7f9f",
+   "bytes": 15522,
+   "gzip": 15386,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyrohawk.webp",
+   "sha256": "9d6c289ba06bc10af73190be65feea5b961a7161f32aa95967e41a91b3b652f0",
+   "bytes": 17594,
+   "gzip": 17398,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyrokai.webp",
+   "sha256": "06a4f4766fa26c7245b13112a01318cdff0384cf5bb6fbe44ee70b9215482d12",
+   "bytes": 20614,
+   "gzip": 20492,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyronix.webp",
+   "sha256": "c763ae344a90c87ec04c2a5854616ca909ddf4d9e022567147b3b3136f4919be",
+   "bytes": 17198,
+   "gzip": 17043,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyrophoenix.webp",
+   "sha256": "aba07b6fd8653edf4717493dd9dadab4b1b806f8ab347cb255defdb0c3b19896",
+   "bytes": 23946,
+   "gzip": 23808,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/pyrospark.webp",
+   "sha256": "1bbb295e67943e602f834a7176c32b76774ee929652a7bf5218efe153276060f",
+   "bytes": 16328,
+   "gzip": 16172,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/reefback.webp",
+   "sha256": "0c96de9618cdfd010390d55332563c4603edb72f008712ef7d687b544945061f",
+   "bytes": 26188,
+   "gzip": 26036,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/rockraki.webp",
+   "sha256": "3eaee1dc437ac52767ef59485b33ee6c5e421eea1362799862d76db720b7edcc",
+   "bytes": 25526,
+   "gzip": 25398,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/shellfin.webp",
+   "sha256": "d9d071accafd1ca883e8e3c139416c956eaf0a34e13ad5c7fd7a55e4725d622f",
+   "bytes": 26346,
+   "gzip": 26184,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/solarbloom.webp",
+   "sha256": "0af175eab1f413a1f68ff285e1ab014c81ccf64d169feba26bd4e0859cf9d807",
+   "bytes": 16672,
+   "gzip": 16541,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/stormbringer.webp",
+   "sha256": "726c9a87f5e653599a9f2a2310614edbad103caff09ff9e759d3ae4e3c90d01f",
+   "bytes": 21260,
+   "gzip": 21078,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/sylvaneer.webp",
+   "sha256": "2e9f44e22e5c8d6a2ca944d2e5532ff097c426162709d4ba833349521e0e6a55",
+   "bytes": 16248,
+   "gzip": 16078,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/sylvaneer2.webp",
+   "sha256": "13d80f54d573ce9c54956a5493542f37b8ed0846f6b2bef23c01d357c5592582",
+   "bytes": 17608,
+   "gzip": 17427,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/sylvaneer3.webp",
+   "sha256": "30016dc3b714176a7bb77b898900dea2c5e231eeb0a3245b9343e218fe9c55f6",
+   "bytes": 18890,
+   "gzip": 18705,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/terraflora.webp",
+   "sha256": "e183028e4d73d68de736ef5a1a1ff4f0915a0f8d6258bdd80a13db3748c85cc9",
+   "bytes": 18428,
+   "gzip": 18290,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/terraflora2.webp",
+   "sha256": "6c431d586d0d7b4d8ba657b84324e598b02babeee28ea67305f8a886fac684ff",
+   "bytes": 14234,
+   "gzip": 14086,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/terraflora3.webp",
+   "sha256": "3fc95b327c33f407fe012b605d8215aa2ca3509460d04f3f02ea3cdc907f6b73",
+   "bytes": 18200,
+   "gzip": 18027,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/terraki.webp",
+   "sha256": "b992673e069dc287b94ab8726e35158b86ca54b3e46adac46b3f4a0dd9d0bde7",
+   "bytes": 22758,
+   "gzip": 22611,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/tidalong.webp",
+   "sha256": "dcf96dd8acb838373e76d1a16656f06c07e006ece5fb61f833e603ed2e426741",
+   "bytes": 25242,
+   "gzip": 25108,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/umbrit.webp",
+   "sha256": "d2a33eb06dc4af28da0e2a3af232e2400fd2d7c0a61e9abea40a3a3b050c076f",
+   "bytes": 20180,
+   "gzip": 20042,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/voltar.webp",
+   "sha256": "dd2260ce2ae5afd60c9b5a3a79609c827cc98dd63ccf8937fe0baa5aa282fd3f",
+   "bytes": 14218,
+   "gzip": 14079,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/voltar2.webp",
+   "sha256": "46961ea0b1575f7f359311f5bfc15a316f4e6a60972d3898bd2ebcab3773471e",
+   "bytes": 17552,
+   "gzip": 17417,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/voltar3.webp",
+   "sha256": "f9b09daa4876b1a147b6c682c51d8f38f830e4b8262e794ba9a7c2917283e33e",
+   "bytes": 24416,
+   "gzip": 24287,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/zeep.webp",
+   "sha256": "2a9a22930fbd0d386fc4e3d0ea43e4d6959961cc18bb5ee7dc56b9ecec872a63",
+   "bytes": 12450,
+   "gzip": 12284,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/zeep2.webp",
+   "sha256": "66e93166b35331d56269f453e62fbc3baaa0ec1045404bd1b5cae6a6de4e3b50",
+   "bytes": 18910,
+   "gzip": 18778,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/zeep3.webp",
+   "sha256": "ddd3377345189d91a7d8cf32ee93be4da67c3bc6d6faf608dfd34c9371622071",
+   "bytes": 19524,
+   "gzip": 19390,
+   "group": "images"
+  },
+  {
+   "path": "assets/portraits/zephyr.webp",
+   "sha256": "92dd987dd9cc6a2f8f2e94831caaf10db477759247dbaa19062b5b321764c566",
+   "bytes": 17382,
+   "gzip": 17238,
+   "group": "images"
+  },
+  {
+   "path": "build-info.js",
+   "sha256": "2cf54e600f648faa767c5bb904a6a3003bbef994c67ee0020388de5ff3d78ce2",
+   "bytes": 128,
+   "gzip": 144,
+   "group": "app"
+  },
+  {
+   "path": "icons/apple-touch-icon.png",
+   "sha256": "ff4296a46d603b268f0eeb40e12ffe9a3ca995a201d67af40ce723a93913414a",
+   "bytes": 8806,
+   "gzip": 8829,
+   "group": "app"
+  },
+  {
+   "path": "icons/favicon-32.png",
+   "sha256": "0c0bfbbf8e035f337820e40a9acfc672f410ea87edc677b687c0aff6fc5bafe0",
+   "bytes": 1018,
+   "gzip": 1041,
+   "group": "app"
+  },
+  {
+   "path": "icons/icon-192.png",
+   "sha256": "b9ad46c5d9e5255daaed83ca0e743ea2c536640cdacb4a5a95808d6f3f246421",
+   "bytes": 9712,
+   "gzip": 9712,
+   "group": "app"
+  },
+  {
+   "path": "icons/icon-512.png",
+   "sha256": "89c48f62006a0fd15d5ad2b54e7d52baf266cf838640fe719785ec08d6755eea",
+   "bytes": 33340,
+   "gzip": 32927,
+   "group": "app"
+  },
+  {
+   "path": "icons/maskable-192.png",
+   "sha256": "87835e41fad42c39296e7264b5e2e82ca8bc95acf0dfa68da3251d51566e9872",
+   "bytes": 7391,
+   "gzip": 7355,
+   "group": "app"
+  },
+  {
+   "path": "icons/maskable-512.png",
+   "sha256": "248f8037a68985ce4e645835410a3a4644409b2d31042f3435a48c6659df67c6",
+   "bytes": 25935,
+   "gzip": 25467,
+   "group": "app"
+  },
+  {
+   "path": "index.html",
+   "sha256": "29c29dcf0e6ef8135bfdd5eac798e1164811cc73e31ed1b0da627019e1e2b38d",
+   "bytes": 5726,
+   "gzip": 1313,
+   "group": "app"
+  },
+  {
+   "path": "manifest.webmanifest",
+   "sha256": "d5a88164d98c7c9ea510bad746229f3c247555bd7bb8a06994a0e56d3316af2c",
+   "bytes": 830,
+   "gzip": 362,
+   "group": "app"
+  },
+  {
+   "path": "src/3d/arenas.js",
+   "sha256": "b47ea04e2f635aab9cfbefd06c606a55560be11ad9d87d1cad9d148d6b04d19f",
+   "bytes": 83380,
+   "gzip": 24389,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/combat15c.js",
+   "sha256": "398eb3ea82e96959d69027d98735cc11ff08d0c40378281efa35c45718cced4f",
+   "bytes": 28514,
+   "gzip": 8960,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/combatfx.js",
+   "sha256": "7a3ed23b158facfd96cd02ec8fa5fb266ff702225c7a5a3e88c987aa6833ca89",
+   "bytes": 17567,
+   "gzip": 5977,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/creature3d.js",
+   "sha256": "d4664be9444697718e9c4ff6a0879dcb58124dcaf40eca64b9a283a36d3316cc",
+   "bytes": 88679,
+   "gzip": 26357,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/hideseek3d.js",
+   "sha256": "c4389a4cc8378abf2dc644af2f1fd450ca4a72a834b08ff1ed8a722cf8e1ac6e",
+   "bytes": 46004,
+   "gzip": 15779,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/island3d.js",
+   "sha256": "a693d962c3ef7f9e2b93ce7ac8eee00b9b7eaaeaea686c1b7549bac5e36fa560",
+   "bytes": 92399,
+   "gzip": 31393,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/celestial.js",
+   "sha256": "2e29e42c733aee761d87703a1cab398eff1c77e090380aabeaafcc7878c368aa",
+   "bytes": 24956,
+   "gzip": 8771,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/decor.js",
+   "sha256": "ce80934ceb5d838c5725e06f68d0298fcbf2b76fdba88ccb955051c1fe7c13e3",
+   "bytes": 7777,
+   "gzip": 3067,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/kit.js",
+   "sha256": "a4d4b683530a89547f835c3e193847b0594422b37f096fade1064ec33e851cd7",
+   "bytes": 14235,
+   "gzip": 4729,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/obsidian.js",
+   "sha256": "a74cba20e8fffd3f1d660eb3f08729d272c1842e425b83b4b32bbd1c6370cb09",
+   "bytes": 19135,
+   "gzip": 7092,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/starlight.js",
+   "sha256": "d9aeffb064e693ccc7540706362a432b63be56d1b6c8c82f75802a4f1c1d3cf7",
+   "bytes": 3914,
+   "gzip": 1665,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/terrain.js",
+   "sha256": "dc1de2a71965fd88abf3c1c0acd119bdb25550e22d62300ced259948480cf47d",
+   "bytes": 7979,
+   "gzip": 3273,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/vegetation.js",
+   "sha256": "79548c40cb866daeeed6aeb65f6ad81f179f3010445a089e5c51d57351b662fe",
+   "bytes": 7549,
+   "gzip": 3069,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/library/verdant.js",
+   "sha256": "b51a01672fd7845167e33e26647bc98ad8b2a7299062eb1524c4a5e9cd1e7119",
+   "bytes": 17920,
+   "gzip": 6630,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/modelslots.js",
+   "sha256": "f4e8c8dd04f1a51e62a5978f3398c2502fb72ada5bfc4d80cb667153a6a650d4",
+   "bytes": 10869,
+   "gzip": 4520,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/proto15.js",
+   "sha256": "a814a00eab08f1d7a0c579e79d927ffa99a6f5f2cca565a612d68a0b07d351d4",
+   "bytes": 64641,
+   "gzip": 16103,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/roster.js",
+   "sha256": "84e9f4527c0d0d1021a11bc9089a75be024ae949379020a78002c7a72f12887e",
+   "bytes": 82929,
+   "gzip": 19797,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/roster15.js",
+   "sha256": "bdd77b50e378906f0f321ddceabb97243681a283da1de24d11f93abd727080d8",
+   "bytes": 12204,
+   "gzip": 4099,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/runtime.js",
+   "sha256": "e11a24bf1aa316284f80ba558984348f3abcdce9dafd1fb0673029083f1a4f64",
+   "bytes": 61800,
+   "gzip": 20926,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/showcase.js",
+   "sha256": "f790afbafc1da63a3485200e33a69869d9919d652748c56d5c24a418ca3d565f",
+   "bytes": 33713,
+   "gzip": 9746,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/voxbuild.js",
+   "sha256": "2311dd0a0a09f0835b2e9edd03b25d73fe46b6f8d0da2028172902ea674bc9d8",
+   "bytes": 49110,
+   "gzip": 15409,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/voxmesh.js",
+   "sha256": "5220b5759df474fc9a9eb3a265c45109c1e85d478a6481401205f1e23370c8f8",
+   "bytes": 7907,
+   "gzip": 3225,
+   "group": "code"
+  },
+  {
+   "path": "src/3d/voxstyle.js",
+   "sha256": "c53592aad45e7b249b85945596242c3ecefac5779c68f09bb52f17c8b6c17bd8",
+   "bytes": 4920,
+   "gzip": 2450,
+   "group": "code"
+  },
+  {
+   "path": "src/achievements.js",
+   "sha256": "cc796e0fb33dd5190b3a973bc9143ead44cf94b3e221371cd059768a5d2db6f8",
+   "bytes": 5230,
+   "gzip": 2080,
+   "group": "code"
+  },
+  {
+   "path": "src/art.js",
+   "sha256": "8f9518f863246d5613492ec77706ce75edd4f120c1b680f2b045f2161b4ff592",
+   "bytes": 33380,
+   "gzip": 8711,
+   "group": "code"
+  },
+  {
+   "path": "src/audio.js",
+   "sha256": "76e918b52a09c24a30b6e76acbb7555f914957551d6a23f39510d3f09eeab68b",
+   "bytes": 48916,
+   "gzip": 13758,
+   "group": "code"
+  },
+  {
+   "path": "src/c3d.js",
+   "sha256": "9b9310ab39dad817870507188cd25ddbfef76ac3917862a0b91342a5e08f8d82",
+   "bytes": 1928,
+   "gzip": 956,
+   "group": "code"
+  },
+  {
+   "path": "src/campaign-data.js",
+   "sha256": "90fd2b3b19b8f9440a18643c21c168eca11c3dcdb83db4264e5e4031f88b74f6",
+   "bytes": 86003,
+   "gzip": 24291,
+   "group": "code"
+  },
+  {
+   "path": "src/campaign20d.js",
+   "sha256": "708571be09c51f5858dd9bc75aea6379c0e08b54a65f9b89ad9af722a42c096b",
+   "bytes": 7995,
+   "gzip": 3255,
+   "group": "code"
+  },
+  {
+   "path": "src/celestial20b.js",
+   "sha256": "024b6698481952b5f0db1c4881589d552503b732475f03c09a97a6ca3415c00b",
+   "bytes": 21432,
+   "gzip": 7716,
+   "group": "code"
+  },
+  {
+   "path": "src/celestial20c.js",
+   "sha256": "c090987613142d7c2f17fd5ccf0cd97f6a11f51686df34ede8f0dcc68e213f00",
+   "bytes": 32494,
+   "gzip": 10250,
+   "group": "code"
+  },
+  {
+   "path": "src/data.js",
+   "sha256": "ae0822df216bd3e10aaaf3cea9863c0d78c62b82ab641c45ef09cb5481c1f526",
+   "bytes": 11489,
+   "gzip": 4486,
+   "group": "code"
+  },
+  {
+   "path": "src/dungeon-art.js",
+   "sha256": "dcb6228fc59192342e5b7ba38dec735a84ad2de74644b489bc4cf89b26882b4d",
+   "bytes": 43089,
+   "gzip": 12800,
+   "group": "code"
+  },
+  {
+   "path": "src/elite21c.js",
+   "sha256": "c4757fdc28cff976fcc0337d68251b1c146450085b37f72b8031dd5fc7fef3c7",
+   "bytes": 26126,
+   "gzip": 9034,
+   "group": "code"
+  },
+  {
+   "path": "src/endgame21b.js",
+   "sha256": "07de9c3e4e8f35730fc816ca041bf976e0363c3e019c02c7e07c9247c903eeed",
+   "bytes": 35107,
+   "gzip": 11566,
+   "group": "code"
+  },
+  {
+   "path": "src/essence.js",
+   "sha256": "54443e3ffbee134b9321fe7b9d4a6b859db00423eb9319b5d71e077d4627cc84",
+   "bytes": 15427,
+   "gzip": 5460,
+   "group": "code"
+  },
+  {
+   "path": "src/events.js",
+   "sha256": "856d18db8f47e6c167df6ec1bc2a0631aab8508d28181506270201eab8354851",
+   "bytes": 4737,
+   "gzip": 2116,
+   "group": "code"
+  },
+  {
+   "path": "src/forge.js",
+   "sha256": "c5e13f6224bc29ec5f2fba6c2d9232f0215c5ec69acfdbd2dec2b4ee747ff8af",
+   "bytes": 9457,
+   "gzip": 3318,
+   "group": "code"
+  },
+  {
+   "path": "src/gear-data.js",
+   "sha256": "f0ef6df193d8c046e31e4793f0c74821a56d2f4916f0261abb135bae92ea0269",
+   "bytes": 10308,
+   "gzip": 3937,
+   "group": "code"
+  },
+  {
+   "path": "src/gear-view.js",
+   "sha256": "8f705203ed34dad37dc2df7aa0977eada3400739e845cf90154534eb1b5fdf18",
+   "bytes": 9712,
+   "gzip": 3343,
+   "group": "code"
+  },
+  {
+   "path": "src/hatchery.js",
+   "sha256": "21584c10c00c1d6aa73eb1361ad40d216297b5634eff6fb203b3700dd554e195",
+   "bytes": 6823,
+   "gzip": 2786,
+   "group": "code"
+  },
+  {
+   "path": "src/hideseek.js",
+   "sha256": "83ea9de0b5e2e119cd142fdb2c4d140b90303aea25e5a7fbf8f40dd4337d9a16",
+   "bytes": 42387,
+   "gzip": 13911,
+   "group": "code"
+  },
+  {
+   "path": "src/icons-prism.js",
+   "sha256": "e0e0bd3f2af8852e23e47949a1c025d06761ce32040b2611dc14ae574d4d1ce8",
+   "bytes": 24264,
+   "gzip": 5482,
+   "group": "code"
+  },
+  {
+   "path": "src/island-art.js",
+   "sha256": "8585c45654f21a9eb02cab0f5c438b6d8f85b804dd8676392570bd1ca6d05125",
+   "bytes": 146402,
+   "gzip": 44563,
+   "group": "code"
+  },
+  {
+   "path": "src/island-life.js",
+   "sha256": "78bb959b509ff21925713f07d9eecda17509083875dac875706332c5f4189d0b",
+   "bytes": 8325,
+   "gzip": 3490,
+   "group": "code"
+  },
+  {
+   "path": "src/main.js",
+   "sha256": "0ad16b4c2469b506f05a830b0521ab5375ca0f9e42470fb42a0da22425eb3093",
+   "bytes": 1654,
+   "gzip": 881,
+   "group": "code"
+  },
+  {
+   "path": "src/mastery21a.js",
+   "sha256": "be2464d7c2fed33615fa31ccfaf302c2e51e19903e90483e77c5b4688cec2d80",
+   "bytes": 22320,
+   "gzip": 7904,
+   "group": "code"
+  },
+  {
+   "path": "src/model-slots.js",
+   "sha256": "6bbccd258768dc25758882b1314a70d07053113cf77e4a1c46d6693178716ad5",
+   "bytes": 3112,
+   "gzip": 1483,
+   "group": "code"
+  },
+  {
+   "path": "src/obsidian19b.js",
+   "sha256": "57740805a12f7a4efa2d31b0fdaa21de07a1c914c0cacf4066fb126264d3b8ff",
+   "bytes": 14740,
+   "gzip": 5524,
+   "group": "code"
+  },
+  {
+   "path": "src/offline22a.css",
+   "sha256": "1b55ee621dea855818ebe6f6172d620adce412e37e25d6e75634b15bf5f04d21",
+   "bytes": 1247,
+   "gzip": 552,
+   "group": "styles"
+  },
+  {
+   "path": "src/offline22a.js",
+   "sha256": "898b86201c7e703abf09a29223e9d8f190e56ef39c99290b0f877d243d3c4b14",
+   "bytes": 8580,
+   "gzip": 3250,
+   "group": "code"
+  },
+  {
+   "path": "src/onboard16.js",
+   "sha256": "00f899616b8b55fee965e9eea0c57ea4e05379cd405bee250f4911c11e572619",
+   "bytes": 13946,
+   "gzip": 5524,
+   "group": "code"
+  },
+  {
+   "path": "src/perf.js",
+   "sha256": "6d78f456a1a75dbed15da1ce272552f4e8eb91f019c29546daf6192237e42931",
+   "bytes": 10768,
+   "gzip": 4373,
+   "group": "code"
+  },
+  {
+   "path": "src/pixel-art.js",
+   "sha256": "919a89f8108391f7f68cbeef7715f97adc4ca16738d5c6aaeb7cb395b142e63c",
+   "bytes": 12358,
+   "gzip": 4621,
+   "group": "code"
+  },
+  {
+   "path": "src/progression.js",
+   "sha256": "ea1de1ba099aa881b6f9dc359b3522b5b08a30beea9843e0777d812b45aff0a9",
+   "bytes": 6058,
+   "gzip": 2408,
+   "group": "code"
+  },
+  {
+   "path": "src/quests.js",
+   "sha256": "f9575d8f0edad2d1d6b631c170d06b0465a29ebd42cbbd2f9fb8d481312d74af",
+   "bytes": 31418,
+   "gzip": 9204,
+   "group": "code"
+  },
+  {
+   "path": "src/release21b.js",
+   "sha256": "601367c9ea5137486271dae370b7e6d9ef5313216c853bba54e892f12fe59c89",
+   "bytes": 1913,
+   "gzip": 1044,
+   "group": "code"
+  },
+  {
+   "path": "src/replay17d.js",
+   "sha256": "63dc35586740bdb4369b65870d94a10f43dfe2ea244b0d01f1d30d6505f9329a",
+   "bytes": 18741,
+   "gzip": 6556,
+   "group": "code"
+  },
+  {
+   "path": "src/roster.js",
+   "sha256": "720526838728eb14467bad9567a9271816ab441b14cd1cad6c6a5e8f954320be",
+   "bytes": 26228,
+   "gzip": 9146,
+   "group": "code"
+  },
+  {
+   "path": "src/rules.js",
+   "sha256": "d0c22c876c1cf72c6ffccc379664c3c872e204ced7b695de7f24617f0f42fb4d",
+   "bytes": 79472,
+   "gzip": 24613,
+   "group": "code"
+  },
+  {
+   "path": "src/savefile.js",
+   "sha256": "5cba2b05fe39710da62ef63f9f8480436c958b734f46e1fff41e27fd398d4a5c",
+   "bytes": 8786,
+   "gzip": 3320,
+   "group": "code"
+  },
+  {
+   "path": "src/scenes.js",
+   "sha256": "134fc8370e6b7cc945738189f453508f668eaa7da2494d02f7c2efeb3de752a6",
+   "bytes": 31866,
+   "gzip": 9762,
+   "group": "code"
+  },
+  {
+   "path": "src/state.js",
+   "sha256": "21352ef46b85e4f3ac7370c4566591ba4958634d8aee6003fa12bba9e52dc584",
+   "bytes": 19081,
+   "gzip": 6823,
+   "group": "code"
+  },
+  {
+   "path": "src/story.js",
+   "sha256": "3b2b3744e1f1fe79378726fa2879c9948d051555cb937fde8e06eddb9dc6ba6e",
+   "bytes": 25537,
+   "gzip": 9458,
+   "group": "code"
+  },
+  {
+   "path": "src/style.css",
+   "sha256": "75b98cba6ee67dbbb72dc071fcb310f85ebed38e3f59f017b47d090e132ebe08",
+   "bytes": 115287,
+   "gzip": 25097,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-arena.css",
+   "sha256": "cf834ec37dac2569df08d175ffa0f2ccb48db307993aa7f7a217594c59864bff",
+   "bytes": 4766,
+   "gzip": 1393,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-campaign20d.css",
+   "sha256": "d2b9965fba4ce94d58d7e6e058d6545718dd678663da3d828e16f3461b3951bc",
+   "bytes": 5129,
+   "gzip": 1730,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-campaign20d.js",
+   "sha256": "f2ee4e8ceba7ee24544223c171d393f7a277660d9e46178777349e04df197830",
+   "bytes": 10698,
+   "gzip": 4386,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-celestial20b.js",
+   "sha256": "64e0287a69c1cf10dc0b4674877bbf657442b94c06d151c61c9718c1549e609b",
+   "bytes": 7492,
+   "gzip": 3035,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-celestial20c.js",
+   "sha256": "8ebf19402fe550c42f391063f96c2cb8fcee44bce41bbb0d6f318057eefd6208",
+   "bytes": 6657,
+   "gzip": 2563,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-combat.css",
+   "sha256": "64defd8a514a9893e4c3014a5502bda9514e1118440dd2109bb59770077d880f",
+   "bytes": 51313,
+   "gzip": 11050,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-dev8.js",
+   "sha256": "66cc0c538fa017b6b619672094d33b99ea0f08ff045ef7b14296f6667be52ed7",
+   "bytes": 33166,
+   "gzip": 10962,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-elite21c.css",
+   "sha256": "184c0fba8a8ba9c3e3e3f165d090faf387f47b77e2346308beab46c0369eab7c",
+   "bytes": 3500,
+   "gzip": 1447,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-elite21c.js",
+   "sha256": "2c8d1eb663a5026d1173b30b3087d9328f810daafd551f4c1ba4d75c16a409ab",
+   "bytes": 17938,
+   "gzip": 6384,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-endgame21b.css",
+   "sha256": "7b0f1529ca0bce12fa077e65312af571de1b84b43ae753b68a03eba1430ea8ca",
+   "bytes": 7322,
+   "gzip": 2403,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-endgame21b.js",
+   "sha256": "04f6af4794549376526640a7a12cb4dd13827cb21640e21419fe02c830f9b39b",
+   "bytes": 29538,
+   "gzip": 9941,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-forge.js",
+   "sha256": "537c612cb202d2a7f28368e56fc9df5525d9754885b2517186966bb753d2725d",
+   "bytes": 28733,
+   "gzip": 8821,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-hideseek.css",
+   "sha256": "f634a05dda818049af17e1bb35d3e7698c5e1d00ca93e8f9026b505bd7843af2",
+   "bytes": 15970,
+   "gzip": 3795,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-hideseek.js",
+   "sha256": "179670bb18e4d4eb13a1166663e29a23197e10744333ff8c9895cc7d45ed241d",
+   "bytes": 30116,
+   "gzip": 10271,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-mastery21a.css",
+   "sha256": "2f400265822810a596db68c039e67bcefe6658c5505b9d36c7b4d1ca6cb08926",
+   "bytes": 11993,
+   "gzip": 3411,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-mastery21a.js",
+   "sha256": "f90fd1aceb95823d0b4db4bf56d411f76e312c614732313913c306578fec0e1a",
+   "bytes": 31855,
+   "gzip": 9629,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-obsidian19b.js",
+   "sha256": "6487b4a7f19193376d9bbbf0d76d81d30ea1a3a9d3be486131e4a6ee5d06e813",
+   "bytes": 9940,
+   "gzip": 3865,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-onboard16.css",
+   "sha256": "c168d334ffeee5ac6712d15f789f4c2f7c3b8f936b7be540937946b1ffeddb17",
+   "bytes": 18238,
+   "gzip": 4515,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-onboard16.js",
+   "sha256": "154aacbc1b4b388c2fc0217d0c93d5b321dc1c2d635c1387bb756dfd4511d9d7",
+   "bytes": 31863,
+   "gzip": 10790,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-p13.css",
+   "sha256": "0770a768c2ee97e1465f7357fe7db807ab5e261cf88cac498c994866036d673e",
+   "bytes": 8808,
+   "gzip": 2452,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-p13.js",
+   "sha256": "37f0184971baaa5042d350c2d2c3d560ffcd428772c4ec6ffd00a221f8969f02",
+   "bytes": 15298,
+   "gzip": 5445,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-p13b.css",
+   "sha256": "4210daab1b358c673ebc53fdc2ca7dc9431861bfac3f199d2248ab0be1d8adc6",
+   "bytes": 10266,
+   "gzip": 2929,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-p13b.js",
+   "sha256": "c89126ffb624de820b4bb47afdf360db5f3bc9d95c2552c1c2a8ba96f557c430",
+   "bytes": 25817,
+   "gzip": 8733,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-p13c.css",
+   "sha256": "94ffae2922adbc4de5ba63302943a029dc725fd3b069aa8995a6746d30cd554e",
+   "bytes": 6179,
+   "gzip": 2104,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-p13c.js",
+   "sha256": "c70487b08aed0fd75bd88fe5c0fb29106441fe9c1e7a2a8b08316176acde4997",
+   "bytes": 11963,
+   "gzip": 4185,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-p14.css",
+   "sha256": "8fb1bfa8c295a0f137f0c1854f8e545a11ab8592bb76e374e56440c7c7da14e4",
+   "bytes": 3940,
+   "gzip": 1325,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-polish16b.css",
+   "sha256": "59cda119e1fa7dfac172bc2075e996bee2839576ca8871a0502b1a67c81c1134",
+   "bytes": 11010,
+   "gzip": 3828,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-polish16b.js",
+   "sha256": "97363c55b1e6a80f0139b893f12c832b1de8e4d02a749124ae362ff4a684ff4b",
+   "bytes": 17852,
+   "gzip": 6633,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-prism.css",
+   "sha256": "2e8afbe9114efbc96d40111891d48b48aaef280b042c7a28cbc5e4f01110ddd8",
+   "bytes": 37845,
+   "gzip": 9271,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-prism.js",
+   "sha256": "e774fe8a67fe2a21227389ca7c08572287de1f4362441df785d0e700f7f6e487",
+   "bytes": 2368,
+   "gzip": 1208,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-pve.js",
+   "sha256": "176c923c4cc301fd60a699f13c0de55e828a20271d441387b3adb732c6e27da9",
+   "bytes": 45506,
+   "gzip": 13461,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-raid.css",
+   "sha256": "96bcfc9be0f9ec8897c2de72983e196c710be2d4fd38974d7975da58b07f6a87",
+   "bytes": 5852,
+   "gzip": 2051,
+   "group": "styles"
+  },
+  {
+   "path": "src/ui-replay17d.js",
+   "sha256": "9d278d4ab16eb2e0f2861ec981e04f48d3049d0560d5e3494c22fcd335178499",
+   "bytes": 7403,
+   "gzip": 2764,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-rewards.js",
+   "sha256": "8337322260dc311e4bb3b589802064153bff3195dc4249cbdde79b581a8f91d5",
+   "bytes": 9535,
+   "gzip": 3774,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-scene.js",
+   "sha256": "17e787c1bcce6f8cb28c59e44823f57913dc8557c01bfcac91b0034479c64f7f",
+   "bytes": 8111,
+   "gzip": 3079,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-touch21a.js",
+   "sha256": "07923491678d67e18d9ef154223c52c40858cec1d00713343c09b28f94bb4e08",
+   "bytes": 8243,
+   "gzip": 3409,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-v07.js",
+   "sha256": "2d87887c34bcd3daeef5a4364efe776c47cc603a1b2f431b7c620b0e1a424b27",
+   "bytes": 26832,
+   "gzip": 9249,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-verdant18b.js",
+   "sha256": "ca16c97780789efc5c13428b8e3d5fb571036caa85c9b1d730d081997e3d8536",
+   "bytes": 11406,
+   "gzip": 4401,
+   "group": "code"
+  },
+  {
+   "path": "src/ui-world.js",
+   "sha256": "56b2e01ca75d4b407e2ee8e947f54936c20fdfa0b4643a08751a9663b7243d76",
+   "bytes": 77068,
+   "gzip": 22915,
+   "group": "code"
+  },
+  {
+   "path": "src/ui.js",
+   "sha256": "cace53a7334f352a79de4b5f21745d56498bb439a05946e0a459abe66ebdf24c",
+   "bytes": 71091,
+   "gzip": 22111,
+   "group": "code"
+  },
+  {
+   "path": "src/ui2.js",
+   "sha256": "fe3ecde12e927b6ba2c26b899fa4aee5d04d13ab9f3e4593085ba37c203cfb64",
+   "bytes": 87617,
+   "gzip": 28467,
+   "group": "code"
+  },
+  {
+   "path": "src/vendor/three-0.170.0/LICENSE",
+   "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+   "bytes": 1081,
+   "gzip": 667,
+   "group": "library"
+  },
+  {
+   "path": "src/vendor/three-0.170.0/README.md",
+   "sha256": "748f985987f3d9c4fb603a5f2fa74aeb541fcdadc2392a9122543468d9c9e638",
+   "bytes": 1088,
+   "gzip": 639,
+   "group": "library"
+  },
+  {
+   "path": "src/vendor/three-0.170.0/build/three.module.min.js",
+   "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "bytes": 691648,
+   "gzip": 171608,
+   "group": "library"
+  },
+  {
+   "path": "src/vendor/three-0.170.0/examples/jsm/loaders/GLTFLoader.js",
+   "sha256": "5d1696e320580d02d672a818266f185e9115caa396579e24a562ca01f65f889d",
+   "bytes": 110302,
+   "gzip": 23639,
+   "group": "library"
+  },
+  {
+   "path": "src/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js",
+   "sha256": "88cd6d094e1c6bb02ea22540da4b88492b2948d9b6a41421a7a0bf196f1e03c3",
+   "bytes": 31797,
+   "gzip": 6918,
+   "group": "library"
+  },
+  {
+   "path": "src/verdant18b.js",
+   "sha256": "8f1b7acdfdf2931257572aae56f023d45b7295072b397dbcc6e55db1d88e0a3f",
+   "bytes": 22054,
+   "gzip": 7810,
+   "group": "code"
+  },
+  {
+   "path": "src/vox-island.js",
+   "sha256": "873b0b1e2e932e616cd16d366b8c48241f3754310213653d78474dc6c7693bf7",
+   "bytes": 22012,
+   "gzip": 7906,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-kit.js",
+   "sha256": "8f7023ff3c4a215c3a679af3e35a8c0212a04c3ddfa9db0ba744ff7b72dbb622",
+   "bytes": 10384,
+   "gzip": 3766,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-rig.js",
+   "sha256": "63abf643ab315f8fc4ba9d2ee23a39d0a884da890731c7d0a380ae6e48fb8273",
+   "bytes": 9176,
+   "gzip": 3516,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-showcase.js",
+   "sha256": "b3ca3edd21df021dca8c15b4e4a0e8b504838db451c5b21c725da7950e6e22ed",
+   "bytes": 23981,
+   "gzip": 8542,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-species-dragons.js",
+   "sha256": "5fcea5e8b41e386de1dae654fd2ea189df2fac5ca9ccfdfb84b5e5f481da50e7",
+   "bytes": 16768,
+   "gzip": 5805,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-species-misc.js",
+   "sha256": "a69ae9fecdb2a4cf00bc5a81346ba378cafab1d6ca753b63a6575898f981e329",
+   "bytes": 30352,
+   "gzip": 9247,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-species-primates.js",
+   "sha256": "50bbfecf4cb73c39745228c11b4fc322fc766a2bac098e365841137f4164008b",
+   "bytes": 9052,
+   "gzip": 3451,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-species-quads.js",
+   "sha256": "40f724bbc647811a2abeabe29eb18381ad29d595a2b86024270ce09608b2dd39",
+   "bytes": 9985,
+   "gzip": 4059,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel-species.js",
+   "sha256": "402401d1242bd42cab055552dbe5e4ea65b0a0d664a69ecac0bef6f87012cc2b",
+   "bytes": 8092,
+   "gzip": 3225,
+   "group": "code"
+  },
+  {
+   "path": "src/voxel.js",
+   "sha256": "316d03d573c39a2d3b74f856e8baec5e4206eabbbfb8089efcc63c8cfbe99078",
+   "bytes": 14329,
+   "gzip": 5683,
+   "group": "code"
+  },
+  {
+   "path": "src/world-data.js",
+   "sha256": "f199f915d31f193a6d3bb04bb61d4541eafbd922ff0a20417906ed2fe8ad77b8",
+   "bytes": 39316,
+   "gzip": 10878,
+   "group": "code"
+  },
+  {
+   "path": "src/world-maps.js",
+   "sha256": "bbaaf041180b6503a8db6f0d263f06fca816b9d6959086d9837cad27ea23b238",
+   "bytes": 12488,
+   "gzip": 2916,
+   "group": "code"
+  },
+  {
+   "path": "src/world.js",
+   "sha256": "8d6db7d4f9a160055764a028c9e99edff0dbec44a9d37a0432883785527a0720",
+   "bytes": 32816,
+   "gzip": 9380,
+   "group": "code"
+  }
+ ]
+}

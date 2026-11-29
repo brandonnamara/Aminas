@@ -4,7 +4,7 @@
    Creature templates are cached (heroes from GLB, the rest built procedurally) and shared between instances;
    everything a view creates is released in its dispose(). */
 import * as C from './creature3d.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm';
+import { GLTFLoader } from '../vendor/three-0.170.0/examples/jsm/loaders/GLTFLoader.js';
 import { buildArena, kit, motes, tracker, rnd } from './arenas.js';
 import { Fx, FocusMarks, ELFX } from './combatfx.js';
 import * as SC from './showcase.js';   // Phase 8: bespoke clips (registered on import), living details, move choreography
