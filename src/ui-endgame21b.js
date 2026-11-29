@@ -19,7 +19,7 @@
     const s = st();
     if (!E.open(s)) return UI.toast('The endgame opens when the main story is complete.', 't');
     const x = M.summary(s), done = E.count(s), rm = D.E21.rematch.filter((r) => E.rmRec(s, r.key).w > 0).length, sv = R.Survival.rec(s);
-    const ach = R.Ach.list(s), achE = ach.filter((a) => /^(m21_|e21_)/.test(a.id)), cx = R.Codex ? R.Codex.counts(s) : null;
+    const ach = R.Ach.list(s), achE = ach.filter((a) => /^(m21_|e21_|c21_)/.test(a.id)), cx = R.Codex ? R.Codex.counts(s) : null;
     const head = '<div class="e21-head"><div><small>Starlight</small><b>' + sl(x.sl) + '</b></div><div><small>Advanced trials</small><b>' + done + ' / 120</b></div><div><small>Rematches won</small><b>' + rm + ' / 4</b></div><div><small>Best Mastery</small><b>' + (x.best ? 'Rank ' + x.best : '—') + '</b></div></div>';
     const body = head + '<div class="mgrid e21-grid">' +
       card('e21Go', 'spark', 'Resonance Mastery', 'Each level-60 Amina’s own Mastery ranks and Resonance Stars', { go: 'mastery', tag: x.withRank ? x.withRank + ' ranked' : '' }) +
@@ -52,7 +52,7 @@
 
   /* ================================================================ achievements (the endgame ones) */
   UI.e21Ach = function (ovEx) {
-    const s = st(), list = R.Ach.list(s).filter((a) => /^(m21_|e21_)/.test(a.id));
+    const s = st(), list = R.Ach.list(s).filter((a) => /^(m21_|e21_|c21_)/.test(a.id));
     const rows = list.map((a) => '<div class="ach ' + (a.done ? 'done' : '') + '"><span class="ach-i">' + I(a.icon || 'star') + '</span><div class="grow"><b>' + esc(a.name) + '</b><small>' + esc(a.desc) + '</small>' + (a.done ? '' : '<div class="bar"><i style="width:' + Math.round(100 * a.cur / a.goal) + '%"></i></div>') + '</div><span class="ach-n">' + (a.done ? I('check') : a.cur + ' / ' + a.goal) + '</span></div>').join('');
     const titles = Object.keys(D.E21.titles).map((k) => { const t = D.E21.titles[k], own = E.ownsTitle(s, k); return '<div class="ach ' + (own ? 'done' : '') + '"><span class="ach-i" style="color:' + t.emblem.color + '">' + I(t.emblem.icon) + '</span><div class="grow"><b>' + esc(t.name) + '</b><small>Title · ' + esc(t.desc) + '</small></div><span class="ach-n">' + (own ? I('check') : '') + '</span></div>'; }).join('');
     return open(ovEx, UI.sheet(I('star') + ' Endgame achievements', '<p class="muted small-t">Achievements are records: they pay nothing. Older saves that already qualify are recorded when the game loads.</p><div class="ach-list">' + rows + '</div><div class="section-t">Award titles</div><div class="ach-list">' + titles + '</div>', back('e21Hub') + '<button class="btn gold" data-act="close">Close</button>', 'wide e21-sheet'));
@@ -99,7 +99,7 @@
         if (t === 'tactic') { const a = E.answers(s, sel, id), names = { guard: 'Guard', soak: 'Soak', stun: 'Stun', switch: 'Switch to a resister' };
           more = '<p><b>' + esc(E.tacText(id)) + '</b></p><div class="e21-ans">' + ['guard', 'soak', 'stun', 'switch'].map((k) => '<span class="' + (a[k] ? 'good' : 'muted') + '">' + (a[k] ? I('check') : '·') + ' ' + names[k] + '</span>').join('') + '</div>' +
             (a.warn ? '<p class="bad">' + I('warn') + ' ' + esc(a.warn) + '</p>' : '') + (a.barrierWarn ? '<p class="bad">' + I('warn') + ' ' + esc(a.barrierWarn) + '</p>' : '') +
-            (E.tacReq(id).barrierOnly ? (sel.some((u) => (R.inst(s, u) || {}).lv > 4) ? '<p class="bad">' + I('warn') + ' Any Amina above level 4 defeats the Waywarden in one blow, before it raises a barrier, so this party cannot meet the objective. Bring Aminas of level 3 or 4 (a newly hatched Amina, fed a little, will do).</p>' : '<p class="good">' + I('check') + ' A party of level 4 or lower: it will live long enough to raise its barriers.</p>') : '<p class="muted small-t">A party far stronger than the guardian may defeat it before it charges: hold back for a turn or two (switch, or guard) until it does.</p>'); }
+            (E.tacReq(id).barrierOnly ? (sel.some((u) => (R.inst(s, u) || {}).lv > 4) ? '<p class="bad">' + I('warn') + ' Any Amina above level 4 defeats the Waywarden in one blow, before it raises a barrier, so this party cannot meet the objective. Bring Aminas of level 3 or 4 (a newly hatched Amina, fed a little, will do).</p>' : '<p class="good">' + I('check') + ' A party of level 4 or lower: it will live long enough to raise its barriers.</p>') : '<p class="muted small-t">The guardian opens ready, its charged move already coming: answer it on your first turn, then strike. Defeating it before the move lands answers nothing.</p>'); }
         if (t === 'duo') more = '<p class="' + (sel.length <= 2 ? 'good' : 'bad') + '">' + (sel.length ? sel.length + ' of 2 chosen.' : 'Choose one or two Aminas.') + '</p>';
         return '<div class="pp-syn e21-req">' + I(T[t].icon) + ' <div><b>' + esc(T[t].name) + '</b> <span class="muted">· pays ' + sl(E.slFor(id)) + (E.done(s, id, t) ? ' (already earned: this attempt pays Mastery only)' : ' once') + '</span><ul class="e21-rules">' + rules + '</ul>' + more + '</div></div>';
       },
@@ -211,7 +211,7 @@
     const P = A.Perf, saver = !!(P && P.saver && P.saver()), q = P && P.quality ? P.quality() : 'high';
     return { id: w.aura, hue: c.look.hue, prismatic: !!c.look.prismatic, dark: !!c.look.dark, n: saver ? 0 : q === 'balanced' ? 4 : 6 };
   };
-  const PAL = { celestial: ['#ffe28a', '#8fe8ff'], solar: ['#ffd25a', '#ffb53a'], lunar: ['#e8e4ff', '#c9b8ff'], void: ['#4a2a7a', '#2a1650'], rainbow: ['#ff86d6', '#ffd86b', '#8fe6d6', '#9a78e6', '#7fc6ff', '#a8f07a'] };
+  const PAL = { celestial: ['#ffe28a', '#8fe8ff'], solar: ['#ffd25a', '#ffb53a'], lunar: ['#e8e4ff', '#c9b8ff'], void: ['#4a2a7a', '#2a1650'], rainbow: ['#ff86d6', '#ffd86b', '#8fe6d6', '#9a78e6', '#7fc6ff', '#a8f07a'], ascend: ['#fff3c0', '#c9b8ff', '#ffd86b', '#e8e4ff'] }; // ascend: Phase 21C's award aura
   E.auraSvg = function (a) {
     const cols = PAL[a.hue] || PAL.celestial, X = [-54, 50, -44, 60, -62, 42], Y = [-16, -34, -58, -6, -42, -70]; // just outside the creature's outline
     let m = '<ellipse class="c21-glow" cx="0" cy="-2" rx="58" ry="17" fill="' + cols[0] + '"/>';

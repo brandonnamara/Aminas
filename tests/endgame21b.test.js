@@ -96,7 +96,8 @@ function finish(s) { let out; while (s.run) { out = step(s); if (!out.win) break
   ok(E.tacVerdict('v_elderroot', b.t21, true).why === 'plainbreak', 'barrier guardians: a barrier broken without a special move fails the objective');
   b = fake(); T(b, [{ t: 'barrier', who: 'e' }]); T(b, [{ t: 'shieldHit', who: 'e', broke: true, special: true }]); b.t21.ok = 1;
   ok(E.tacVerdict('v_elderroot', b.t21, true).met, '… broken with a special move (and the charge answered): met');
-  ok(E.tacVerdict('forgottenroad', Object.assign(E.trackNew(), { raised: 0 }), true).why === 'nobarrier' && E.tacVerdict('forgottenroad', Object.assign(E.trackNew(), { raised: 2, broke: 2 }), true).met, 'the Waywarden (no charged move): break the barriers it raises with specials');
+  // Phase 21C changed the Waywarden's Tactical Trial (level 60, Root Crush, its barriers): tests/elite21c.test.js
+  ok(E.tacVerdict('forgottenroad', Object.assign(E.trackNew(), { ok: 1, raised: 0 }), true).why === 'nobarrier' && E.tacVerdict('forgottenroad', Object.assign(E.trackNew(), { ok: 0, raised: 2, broke: 2 }), true).why === 'fellEarly' && E.tacVerdict('forgottenroad', Object.assign(E.trackNew(), { ok: 1, raised: 2, broke: 2 }), true).met, 'the Waywarden: break the barriers it raises with specials, and answer its Root Crush (21C)');
   ok(E.tacVerdict('c_threshold', Object.assign(E.trackNew(), { ok: 2, stage: { 1: 2 } }), true).why === 'stage' && E.tacVerdict('c_threshold', Object.assign(E.trackNew(), { ok: 2, stage: { 1: 1, 2: 1 } }), true).met, 'The Two Keys: each Key must be answered');
   ok(E.tacVerdict('c_lens', Object.assign(E.trackNew(), { ok: 3, un: 1, missed: ['Focal Ray'] }), true).why === 'unanswered', 'any unanswered charged move fails, however many were answered');
   ok(E.tacReq('heartwood').moves.length && E.tacText('heartwood').indexOf('cannot be resisted') >= 0 && E.tacText('c_cloudstair').indexOf('cannot be resisted') >= 0, 'moves that cannot be resisted (and Wind) say that switching does not answer them');
@@ -172,7 +173,7 @@ function finish(s) { let out; while (s.run) { out = step(s); if (!out.win) break
 /* ================= 9. achievements and titles ================= */
 {
   const add = D.ACHIEVEMENTS.filter((a) => a.e21);
-  ok(add.length === 13 && D.ACHIEVEMENTS.filter((a) => !a.e21).length === 24, '13 endgame achievements added to the existing framework; the 24 earlier ones unchanged');
+  ok(add.length === 13 && D.ACHIEVEMENTS.filter((a) => !a.e21 && !a.c21).length === 24, '13 endgame achievements added to the existing framework; the 24 earlier ones unchanged');
   ['e21_bonded', 'e21_star', 'e21_ascend3', 'e21_wardrobe', 'e21_codex', 'e21_trial1', 'e21_rm4'].forEach((k) => ok(!!add.find((a) => a.id === k), 'achievement ' + k + ' exists'));
   const s = elig(); s.aminas[0].m21 = { r: 20, x: 0, s: 2, t: 999999 }; s.aminas[1].m21 = { r: 5, x: 0, s: 0, t: 1 };
   s.e21 = { done: { v_glow: { duo: 1 } }, tries: {}, rm: { heartwood: { w: 1, l: 0, first: 1 } }, titles: {} };
@@ -184,13 +185,13 @@ function finish(s) { let out; while (s.run) { out = step(s); if (!out.win) break
   ok(M.setTitle(t, 't21_pair').ok && M.title(t).name === 'Pairbound' && M.title(t).award, 'an award title can be worn in the profile');
   ok(M.setTitle(t, null).ok && !M.title(t) && !M.setTitle(t, 't21_unmended').ok, 'and removed; a title not earned is refused');
   const sl0 = M.rec(t).earned; E.complete(t, 'v_glow', 'duo'); ok(M.rec(t).earned === sl0, 'completing a trial already done pays nothing');
-  ok(E.totalSl() === 1200 && Math.round(100 * E.totalSl() / Object.values(D.COSMETICS).reduce((n, c2) => n + c2.price, 0)) === 37, 'all one-time trial and rematch Starlight: 1,200, about 37% of the 3,260-Starlight shop');
+  ok(E.totalSl() === 1200 && Math.round(100 * E.totalSl() / Object.values(D.COSMETICS).filter((c2) => !c2.award).reduce((n, c2) => n + c2.price, 0)) === 37, 'all one-time trial and rematch Starlight: 1,200, about 37% of the 3,260-Starlight shop');
 }
 
 /* ================= 10. cosmetic integration audit (all 21) ================= */
 {
   const PRICES = { aura_celestial: 180, aura_solar: 150, aura_lunar: 150, aura_prismatic: 260, aura_void: 220, hue_gilded: 200, hue_moonsilver: 160, hue_frost: 160, hue_rosegold: 180, hue_starlit: 140, hue_dusk: 140, decor_starlamp: 80, decor_crystals: 100, decor_moonbench: 120, decor_banner: 140, decor_lensarch: 160, decor_orrery: 220, title_kindsoul: 60, title_wayfinder: 90, title_doorkeeper: 150, title_resonant: 200 };
-  ok(Object.keys(D.COSMETICS).length === 21 && Object.keys(PRICES).every((k) => D.COSMETICS[k] && D.COSMETICS[k].price === PRICES[k]), 'all 21 cosmetics at their 21A prices (3,260 in all)');
+  ok(Object.keys(D.COSMETICS).filter((k) => !D.COSMETICS[k].award).length === 21 && Object.keys(PRICES).every((k) => D.COSMETICS[k] && D.COSMETICS[k].price === PRICES[k]), 'all 21 cosmetics at their 21A prices (3,260 in all)');
   const s = elig(); const m = M.rec(s); m.sl = m.earned = 5000; s.aminas[0].m21 = { r: 10, x: 0, s: 0, t: 1 }; s.aminas[1].m21 = { r: 3, x: 0, s: 0, t: 1 };
   const bought = Object.keys(D.COSMETICS).filter((k) => M.buy(s, k, true, D.COSMETICS[k].price).ok);
   ok(bought.length === 21 && M.rec(s).sl === 5000 - 3260 && Object.keys(D.COSMETICS).every((k) => !M.buy(s, k, true, D.COSMETICS[k].price).ok), 'each bought once at its price; buying again is refused (ownership is permanent)');

@@ -1,4 +1,4 @@
-# Physical iPhone test checklist (Phase 21B; Phase 20D and 21A sections kept)
+# Physical iPhone test checklist (Phase 21C; Phase 20D, 21A and 21B sections kept)
 
 This is for the project owner, on a real iPhone. None of it has been done by Claude: every result so far comes from
 automated simulation or from headless Chromium with software WebGL. Please note the device, the iOS version and the
@@ -6,12 +6,12 @@ browser (Safari, or added to the Home Screen) with your results.
 
 **Before you start**
 
-1. Open the development preview (Aminas UI 8, v53) in Safari, in **landscape**.
+1. Open the development preview (Aminas UI 8, v55) in Safari, in **landscape**.
 2. Export your save first: **Settings → Export save file**. Keep the file.
 3. Charge to about 80%, unplug, and note the battery percentage and the time.
 
 **Shortcuts for testing** are in the **Developer panel** (**Settings**, then tap the version number seven times), under
-**Phase 20D and 21A test scenarios** (the 21B ones are listed there too):
+**Phase 20D and 21A test scenarios** (the 21B and 21C ones are listed there too):
 
 - How the buttons work:
   - Each button keeps a copy of your current save on the phone, then loads a ready-made save.
@@ -26,6 +26,9 @@ browser (Safari, or added to the Home Screen) with your results.
   - **Every cosmetic owned (one Amina rank 20).** For decorations, titles and every aura and colour.
   - **21B: Endgame hub, some trials done.** For the Endgame hub, advanced trials and rematches.
   - **21B: Companion wears an aura (rank 11).** For auras on the island.
+  - **21C: Elite and Ascended (some done).** For Elite trials and Ascended rematches (one Elite trial and one Ascended
+    boss already won).
+  - **21C: Ascendant Light earned (all four Ascended).** For the award aura.
   - Test saves are marked as such; Starlight earned in them stays in them.
 - **Restore my save** puts your own save back exactly. Use it when you have finished.
 
@@ -219,8 +222,8 @@ Use "Mastery just opened" first, then "Mastery ranks 4 / 6 / 11, 900 Starlight".
 - [ ] **Closing the game mid-battle.** Start a trial battle, then close Safari completely and reopen. The dungeon
   screen says the attempt was interrupted and offers a restart. (This is on purpose: reloading cannot undo a lost
   fight.)
-- [ ] **A strong party.** With level-60 Aminas on a Starter guardian, the Tactical picker says you may need to hold
-  back for a turn or two. Is that clear and comfortable?
+- [ ] **A strong party (changed in 21C).** With level-60 Aminas on a Starter guardian, the guardian opens ready: its
+  warning is on screen at once. Answer it on your first turn. Is that clear, and is there no need to hold back?
 
 ## 19. Island Boss rematches (Phase 21B)
 
@@ -257,6 +260,70 @@ Use "Mastery just opened" first, then "Mastery ranks 4 / 6 / 11, 900 Starlight".
   is still eligible. Do the same during a battle and come back after a minute: the battle continues (backgrounding
   is not closing).
 - [ ] **Save.** Export, then import. Trials completed, rematch records, titles, Starlight and worn cosmetics are
+  unchanged.
+
+## 23. Elite trials (Phase 21C; use "21C: Elite and Ascended (some done)")
+
+- [ ] **Where they are.** Open the Heartwood from **Advanced trials** (or the dungeon list). Under the advanced trials
+  there is an **Elite trials** box with three trials, one already ticked. Ordinary dungeons have no Elite box.
+- [ ] **Before entry.** Each picker says every foe is at a fixed level 60, that your levels never change the foes and
+  that equipment counts. Elite Endurance says no health is restored after each win. Elite Duo takes two Aminas only.
+- [ ] **In battle.** The enemy shows **Lv 60** even on Starter dungeons. The line under the dungeon label begins with
+  "Elite".
+- [ ] **Elite Tactical opens ready.** The guardian's warning ("… next turn") is on screen as soon as the battle starts;
+  answer it on your first turn. Is that clear, and does it feel fair?
+- [ ] **Completion.** The result card says "Elite … complete" with 25 Starlight. Doing it again pays no Starlight, and
+  the standard trial's tick is unaffected.
+- [ ] **Difficulty.** Try one Elite trial with a team that has a guard (Terraflora, Sylvaneer, Acinus or Zeep) and one
+  without. Note which you finished and how hard each felt.
+- [ ] **Closing vs backgrounding.** Background the game mid-battle for a minute and come back: the attempt is still
+  valid. Close Safari completely mid-battle and reopen: the attempt is marked interrupted.
+
+## 24. Ascended rematches (Phase 21C)
+
+- [ ] **The tabs.** **Rematches** opens on **Standard**; the **Ascended** tab shows four bosses with their own names,
+  level 60, a tactics note, your record and the first-win reward.
+- [ ] **The look.** An Ascended battle has a soft prismatic glow at the screen edges and a few drifting motes. The
+  boss keeps its own model. Nothing covers the move buttons or the health bars.
+- [ ] **Warnings.** Every charged move is announced a turn ahead ("… next turn"). None should defeat a full-health
+  Amina that guards. Note any hit that seemed unfair.
+- [ ] **The Two Keys, Ascended.** One battle with two stages: the Shadow Key steps in straight after the Light Key,
+  your health carried over. Lose in Stage II, then **Try again**: it starts again from the Light Key.
+- [ ] **Rewards.** The first win shows a title and 40 Starlight; **Again** and a second win show neither. No item, no
+  story scene and nothing unlocks.
+- [ ] **Reduce Motion and Battery Saver.** With Reduce Motion the motes hold still; on Battery Saver they are gone.
+
+## 25. Prestige rewards (Phase 21C; use "21C: Ascendant Light earned (all four Ascended)")
+
+- [ ] **The aura.** The Starlight shop lists the **Ascendant Light** as earned ("Ascended ×4" on a save without it),
+  never with a price. On this save it can be worn like any aura (Mastery rank 3).
+- [ ] **On the island and in battle.** The Amina wearing it shows gold-to-violet motes on the island and its aura in
+  battle. Compare the smoothness with another aura.
+- [ ] **Titles.** **Profile** lists the Ascended titles and "Elite of the Four Isles" only once earned.
+
+## 26. Side-mode achievements (Phase 21C)
+
+- [ ] **Island Defence.** The endgame achievements list three Island Defence achievements. A defence held raises the
+  count by one.
+- [ ] **Hide & Seek.** Play a full round to its end: it counts. Leave a round early, or skip to the results: it does not.
+
+## 27. Touch on the new menus (Phase 21C)
+
+- [ ] **Targets.** On the smallest phone you have, every button in the Elite box, the Elite pickers and the Ascended tab
+  is easy to hit, and the two Rematch tabs respond to a tap just outside them.
+- [ ] **List edges.** Scroll a list so a button is half under the bottom edge. Tapping just below the list does
+  nothing; tapping the visible part of the button works.
+- [ ] **Dungeon list rows.** They are a little taller than before (44 px). Do they still fit comfortably?
+
+## 28. Phase 21C: extended combat, battery, temperature and saves
+
+- [ ] **Ascended back to back.** Play all four Ascended bosses twice in a row (about 15 minutes). The game stays
+  smooth, and the tenth battle loads as quickly as the first.
+- [ ] **Elite Endurance.** Play one Elite Endurance trial through (about 8 minutes). Note battery drop and warmth, and
+  compare with sections 11, 16 and 22.
+- [ ] **Safe areas.** The Ascended edge glow and the Elite box clear the notch, the Dynamic Island and the home
+  indicator.
+- [ ] **Save.** Export, then import. Elite ticks, Ascended records, titles, the Ascendant Light and Starlight are
   unchanged.
 
 ## When you have finished

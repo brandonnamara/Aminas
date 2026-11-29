@@ -9,7 +9,8 @@
      control whose effective area contains it;
    - taps on the island itself (buildings, Aminas, the ground) are never taken by HUD controls further than 8 px away.
    UI.tapAreas() returns the areas, for the tests and the developer panel.
-   Phase 21B: purchases, confirmations, spending, releasing, resets, leaving and restarting need a direct hit (UI.tapRisky). */
+   Phase 21B: purchases, confirmations, spending, releasing, resets, leaving and restarting need a direct hit (UI.tapRisky).
+   Phase 21C: a control less than half visible (under a scrolling list's edge) is not given redirected taps either. */
 (function (root) {
   'use strict';
   const A = root.A, UI = A && A.UI; if (!UI || typeof document === 'undefined') return;
@@ -32,6 +33,7 @@
     rootEl = rootEl || layer(); const W = innerWidth, H = innerHeight;
     const out = controls(rootEl).map((e) => ({ el: e, box: e.getBoundingClientRect() })).filter((a) => inView(a.el, a.box)).map((a) => {
       const cb = clipped(a.el, a.box); cb.width = cb.right - cb.left; cb.height = cb.bottom - cb.top; const c = cb.clip; a.full = a.box; a.box = cb;
+      a.partial = cb.width * cb.height < 0.75 * a.full.width * a.full.height; // Phase 21C: a quarter or more hidden under a list's edge: direct hits only (one whose centre is hidden is not offered at all, above)
       const r = cb, gx = Math.max(0, (TARGET - a.full.width) / 2), gy = Math.max(0, (TARGET - a.full.height) / 2);
       return Object.assign(a, { left: Math.max(0, c.left, r.left - gx), right: Math.min(W, c.right, r.right + gx), top: Math.max(0, c.top, r.top - gy), bottom: Math.min(H, c.bottom, r.bottom + gy) }); });
     const over = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -57,7 +59,7 @@
     const L = layer(), world = L === document.body && ev.target && ev.target.closest && ev.target.closest('#world, #iso, .world, canvas');
     const hit = areas(L).filter((a) => x >= a.left && x <= a.right && y >= a.top && y <= a.bottom)
       .filter((a) => !world || (x >= a.box.left - WORLD_SLOP && x <= a.box.right + WORLD_SLOP && y >= a.box.top - WORLD_SLOP && y <= a.box.bottom + WORLD_SLOP));
-    if (hit.length !== 1 || UI.tapRisky(hit[0].el)) return; // none, more than one (never by construction), or a control that needs a direct hit
+    if (hit.length !== 1 || UI.tapRisky(hit[0].el) || hit[0].partial) return; // Phase 21C: nor to a control mostly hidden under a list's edge (scroll it into view, or tap what shows) // none, more than one (never by construction), or a control that needs a direct hit
     ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
     UI.lastSlop = { at: Date.now(), act: hit[0].el.dataset.act || hit[0].el.id || hit[0].el.className };
     hit[0].el.click();

@@ -1,0 +1,467 @@
+{
+ "note": "Phase 21C (tools/p21c-perf.js): Chromium + SwiftShader software WebGL, 844×390, DPR 2. Not an iPhone: relative numbers only.",
+ "battles": {
+  "high": {
+   "standardRematch": {
+    "c3": {
+     "calls": 36,
+     "tris": 25978,
+     "geos": 29,
+     "tex": 6,
+     "fps": 3.5,
+     "target": 30,
+     "dpr": 1.5
+    },
+    "nodes": 1025,
+    "motes": false,
+    "frames": {
+     "p50": 116.7,
+     "p95": 200,
+     "max": 283.3,
+     "n": 23
+    },
+    "heap": 43
+   },
+   "elite": {
+    "c3": {
+     "calls": 25,
+     "tris": 20994,
+     "geos": 22,
+     "tex": 5,
+     "fps": 9.2,
+     "target": 30,
+     "dpr": 1
+    },
+    "nodes": 818,
+    "motes": false,
+    "frames": {
+     "p50": 100,
+     "p95": 116.7,
+     "max": 133.3,
+     "n": 31
+    },
+    "heap": 44
+   },
+   "ascended": {
+    "c3": {
+     "calls": 37,
+     "tris": 25990,
+     "geos": 29,
+     "tex": 6,
+     "fps": 7.4,
+     "target": 30,
+     "dpr": 1
+    },
+    "nodes": 1034,
+    "motes": true,
+    "frames": {
+     "p50": 116.7,
+     "p95": 166.7,
+     "max": 183.4,
+     "n": 25
+    },
+    "heap": 46
+   }
+  },
+  "saver": {
+   "standardRematch": {
+    "c3": {
+     "calls": 33,
+     "tris": 25054,
+     "geos": 27,
+     "tex": 5,
+     "fps": 10.2,
+     "target": 30,
+     "dpr": 1
+    },
+    "nodes": 1024,
+    "motes": false,
+    "frames": {
+     "p50": 100,
+     "p95": 116.7,
+     "max": 133.4,
+     "n": 30
+    },
+    "heap": 47
+   },
+   "elite": {
+    "c3": {
+     "calls": 21,
+     "tris": 20106,
+     "geos": 20,
+     "tex": 4,
+     "fps": 11.2,
+     "target": 30,
+     "dpr": 1
+    },
+    "nodes": 818,
+    "motes": false,
+    "frames": {
+     "p50": 83.3,
+     "p95": 100.1,
+     "max": 200,
+     "n": 36
+    },
+    "heap": 47
+   },
+   "ascended": {
+    "c3": {
+     "calls": 33,
+     "tris": 25054,
+     "geos": 27,
+     "tex": 5,
+     "fps": 9.8,
+     "target": 30,
+     "dpr": 1
+    },
+    "nodes": 1033,
+    "motes": false,
+    "frames": {
+     "p50": 100,
+     "p95": 116.6,
+     "max": 116.8,
+     "n": 31
+    },
+    "heap": 49
+   }
+  }
+ },
+ "twoKeys": {
+  "before": {
+   "calls": 35,
+   "tris": 26642,
+   "geos": 28,
+   "tex": 6,
+   "fps": 2.9,
+   "target": 60,
+   "dpr": 1
+  },
+  "transition": {
+   "stage": 2,
+   "ms": 5387,
+   "p50": 116.7,
+   "p95": 166.7,
+   "max": 349.9
+  },
+  "after": {
+   "calls": 35,
+   "tris": 30818,
+   "geos": 32,
+   "tex": 7,
+   "fps": 7.7,
+   "target": 60,
+   "dpr": 1
+  },
+  "frames": {
+   "p50": 100,
+   "p95": 116.7,
+   "max": 116.8,
+   "n": 24
+  }
+ },
+ "ascSessions": {
+  "n": 12,
+  "loadMs": {
+   "median": 1079,
+   "max": 1526
+  },
+  "before": {
+   "c3": {
+    "calls": 34,
+    "tris": 24698,
+    "geos": 10,
+    "tex": 3,
+    "fps": 9.5,
+    "target": 30,
+    "dpr": 1
+   },
+   "nodes": 2412,
+   "heap": 51
+  },
+  "after": {
+   "c3": {
+    "calls": 34,
+    "tris": 26640,
+    "geos": 16,
+    "tex": 3,
+    "fps": 6.5,
+    "target": 30,
+    "dpr": 1
+   },
+   "nodes": 2412,
+   "heap": 65
+  },
+  "round2": {
+   "heapAfter6": 84,
+   "after": {
+    "c3": {
+     "calls": 35,
+     "tris": 26642,
+     "geos": 18,
+     "tex": 3,
+     "fps": 1.9,
+     "target": 30,
+     "dpr": 1
+    },
+    "nodes": 2412,
+    "heap": 89
+   }
+  }
+ },
+ "eliteSessions": {
+  "n": 12,
+  "loadMs": {
+   "median": 1758,
+   "max": 2638
+  },
+  "before": {
+   "c3": {
+    "calls": 34,
+    "tris": 26640,
+    "geos": 16,
+    "tex": 3,
+    "fps": 6.5,
+    "target": 30,
+    "dpr": 1
+   },
+   "nodes": 2412,
+   "heap": 65
+  },
+  "after": {
+   "c3": {
+    "calls": 35,
+    "tris": 26642,
+    "geos": 18,
+    "tex": 3,
+    "fps": 1.9,
+    "target": 30,
+    "dpr": 1
+   },
+   "nodes": 2412,
+   "heap": 79
+  }
+ },
+ "aura": {
+  "high": {
+   "none": {
+    "calls": 43,
+    "tris": 115888,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2412,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 466.6,
+     "n": 124
+    },
+    "heap": 89
+   },
+   "aura_celestial": {
+    "calls": 30,
+    "tris": 109686,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2420,
+    "auras": 1,
+    "motes": 6,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "n": 150
+    },
+    "heap": 89
+   },
+   "aura_ascendant": {
+    "calls": 30,
+    "tris": 109686,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2420,
+    "auras": 1,
+    "motes": 6,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 500,
+     "n": 122
+    },
+    "heap": 89
+   }
+  },
+  "balanced": {
+   "none": {
+    "calls": 30,
+    "tris": 107916,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2412,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "n": 150
+    },
+    "heap": 89
+   },
+   "aura_celestial": {
+    "calls": 30,
+    "tris": 107916,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2418,
+    "auras": 1,
+    "motes": 4,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "n": 151
+    },
+    "heap": 89
+   },
+   "aura_ascendant": {
+    "calls": 30,
+    "tris": 107916,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2418,
+    "auras": 1,
+    "motes": 4,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "n": 151
+    },
+    "heap": 89
+   }
+  },
+  "saver": {
+   "none": {
+    "calls": 30,
+    "tris": 68040,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2412,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "n": 150
+    },
+    "heap": 89
+   },
+   "aura_celestial": {
+    "calls": 30,
+    "tris": 68040,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2414,
+    "auras": 1,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "n": 150
+    },
+    "heap": 89
+   },
+   "aura_ascendant": {
+    "calls": 30,
+    "tris": 68040,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2414,
+    "auras": 1,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "n": 151
+    },
+    "heap": 89
+   }
+  },
+  "twoD": {
+   "none": {
+    "calls": 30,
+    "tris": 109686,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2412,
+    "auras": 0,
+    "motes": 0,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "n": 151
+    },
+    "heap": 89
+   },
+   "aura_ascendant": {
+    "calls": 30,
+    "tris": 109686,
+    "geos": 55,
+    "tex": 2,
+    "nodes": 2420,
+    "auras": 1,
+    "motes": 6,
+    "idle": {
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "n": 150
+    },
+    "heap": 89
+   }
+  }
+ },
+ "menus": {
+  "dungeonWithElite": {
+   "medianMs": 114.9,
+   "maxMs": 124.7
+  },
+  "ascendedTab": {
+   "medianMs": 92.5,
+   "maxMs": 100.6
+  },
+  "standardRematches": {
+   "medianMs": 85.4,
+   "maxMs": 125.6
+  },
+  "trialsWithElite": {
+   "medianMs": 123.1,
+   "maxMs": 135.3
+  },
+  "hub": {
+   "medianMs": 103.2,
+   "maxMs": 137.6
+  },
+  "starlightShop": {
+   "medianMs": 105.4,
+   "maxMs": 116.3
+  }
+ },
+ "session": {
+  "start": {
+   "heap": 37,
+   "nodes": 2521
+  },
+  "end": {
+   "heap": 90,
+   "nodes": 2420
+  },
+  "errors": []
+ }
+}

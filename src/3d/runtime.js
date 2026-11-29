@@ -250,7 +250,8 @@ class Bursts {
 /* ------------------------------------------------------------------ living-pixel aura (Dev 8) */
 // One InstancedMesh of tiny cubes orbiting and rising around a point; colours shift for the Island Boss.
 // Phase 19D: `hue` maps a 0..1 cycle to a hue; the default is the full rainbow, the Forge Heart keeps to ember tones
-const HUE = { rainbow: (x) => x % 1, forge: (x) => 0.015 + 0.1 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
+const HUE = { rainbow: (x) => x % 1, ascend: (x) => 0.13 + 0.62 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), // Phase 21C: Ascended bosses and the Ascendant Light aura: gold ↔ violet
+   forge: (x) => 0.015 + 0.1 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
   // Phase 20C: The Two Keys: gold while the Light Key stands, violet once the Shadow Key steps through
   light: (x) => 0.11 + 0.04 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), shadow: (x) => 0.74 + 0.05 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
   // Phase 20D: when the door goes still, the aura swings slowly between the two Keepers' colours
@@ -259,7 +260,7 @@ const HUE = { rainbow: (x) => x % 1, forge: (x) => 0.015 + 0.1 * (0.5 + 0.5 * Ma
   celestial: (x) => 0.13 + 0.37 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), solar: (x) => 0.09 + 0.05 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)),
   lunar: (x) => 0.7 + 0.06 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)), void: (x) => 0.76 + 0.04 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2)) };
 // Phase 21A: lightness and saturation per Starlight aura (the lunar aura is pale, the void dark)
-const AURA_SL = { lunar: [0.35, 0.8], void: [0.5, 0.28], solar: [0.95, 0.62], celestial: [0.8, 0.66] };
+const AURA_SL = { ascend: [0.9, 0.78], lunar: [0.35, 0.8], void: [0.5, 0.28], solar: [0.95, 0.62], celestial: [0.8, 0.66] };
 // Phase 20C: the size a foe stands at (bosses larger; spec.scale sets how much, capped so faces stay in frame)
 const foeScale = (o) => (o && o.scale ? Math.min(2.1, 1.3 * Math.max(1, o.scale)) : o && o.boss ? 1.65 : 1.3);
 // Phase 21A: o (optional) for a worn Starlight aura: o.n motes, o.dark (normal blending, so a dark colour shows), o.op,

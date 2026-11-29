@@ -191,7 +191,7 @@
     nobarrier: 'The guardian fell before raising a barrier to break.', plainbreak: 'A barrier was broken without a special move.',
     stage: 'One of the Keys’ charged moves was never answered.', changed: 'The party changed during the attempt.',
   };
-  E.whyText = (x) => { if (!x) return ''; const base = E.why[x.why] || 'The attempt ended.'; return x.why === 'unanswered' && x.move ? x.move + ' landed unanswered.' : x.why === 'fellEarly' && x.got != null ? (x.got ? 'The guardian fell after ' + x.got + ' answer' + (x.got === 1 ? '' : 's') + ' (' + x.need + ' needed).' : 'The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.') : x.why === 'stage' && x.stage ? (x.stage === 1 ? 'The Light Key' : 'The Shadow Key') + '’s charged move was never answered.' : base; };
+  E.whyText = (x) => { if (!x) return ''; const base = E.why[x.why] || 'The attempt ended.'; return x.why === 'unanswered' && x.move ? x.move + ' landed unanswered.' : x.why === 'fellEarly' && x.got != null ? (x.got ? 'The guardian fell after ' + x.got + ' answer' + (x.got === 1 ? '' : 's') + ' (' + x.need + ' needed).' : 'The guardian fell before its charged move landed, so nothing was answered. It opens ready: answer the charged move on your first turn (guard, or switch to a resister), then strike.') : x.why === 'stage' && x.stage ? (x.stage === 1 ? 'The Light Key' : 'The Shadow Key') + '’s charged move was never answered.' : base; };
   E.canStart = function (st, id, t, uids) {
     if (!E.open(st)) return { ok: false, reason: 'locked', text: E.why.locked };
     if (!T[t]) return { ok: false, reason: 'unknown', text: E.why.unknown };

@@ -101,7 +101,7 @@ const elig = () => { const s = at60(clone(base)); M.announced(s); return s; };
   const er = R.evoCheck(ev, ae.uid).ok ? R.evolve(ev, ae.uid) : null; const ae2 = R.inst(ev, ae.uid);
   ok(er && ae2 && ae2.sp === spE.evo.to && JSON.stringify(ae2.m21) === me0, 'an Amina that evolves at 60 keeps its Mastery (' + spE.name + ' → ' + D.SPECIES[spE.evo.to].name + ', same uid)');
   // achievements: five added, none replaced
-  ok(D.ACHIEVEMENTS.filter((x) => x.m21).length === 5 && D.ACHIEVEMENTS.filter((x) => !x.e21).length === 24, 'five Mastery achievements added; the 19 earlier ones unchanged'); // Phase 21B adds its own (marked e21), counted in tests/endgame21b.test.js
+  ok(D.ACHIEVEMENTS.filter((x) => x.m21).length === 5 && D.ACHIEVEMENTS.filter((x) => !x.e21 && !x.c21).length === 24, 'five Mastery achievements added; the 19 earlier ones unchanged'); // Phase 21B adds its own (marked e21), counted in tests/endgame21b.test.js
   R.Ach.check(s, true); ok(s.ach.m21_first && s.ach.m21_attuned && s.ach.m21_ascendant && !s.ach.m21_chorus, 'they are earned from the Mastery record');
 }
 
@@ -144,8 +144,9 @@ const elig = () => { const s = at60(clone(base)); M.announced(s); return s; };
 {
   const s = elig(), a = s.aminas[0]; M.gain(s, a, D.M21.cost(1) + D.M21.cost(2) + D.M21.cost(3)); // rank 3, 60 Starlight
   ok(M.rec(s).sl === 60, '60 Starlight from ranks 1–3');
-  ok(Object.keys(D.COSMETICS).length === 21 && D.COSMETIC_CATS.every(([k]) => Object.values(D.COSMETICS).some((x) => x.cat === k)), '21 cosmetics in four categories (5 auras, 6 colour appearances, 6 decorations, 4 titles)');
-  ok(['aura', 'hue', 'decor', 'title'].map((k) => Object.values(D.COSMETICS).filter((x) => x.cat === k).length).join() === '5,6,6,4', 'the counts are 5 / 6 / 6 / 4');
+  const SHOP = Object.values(D.COSMETICS).filter((x) => !x.award); // Phase 21C adds an award aura (not sold), tested in tests/elite21c.test.js
+  ok(SHOP.length === 21 && D.COSMETIC_CATS.every(([k]) => Object.values(D.COSMETICS).some((x) => x.cat === k)), '21 cosmetics in four categories (5 auras, 6 colour appearances, 6 decorations, 4 titles)');
+  ok(['aura', 'hue', 'decor', 'title'].map((k) => SHOP.filter((x) => x.cat === k).length).join() === '5,6,6,4', 'the counts are 5 / 6 / 6 / 4');
   ok(!M.buy(s, 'title_kindsoul').ok && M.buy(s, 'title_kindsoul').reason === 'confirm', 'a purchase needs the confirmation');
   ok(M.buy(s, 'title_kindsoul', true, 50).reason === 'changed', 'a purchase at a price the sheet did not show is refused');
   ok(M.buy(s, 'aura_solar', true).reason === 'short' && M.rec(s).sl === 60, 'not enough Starlight: refused, nothing spent');

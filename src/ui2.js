@@ -198,7 +198,7 @@
     if (!A.C3D || !A.C3D.enabled()) return Promise.resolve(false);
     const host = $('#b-3d'), b = U.b; let settled = false;
     const go = A.C3D.load()
-      .then((mod) => (mod && !U.dead && UI.B === U ? mod.createBattle(host, { dungeon: U.d, player: B.cur(b).sp, pCos: UI.m21Look ? UI.m21Look(B.cur(b).uid) : null, enemy: b.enemy.sp, boss: !!b.enemy.boss, scale: b.enemy.scale || null, prismatic: !!b.enemy.islandBoss, halo: b.enemy.islandBoss && D.DUNGEONS[U.d] && D.DUNGEONS[U.d].island === 'obsidian' ? 'forge' : b.enemy.keeper || null }) : null))
+      .then((mod) => (mod && !U.dead && UI.B === U ? mod.createBattle(host, { dungeon: U.d, player: B.cur(b).sp, pCos: UI.m21Look ? UI.m21Look(B.cur(b).uid) : null, enemy: b.enemy.sp, boss: !!b.enemy.boss, scale: b.enemy.scale || null, prismatic: !!b.enemy.islandBoss, halo: b.enemy.ascended ? 'ascend' : b.enemy.islandBoss && D.DUNGEONS[U.d] && D.DUNGEONS[U.d].island === 'obsidian' ? 'forge' : b.enemy.keeper || null }) : null))
       .then((s3) => {
         if (!s3) return false;
         if (settled || U.dead || UI.B !== U || !$('#battle')) { s3.dispose(); return false; }
@@ -491,6 +491,7 @@
     show('', mv.name + ' next turn', tips.join('; ').replace(/^./, (c) => c.toUpperCase()) + '.');
     if (U.stage) U.stage.setTelegraph(true); U.disp.charging = true;
   }
+  UI.setTele = setTele; // Phase 21C: a Tactical Trial guardian that opens charging shows the same warning at the start
   const nameOf = (who) => (who === 'p' ? UI.B.disp.pName : UI.B.disp.eName);
   const STATUS_LOG = {
     burn: (n) => n + ' is burning!', stun: (n) => n + ' is stunned!', soak: (n) => n + ' is soaked and slows down!',

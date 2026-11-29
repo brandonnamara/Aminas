@@ -1,0 +1,253 @@
+{
+ "touch": {
+  "iPhone SE (1st)": {
+   "Elite box": {
+    "n": 10,
+    "over": [],
+    "partial": 0
+   },
+   "Elite picker": {
+    "n": 3,
+    "over": [],
+    "partial": 0
+   },
+   "trials with Elite": {
+    "n": 8,
+    "over": [],
+    "partial": 0
+   },
+   "Ascended tab": {
+    "n": 5,
+    "over": [],
+    "partial": 0
+   },
+   "Endgame hub": {
+    "n": 4,
+    "over": [],
+    "partial": 0
+   }
+  },
+  "iPhone 8 / SE": {
+   "Elite box": {
+    "n": 12,
+    "over": [],
+    "partial": 0
+   },
+   "Elite picker": {
+    "n": 3,
+    "over": [],
+    "partial": 0
+   },
+   "trials with Elite": {
+    "n": 9,
+    "over": [],
+    "partial": 0
+   },
+   "Ascended tab": {
+    "n": 6,
+    "over": [],
+    "partial": 0
+   },
+   "Endgame hub": {
+    "n": 5,
+    "over": [],
+    "partial": 0
+   }
+  },
+  "iPhone 13 mini / X": {
+   "Elite box": {
+    "n": 12,
+    "over": [],
+    "partial": 1
+   },
+   "Elite picker": {
+    "n": 3,
+    "over": [],
+    "partial": 0
+   },
+   "trials with Elite": {
+    "n": 10,
+    "over": [],
+    "partial": 1
+   },
+   "Ascended tab": {
+    "n": 6,
+    "over": [],
+    "partial": 0
+   },
+   "Endgame hub": {
+    "n": 8,
+    "over": [],
+    "partial": 3
+   }
+  },
+  "iPhone 14": {
+   "Elite box": {
+    "n": 12,
+    "over": [],
+    "partial": 0
+   },
+   "Elite picker": {
+    "n": 3,
+    "over": [],
+    "partial": 0
+   },
+   "trials with Elite": {
+    "n": 10,
+    "over": [],
+    "partial": 0
+   },
+   "Ascended tab": {
+    "n": 6,
+    "over": [],
+    "partial": 0
+   },
+   "Endgame hub": {
+    "n": 8,
+    "over": [],
+    "partial": 3
+   }
+  },
+  "iPhone 15 Pro Max": {
+   "Elite box": {
+    "n": 13,
+    "over": [],
+    "partial": 1
+   },
+   "Elite picker": {
+    "n": 3,
+    "over": [],
+    "partial": 0
+   },
+   "trials with Elite": {
+    "n": 10,
+    "over": [],
+    "partial": 0
+   },
+   "Ascended tab": {
+    "n": 6,
+    "over": [],
+    "partial": 0
+   },
+   "Endgame hub": {
+    "n": 8,
+    "over": [],
+    "partial": 3
+   }
+  },
+  "summary": {
+   "controls": 183,
+   "medianMin": 44,
+   "drawnUnder44": [
+    "iPhone SE (1st) · Elite box · Close 29×29",
+    "iPhone SE (1st) · Elite box · Sanctuary 58×28",
+    "iPhone SE (1st) · Elite box · Wilds 39×28",
+    "iPhone SE (1st) · Elite box · Reach 41×28",
+    "iPhone SE (1st) · Elite box · Crown 42×28",
+    "iPhone SE (1st) · Elite picker · Close 29×29",
+    "iPhone SE (1st) · trials with Elite · Close 29×29",
+    "iPhone SE (1st) · trials with Elite · 1Cloudstair LandingRecommended 527×42",
+    "iPhone SE (1st) · Ascended tab · Close 29×29",
+    "iPhone SE (1st) · Endgame hub · Close 29×29",
+    "iPhone 8 / SE · Elite box · Close 34×34",
+    "iPhone 8 / SE · Elite box · Sanctuary 69×28",
+    "iPhone 8 / SE · Elite box · Wilds 46×28",
+    "iPhone 8 / SE · Elite box · Reach 48×28",
+    "iPhone 8 / SE · Elite box · Crown 50×28",
+    "iPhone 8 / SE · Elite box · Journal 112×35",
+    "iPhone 8 / SE · Elite box · Close 74×35",
+    "iPhone 8 / SE · Elite picker · Close 34×34",
+    "iPhone 8 / SE · Elite picker · Back 67×35",
+    "iPhone 8 / SE · Elite picker · Begin the Elite trial 169×35",
+    "iPhone 8 / SE · trials with Elite · Close 34×34",
+    "iPhone 8 / SE · trials with Elite · Back 92×35",
+    "iPhone 8 / SE · trials with Elite · Close 74×35",
+    "iPhone 8 / SE · Ascended tab · Close 34×34",
+    "iPhone 8 / SE · Ascended tab · Back 92×35",
+    "iPhone 8 / SE · Ascended tab · Close 74×35",
+    "iPhone 8 / SE · Endgame hub · Close 34×34",
+    "iPhone 8 / SE · Endgame hub · Close 74×35",
+    "iPhone 13 mini / X · Elite box · Close 34×34",
+    "iPhone 13 mini / X · Elite box · Sanctuary 69×28",
+    "iPhone 13 mini / X · Elite box · Wilds 46×28",
+    "iPhone 13 mini / X · Elite box · Reach 48×28",
+    "iPhone 13 mini / X · Elite box · Crown 50×28",
+    "iPhone 13 mini / X · Elite box · Journal 112×35",
+    "iPhone 13 mini / X · Elite box · Close 74×35",
+    "iPhone 13 mini / X · Elite picker · Close 34×34",
+    "iPhone 13 mini / X · Elite picker · Back 67×35",
+    "iPhone 13 mini / X · Elite picker · Begin the Elite trial 169×35",
+    "iPhone 13 mini / X · trials with Elite · Close 34×34",
+    "iPhone 13 mini / X · trials with Elite · Back 92×35",
+    "iPhone 13 mini / X · trials with Elite · Close 74×35",
+    "iPhone 13 mini / X · Ascended tab · Close 34×34",
+    "iPhone 13 mini / X · Ascended tab · Back 92×35",
+    "iPhone 13 mini / X · Ascended tab · Close 74×35",
+    "iPhone 13 mini / X · Endgame hub · Close 34×34",
+    "iPhone 13 mini / X · Endgame hub · Close 74×35",
+    "iPhone 14 · Elite box · Close 35×35",
+    "iPhone 14 · Elite box · Sanctuary 72×28",
+    "iPhone 14 · Elite box · Wilds 48×28",
+    "iPhone 14 · Elite box · Reach 50×28",
+    "iPhone 14 · Elite box · Crown 52×28",
+    "iPhone 14 · Elite box · Journal 113×37",
+    "iPhone 14 · Elite box · Close 76×37",
+    "iPhone 14 · Elite picker · Close 35×35",
+    "iPhone 14 · Elite picker · Back 68×37",
+    "iPhone 14 · Elite picker · Begin the Elite trial 170×37",
+    "iPhone 14 · trials with Elite · Close 35×35",
+    "iPhone 14 · trials with Elite · Back 93×37",
+    "iPhone 14 · trials with Elite · Close 76×37",
+    "iPhone 14 · Ascended tab · Close 35×35",
+    "iPhone 14 · Ascended tab · Back 93×37",
+    "iPhone 14 · Ascended tab · Close 76×37",
+    "iPhone 14 · Endgame hub · Close 35×35",
+    "iPhone 14 · Endgame hub · Close 76×37",
+    "iPhone 15 Pro Max · Elite box · Close 39×39",
+    "iPhone 15 Pro Max · Elite box · Sanctuary 79×28",
+    "iPhone 15 Pro Max · Elite box · Wilds 52×28",
+    "iPhone 15 Pro Max · Elite box · Reach 55×28",
+    "iPhone 15 Pro Max · Elite box · Crown 57×28",
+    "iPhone 15 Pro Max · Elite box · Journal 116×41",
+    "iPhone 15 Pro Max · Elite box · Close 79×41",
+    "iPhone 15 Pro Max · Elite picker · Close 39×39",
+    "iPhone 15 Pro Max · Elite picker · Back 71×41",
+    "iPhone 15 Pro Max · Elite picker · Begin the Elite trial 173×41",
+    "iPhone 15 Pro Max · trials with Elite · Close 39×39",
+    "iPhone 15 Pro Max · trials with Elite · Back 96×41",
+    "iPhone 15 Pro Max · trials with Elite · Close 79×41",
+    "iPhone 15 Pro Max · Ascended tab · Close 39×39",
+    "iPhone 15 Pro Max · Ascended tab · Back 96×41",
+    "iPhone 15 Pro Max · Ascended tab · Close 79×41",
+    "iPhone 15 Pro Max · Endgame hub · Close 39×39",
+    "iPhone 15 Pro Max · Endgame hub · Close 79×41"
+   ],
+   "clippedAtListEdge": 16,
+   "clippedPartial": 12,
+   "clipped": [
+    "iPhone 8 / SE · Elite box · Begin 72×42 of 72×44",
+    "iPhone 13 mini / X · Elite box · The Resonance ScarBattle 10 of 168×30 of 168×44 (direct hits only)",
+    "iPhone 13 mini / X · Elite box · Begin 72×34 of 72×44",
+    "iPhone 13 mini / X · trials with Elite · 3The Orrery WheelRecommended 5 760×32 of 760×47 (direct hits only)",
+    "iPhone 13 mini / X · Endgame hub · Island Boss rematchesThe four  248×52 of 248×83 (direct hits only)",
+    "iPhone 13 mini / X · Endgame hub · SurvivalWaves at your party’s  248×52 of 248×83 (direct hits only)",
+    "iPhone 13 mini / X · Endgame hub · Island DefenceRaids against th 248×52 of 248×83 (direct hits only)",
+    "iPhone 14 · Elite box · Begin 75×38 of 75×44",
+    "iPhone 14 · trials with Elite · 3The Orrery WheelRecommended 5 790×40 of 790×48",
+    "iPhone 14 · Endgame hub · Island Boss rematchesThe four  258×52 of 258×89 (direct hits only)",
+    "iPhone 14 · Endgame hub · SurvivalWaves at your party’s  258×52 of 258×89 (direct hits only)",
+    "iPhone 14 · Endgame hub · Island DefenceRaids against th 258×52 of 258×89 (direct hits only)",
+    "iPhone 15 Pro Max · Elite box · The Windworn StairBattle 10 of 193×23 of 193×44 (direct hits only)",
+    "iPhone 15 Pro Max · Endgame hub · Island Boss rematchesThe four  285×56 of 285×101 (direct hits only)",
+    "iPhone 15 Pro Max · Endgame hub · SurvivalWaves at your party’s  285×56 of 285×101 (direct hits only)",
+    "iPhone 15 Pro Max · Endgame hub · Island DefenceRaids against th 285×56 of 285×101 (direct hits only)"
+   ]
+  }
+ },
+ "offline": {
+  "refused": 2,
+  "hosts": [
+   "cdn.jsdelivr.net"
+  ]
+ }
+}

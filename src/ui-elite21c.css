@@ -1,0 +1,30 @@
+/* Phase 21C: Elite trials and Ascended rematches. Reuses the 21B layouts; adds badges, the Ascended battle look and its
+   result card. Every control keeps a 44 px minimum. Effects are CSS only: still with Reduce Motion, gone in Battery saver,
+   paused with the rest of the page when hidden. */
+.c21-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: .62rem; font-weight: 800; letter-spacing: .08em; vertical-align: .1em; }
+.c21-badge.elite { background: linear-gradient(90deg, #ffd86b, #ffb46b); color: #2a1a05; }
+.c21-badge.asc { background: linear-gradient(90deg, #fff3c0, #c9b8ff); color: #241a48; }
+.c21-box { border-color: rgba(255, 216, 107, .45); }
+.c21-cells .c21-c em { font-weight: 800; }
+.c21-row .e21-cells + .c21-cells { margin-left: .3rem; padding-left: .3rem; border-left: .06rem solid rgba(255, 216, 107, .35); }
+.c21-tabs { margin-bottom: 18px; } .c21-tabs .dtab { min-height: 44px; }
+.c21-prize { display: flex; gap: .4rem; align-items: center; padding: .5rem .7rem; border-radius: .7rem; background: rgba(201, 184, 255, .1); margin: .2rem 0 .6rem; font-size: .82rem; }
+.c21-asc { border-color: rgba(201, 184, 255, .6); background: linear-gradient(115deg, rgba(70, 52, 120, .95), rgba(28, 20, 60, .9)); }
+.c21-req .c21-badge { flex: none; margin-top: .2rem; }
+/* the Ascended battle: a gold-violet edge light and a few slow motes (no WebGL cost) */
+#battle.c21-ascended::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; box-shadow: inset 0 0 70px rgba(201, 184, 255, .35), inset 0 0 18px rgba(255, 216, 107, .25); }
+.c21-motes { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.c21-motes i { position: absolute; bottom: -10px; width: 6px; height: 6px; background: #fff3c0; opacity: 0; box-shadow: 0 0 6px #c9b8ff; animation: c21up 7s linear infinite; }
+.c21-motes i:nth-child(odd) { background: #c9b8ff; }
+.c21-motes i:nth-child(1) { left: 8%; animation-delay: 0s; } .c21-motes i:nth-child(2) { left: 20%; animation-delay: -2.1s; } .c21-motes i:nth-child(3) { left: 33%; animation-delay: -4.4s; } .c21-motes i:nth-child(4) { left: 47%; animation-delay: -1.3s; }
+.c21-motes i:nth-child(5) { left: 61%; animation-delay: -5.6s; } .c21-motes i:nth-child(6) { left: 74%; animation-delay: -3.2s; } .c21-motes i:nth-child(7) { left: 86%; animation-delay: -6.3s; } .c21-motes i:nth-child(8) { left: 94%; animation-delay: -0.7s; }
+@keyframes c21up { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .7; } 85% { opacity: .5; } 100% { opacity: 0; transform: translateY(-60vh); } }
+body.calm .c21-motes i { animation: none; opacity: .35; bottom: auto; top: 20%; } body.perf-saver .c21-motes { display: none; }
+.c21-vic .v-banner h1 { background: linear-gradient(90deg, #fff3c0, #c9b8ff, #ffd86b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.c21-res .sheet, .c21-res { border-color: #c9b8ff; }
+/* Phase 21C touch: scrolled lists stop a little short of their edges when a control is focused or scrolled into view,
+   so a control is either clearly in view or clearly under the edge */
+.sh-body, .ppanel, .dl, .e21-list { scroll-padding-block: 12px; }
+/* Phase 21C touch audit: the dungeon list's rows were drawn 42 px tall, so the row at a list edge (where its area cannot
+   grow past the edge) measured 42–43 px; drawing them at 44 px removes the last fully shown controls under 44 px */
+.dl-row { min-height: 44px; box-sizing: border-box; }

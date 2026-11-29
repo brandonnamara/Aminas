@@ -1,0 +1,2234 @@
+{
+ "note": "Phase 21C simulation (tools/p21c-sim.js): rule-level, scripted agent, real rules; not real gameplay, not an iPhone.",
+ "profiles": {
+  "newly60": "Newly level 60: no gear, moves Lv 1",
+  "experienced": "Experienced: uncommon gear, moves Lv 3",
+  "upgraded": "Highly upgraded: epic gear, moves Lv 5",
+  "noRare": "No rare equipment: uncommon gear, moves Lv 5",
+  "imperfect": "Imperfect tactical play (experienced profile)",
+  "duo": "Two Aminas (Lumifern + Cannonis), experienced",
+  "defensive": "Defensive: Terraflora, Zeep, Acinus, experienced",
+  "basic": "Basic attacks only (experienced profile)",
+  "oneGuard": "One guard: Terraflora, Lumifern, Emberix, experienced",
+  "guardDuo": "Guard pair: Terraflora + Lumifern, experienced",
+  "guardDuo2": "Guard pair: Zeep + Emberix, experienced",
+  "swift": "Other elements: Zephyr, Umbrit, Kairyu, experienced"
+ },
+ "elite": {
+  "heartwood": {
+   "duo": {
+    "newly60": {
+     "success": 100,
+     "minutes": 5.3,
+     "maxUnguarded": 28,
+     "why": {}
+    },
+    "experienced": {
+     "success": 100,
+     "minutes": 5,
+     "maxUnguarded": 21,
+     "why": {}
+    },
+    "upgraded": {
+     "success": 100,
+     "minutes": 4.4,
+     "maxUnguarded": 23,
+     "why": {}
+    },
+    "duo": {
+     "success": 100,
+     "minutes": 5,
+     "maxUnguarded": 21,
+     "why": {}
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 4.8,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 4.8,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "guardDuo": {
+     "success": 100,
+     "minutes": 4.8,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "guardDuo2": {
+     "success": 100,
+     "minutes": 5.4,
+     "maxUnguarded": 0,
+     "why": {}
+    }
+   },
+   "endure": {
+    "newly60": {
+     "success": 100,
+     "minutes": 5.6,
+     "maxUnguarded": 28,
+     "why": {}
+    },
+    "experienced": {
+     "success": 100,
+     "minutes": 5.1,
+     "maxUnguarded": 21,
+     "why": {}
+    },
+    "upgraded": {
+     "success": 100,
+     "minutes": 4.4,
+     "maxUnguarded": 23,
+     "why": {}
+    },
+    "noRare": {
+     "success": 100,
+     "minutes": 4.6,
+     "maxUnguarded": 23,
+     "why": {}
+    },
+    "imperfect": {
+     "success": 100,
+     "minutes": 5.2,
+     "maxUnguarded": 21,
+     "why": {}
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 4.4,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 100,
+     "minutes": 6.4,
+     "maxUnguarded": 21,
+     "why": {}
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 4.8,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "swift": {
+     "success": 100,
+     "minutes": 4.4,
+     "maxUnguarded": 0,
+     "why": {}
+    }
+   },
+   "tactic": {
+    "newly60": {
+     "success": 0,
+     "minutes": 1.7,
+     "maxUnguarded": 38,
+     "why": {
+      "Prismfall landed unanswered.": 8
+     }
+    },
+    "experienced": {
+     "success": 0,
+     "minutes": 2.7,
+     "maxUnguarded": 29,
+     "why": {
+      "Prismfall landed unanswered.": 8
+     }
+    },
+    "upgraded": {
+     "success": 0,
+     "minutes": 2.5,
+     "maxUnguarded": 33,
+     "why": {
+      "Prismfall landed unanswered.": 8
+     }
+    },
+    "noRare": {
+     "success": 0,
+     "minutes": 2.6,
+     "maxUnguarded": 31,
+     "why": {
+      "Prismfall landed unanswered.": 8
+     }
+    },
+    "imperfect": {
+     "success": 0,
+     "minutes": 1.3,
+     "maxUnguarded": 21,
+     "why": {
+      "Prismfall landed unanswered.": 8
+     }
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 1.1,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 0,
+     "minutes": 1.2,
+     "maxUnguarded": 21,
+     "why": {
+      "Prismfall landed unanswered.": 8
+     }
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 1.1,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "swift": {
+     "success": 0,
+     "minutes": 1.3,
+     "maxUnguarded": 29,
+     "why": {
+      "Prismfall landed unanswered.": 8
+     }
+    }
+   }
+  },
+  "v_elderroot": {
+   "duo": {
+    "newly60": {
+     "success": 0,
+     "minutes": 1.9,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "experienced": {
+     "success": 0,
+     "minutes": 3.2,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "upgraded": {
+     "success": 0,
+     "minutes": 3.6,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "duo": {
+     "success": 0,
+     "minutes": 3.2,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 7.9,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 7.9,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "guardDuo": {
+     "success": 100,
+     "minutes": 7.9,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "guardDuo2": {
+     "success": 100,
+     "minutes": 8,
+     "maxUnguarded": 0,
+     "why": {}
+    }
+   },
+   "endure": {
+    "newly60": {
+     "success": 13,
+     "minutes": 4.6,
+     "maxUnguarded": 45,
+     "why": {
+      "The party was defeated, which ends the attempt.": 7
+     }
+    },
+    "experienced": {
+     "success": 100,
+     "minutes": 7.8,
+     "maxUnguarded": 36,
+     "why": {}
+    },
+    "upgraded": {
+     "success": 100,
+     "minutes": 6.9,
+     "maxUnguarded": 41,
+     "why": {}
+    },
+    "noRare": {
+     "success": 100,
+     "minutes": 7,
+     "maxUnguarded": 39,
+     "why": {}
+    },
+    "imperfect": {
+     "success": 100,
+     "minutes": 7.8,
+     "maxUnguarded": 35,
+     "why": {}
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 7.7,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 0,
+     "minutes": 3.5,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 7.9,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "swift": {
+     "success": 100,
+     "minutes": 5.7,
+     "maxUnguarded": 28,
+     "why": {}
+    }
+   },
+   "tactic": {
+    "newly60": {
+     "success": 0,
+     "minutes": 1.6,
+     "maxUnguarded": 47,
+     "why": {
+      "Crown of Thorns landed unanswered.": 8
+     }
+    },
+    "experienced": {
+     "success": 0,
+     "minutes": 1.3,
+     "maxUnguarded": 34,
+     "why": {
+      "Crown of Thorns landed unanswered.": 7,
+      "A barrier was broken without a special move.": 1
+     }
+    },
+    "upgraded": {
+     "success": 75,
+     "minutes": 1.2,
+     "maxUnguarded": 35,
+     "why": {
+      "A barrier was broken without a special move.": 2
+     }
+    },
+    "noRare": {
+     "success": 50,
+     "minutes": 1.2,
+     "maxUnguarded": 35,
+     "why": {
+      "A barrier was broken without a special move.": 3,
+      "Crown of Thorns landed unanswered.": 1
+     }
+    },
+    "imperfect": {
+     "success": 13,
+     "minutes": 1.2,
+     "maxUnguarded": 30,
+     "why": {
+      "Crown of Thorns landed unanswered.": 7
+     }
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 1.5,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 0,
+     "minutes": 1.9,
+     "maxUnguarded": 36,
+     "why": {
+      "Crown of Thorns landed unanswered.": 8
+     }
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 1.4,
+     "maxUnguarded": 31,
+     "why": {}
+    },
+    "swift": {
+     "success": 25,
+     "minutes": 1.2,
+     "maxUnguarded": 30,
+     "why": {
+      "Crown of Thorns landed unanswered.": 6
+     }
+    }
+   }
+  },
+  "o_forge": {
+   "duo": {
+    "newly60": {
+     "success": 100,
+     "minutes": 8.6,
+     "maxUnguarded": 39,
+     "why": {}
+    },
+    "experienced": {
+     "success": 100,
+     "minutes": 7.9,
+     "maxUnguarded": 30,
+     "why": {}
+    },
+    "upgraded": {
+     "success": 100,
+     "minutes": 6.9,
+     "maxUnguarded": 35,
+     "why": {}
+    },
+    "duo": {
+     "success": 100,
+     "minutes": 7.9,
+     "maxUnguarded": 30,
+     "why": {}
+    },
+    "defensive": {
+     "success": 0,
+     "minutes": 2.9,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "oneGuard": {
+     "success": 0,
+     "minutes": 4.2,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "guardDuo": {
+     "success": 0,
+     "minutes": 4.2,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "guardDuo2": {
+     "success": 100,
+     "minutes": 9.1,
+     "maxUnguarded": 0,
+     "why": {}
+    }
+   },
+   "endure": {
+    "newly60": {
+     "success": 63,
+     "minutes": 6.3,
+     "maxUnguarded": 52,
+     "why": {
+      "The party was defeated, which ends the attempt.": 3
+     }
+    },
+    "experienced": {
+     "success": 100,
+     "minutes": 7.8,
+     "maxUnguarded": 30,
+     "why": {}
+    },
+    "upgraded": {
+     "success": 100,
+     "minutes": 6.8,
+     "maxUnguarded": 34,
+     "why": {}
+    },
+    "noRare": {
+     "success": 100,
+     "minutes": 7.2,
+     "maxUnguarded": 31,
+     "why": {}
+    },
+    "imperfect": {
+     "success": 100,
+     "minutes": 8,
+     "maxUnguarded": 30,
+     "why": {}
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 8.9,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 25,
+     "minutes": 6.9,
+     "maxUnguarded": 41,
+     "why": {
+      "The party was defeated, which ends the attempt.": 6
+     }
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 8.6,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "swift": {
+     "success": 100,
+     "minutes": 8.2,
+     "maxUnguarded": 48,
+     "why": {}
+    }
+   },
+   "tactic": {
+    "newly60": {
+     "success": 0,
+     "minutes": 2.3,
+     "maxUnguarded": 55,
+     "why": {
+      "Heart of the Forge landed unanswered.": 8
+     }
+    },
+    "experienced": {
+     "success": 13,
+     "minutes": 2.3,
+     "maxUnguarded": 40,
+     "why": {
+      "Heart of the Forge landed unanswered.": 7
+     }
+    },
+    "upgraded": {
+     "success": 13,
+     "minutes": 2,
+     "maxUnguarded": 43,
+     "why": {
+      "Heart of the Forge landed unanswered.": 7
+     }
+    },
+    "noRare": {
+     "success": 13,
+     "minutes": 2.1,
+     "maxUnguarded": 43,
+     "why": {
+      "Heart of the Forge landed unanswered.": 7
+     }
+    },
+    "imperfect": {
+     "success": 13,
+     "minutes": 2.2,
+     "maxUnguarded": 37,
+     "why": {
+      "Heart of the Forge landed unanswered.": 7
+     }
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 2.1,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 0,
+     "minutes": 2.7,
+     "maxUnguarded": 41,
+     "why": {
+      "Heart of the Forge landed unanswered.": 8
+     }
+    },
+    "oneGuard": {
+     "success": 88,
+     "minutes": 2.5,
+     "maxUnguarded": 27,
+     "why": {
+      "Heart of the Forge landed unanswered.": 1
+     }
+    },
+    "swift": {
+     "success": 13,
+     "minutes": 1.9,
+     "maxUnguarded": 62,
+     "why": {
+      "Heart of the Forge landed unanswered.": 7
+     }
+    }
+   }
+  },
+  "c_threshold": {
+   "duo": {
+    "newly60": {
+     "success": 0,
+     "minutes": 2.6,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "experienced": {
+     "success": 100,
+     "minutes": 6.9,
+     "maxUnguarded": 29,
+     "why": {}
+    },
+    "upgraded": {
+     "success": 100,
+     "minutes": 5.9,
+     "maxUnguarded": 33,
+     "why": {}
+    },
+    "duo": {
+     "success": 100,
+     "minutes": 6.9,
+     "maxUnguarded": 29,
+     "why": {}
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 7.5,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 7.4,
+     "maxUnguarded": 26,
+     "why": {}
+    },
+    "guardDuo": {
+     "success": 100,
+     "minutes": 7.4,
+     "maxUnguarded": 26,
+     "why": {}
+    },
+    "guardDuo2": {
+     "success": 100,
+     "minutes": 6.9,
+     "maxUnguarded": 0,
+     "why": {}
+    }
+   },
+   "endure": {
+    "newly60": {
+     "success": 50,
+     "minutes": 6.2,
+     "maxUnguarded": 37,
+     "why": {
+      "The party was defeated, which ends the attempt.": 4
+     }
+    },
+    "experienced": {
+     "success": 100,
+     "minutes": 7.1,
+     "maxUnguarded": 34,
+     "why": {}
+    },
+    "upgraded": {
+     "success": 100,
+     "minutes": 6.2,
+     "maxUnguarded": 32,
+     "why": {}
+    },
+    "noRare": {
+     "success": 100,
+     "minutes": 6.5,
+     "maxUnguarded": 31,
+     "why": {}
+    },
+    "imperfect": {
+     "success": 100,
+     "minutes": 7.4,
+     "maxUnguarded": 35,
+     "why": {}
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 7.3,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 0,
+     "minutes": 4,
+     "maxUnguarded": 0,
+     "why": {
+      "The party was defeated, which ends the attempt.": 8
+     }
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 7.4,
+     "maxUnguarded": 26,
+     "why": {}
+    },
+    "swift": {
+     "success": 100,
+     "minutes": 6.5,
+     "maxUnguarded": 33,
+     "why": {}
+    }
+   },
+   "tactic": {
+    "newly60": {
+     "success": 0,
+     "minutes": 2.2,
+     "maxUnguarded": 53,
+     "why": {
+      "Keeper’s Dawn landed unanswered.": 8
+     }
+    },
+    "experienced": {
+     "success": 0,
+     "minutes": 2.4,
+     "maxUnguarded": 39,
+     "why": {
+      "Keeper’s Dawn landed unanswered.": 8
+     }
+    },
+    "upgraded": {
+     "success": 0,
+     "minutes": 2.1,
+     "maxUnguarded": 45,
+     "why": {
+      "Keeper’s Dawn landed unanswered.": 8
+     }
+    },
+    "noRare": {
+     "success": 0,
+     "minutes": 2.1,
+     "maxUnguarded": 43,
+     "why": {
+      "Keeper’s Dawn landed unanswered.": 8
+     }
+    },
+    "imperfect": {
+     "success": 0,
+     "minutes": 2.4,
+     "maxUnguarded": 38,
+     "why": {
+      "Keeper’s Dawn landed unanswered.": 8
+     }
+    },
+    "defensive": {
+     "success": 100,
+     "minutes": 1.8,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "basic": {
+     "success": 0,
+     "minutes": 2.1,
+     "maxUnguarded": 38,
+     "why": {
+      "Keeper’s Dawn landed unanswered.": 8
+     }
+    },
+    "oneGuard": {
+     "success": 100,
+     "minutes": 1.9,
+     "maxUnguarded": 0,
+     "why": {}
+    },
+    "swift": {
+     "success": 0,
+     "minutes": 2.2,
+     "maxUnguarded": 44,
+     "why": {
+      "Keeper’s Dawn landed unanswered.": 8
+     }
+    }
+   }
+  }
+ },
+ "ascended": {
+  "heartwood": {
+   "newly60": {
+    "win": 100,
+    "turns": 8,
+    "hpLeft": 58,
+    "maxCharged": 52,
+    "maxUnguarded": 52,
+    "minutes": 1.13
+   },
+   "experienced": {
+    "win": 100,
+    "turns": 7.5,
+    "hpLeft": 70,
+    "maxCharged": 40,
+    "maxUnguarded": 40,
+    "minutes": 1.1
+   },
+   "upgraded": {
+    "win": 100,
+    "turns": 5.6,
+    "hpLeft": 74,
+    "maxCharged": 46,
+    "maxUnguarded": 46,
+    "minutes": 0.96
+   },
+   "noRare": {
+    "win": 100,
+    "turns": 6,
+    "hpLeft": 76,
+    "maxCharged": 43,
+    "maxUnguarded": 43,
+    "minutes": 0.98
+   },
+   "imperfect": {
+    "win": 100,
+    "turns": 7.3,
+    "hpLeft": 72,
+    "maxCharged": 40,
+    "maxUnguarded": 40,
+    "minutes": 1.08
+   },
+   "duo": {
+    "win": 100,
+    "turns": 7.5,
+    "hpLeft": 57,
+    "maxCharged": 40,
+    "maxUnguarded": 40,
+    "minutes": 1.1
+   },
+   "defensive": {
+    "win": 100,
+    "turns": 6,
+    "hpLeft": 97,
+    "maxCharged": 11,
+    "maxUnguarded": 0,
+    "minutes": 0.98
+   },
+   "basic": {
+    "win": 100,
+    "turns": 9,
+    "hpLeft": 53,
+    "maxCharged": 40,
+    "maxUnguarded": 40,
+    "minutes": 1.21
+   },
+   "oneGuard": {
+    "win": 100,
+    "turns": 7.4,
+    "hpLeft": 98,
+    "maxCharged": 11,
+    "maxUnguarded": 0,
+    "minutes": 1.09
+   },
+   "guardDuo": {
+    "win": 100,
+    "turns": 7.4,
+    "hpLeft": 97,
+    "maxCharged": 11,
+    "maxUnguarded": 0,
+    "minutes": 1.09
+   },
+   "guardDuo2": {
+    "win": 100,
+    "turns": 7.6,
+    "hpLeft": 83,
+    "maxCharged": 6,
+    "maxUnguarded": 0,
+    "minutes": 1.11
+   },
+   "swift": {
+    "win": 100,
+    "turns": 4.9,
+    "hpLeft": 80,
+    "maxCharged": 44,
+    "maxUnguarded": 44,
+    "minutes": 0.9
+   }
+  },
+  "v_elderroot": {
+   "newly60": {
+    "win": 100,
+    "turns": 13.4,
+    "hpLeft": 30,
+    "maxCharged": 66,
+    "maxUnguarded": 66,
+    "minutes": 1.54
+   },
+   "experienced": {
+    "win": 100,
+    "turns": 13,
+    "hpLeft": 42,
+    "maxCharged": 48,
+    "maxUnguarded": 48,
+    "minutes": 1.51
+   },
+   "upgraded": {
+    "win": 100,
+    "turns": 10,
+    "hpLeft": 53,
+    "maxCharged": 56,
+    "maxUnguarded": 56,
+    "minutes": 1.28
+   },
+   "noRare": {
+    "win": 100,
+    "turns": 11,
+    "hpLeft": 59,
+    "maxCharged": 50,
+    "maxUnguarded": 50,
+    "minutes": 1.36
+   },
+   "imperfect": {
+    "win": 100,
+    "turns": 13.9,
+    "hpLeft": 38,
+    "maxCharged": 50,
+    "maxUnguarded": 50,
+    "minutes": 1.57
+   },
+   "duo": {
+    "win": 100,
+    "turns": 13,
+    "hpLeft": 17,
+    "maxCharged": 48,
+    "maxUnguarded": 48,
+    "minutes": 1.51
+   },
+   "defensive": {
+    "win": 100,
+    "turns": 11,
+    "hpLeft": 100,
+    "maxCharged": 13,
+    "maxUnguarded": 0,
+    "minutes": 1.36
+   },
+   "basic": {
+    "win": 100,
+    "turns": 17,
+    "hpLeft": 18,
+    "maxCharged": 50,
+    "maxUnguarded": 50,
+    "minutes": 1.81
+   },
+   "oneGuard": {
+    "win": 100,
+    "turns": 10.8,
+    "hpLeft": 100,
+    "maxCharged": 13,
+    "maxUnguarded": 0,
+    "minutes": 1.34
+   },
+   "guardDuo": {
+    "win": 100,
+    "turns": 10.8,
+    "hpLeft": 100,
+    "maxCharged": 13,
+    "maxUnguarded": 0,
+    "minutes": 1.34
+   },
+   "guardDuo2": {
+    "win": 100,
+    "turns": 11,
+    "hpLeft": 81,
+    "maxCharged": 7,
+    "maxUnguarded": 0,
+    "minutes": 1.36
+   },
+   "swift": {
+    "win": 100,
+    "turns": 5,
+    "hpLeft": 85,
+    "maxCharged": 26,
+    "maxUnguarded": 26,
+    "minutes": 0.91
+   }
+  },
+  "o_forge": {
+   "newly60": {
+    "win": 100,
+    "turns": 14.9,
+    "hpLeft": 43,
+    "maxCharged": 55,
+    "maxUnguarded": 55,
+    "minutes": 1.65
+   },
+   "experienced": {
+    "win": 100,
+    "turns": 13.5,
+    "hpLeft": 57,
+    "maxCharged": 42,
+    "maxUnguarded": 42,
+    "minutes": 1.55
+   },
+   "upgraded": {
+    "win": 100,
+    "turns": 11.1,
+    "hpLeft": 59,
+    "maxCharged": 48,
+    "maxUnguarded": 48,
+    "minutes": 1.37
+   },
+   "noRare": {
+    "win": 100,
+    "turns": 11.9,
+    "hpLeft": 59,
+    "maxCharged": 45,
+    "maxUnguarded": 45,
+    "minutes": 1.42
+   },
+   "imperfect": {
+    "win": 100,
+    "turns": 14.1,
+    "hpLeft": 52,
+    "maxCharged": 41,
+    "maxUnguarded": 41,
+    "minutes": 1.59
+   },
+   "duo": {
+    "win": 100,
+    "turns": 13.5,
+    "hpLeft": 39,
+    "maxCharged": 42,
+    "maxUnguarded": 42,
+    "minutes": 1.55
+   },
+   "defensive": {
+    "win": 100,
+    "turns": 12.8,
+    "hpLeft": 99,
+    "maxCharged": 8,
+    "maxUnguarded": 0,
+    "minutes": 1.49
+   },
+   "basic": {
+    "win": 100,
+    "turns": 20.3,
+    "hpLeft": 31,
+    "maxCharged": 41,
+    "maxUnguarded": 41,
+    "minutes": 2.05
+   },
+   "oneGuard": {
+    "win": 100,
+    "turns": 14.6,
+    "hpLeft": 98,
+    "maxCharged": 8,
+    "maxUnguarded": 0,
+    "minutes": 1.63
+   },
+   "guardDuo": {
+    "win": 100,
+    "turns": 14.6,
+    "hpLeft": 97,
+    "maxCharged": 8,
+    "maxUnguarded": 0,
+    "minutes": 1.63
+   },
+   "guardDuo2": {
+    "win": 100,
+    "turns": 15.5,
+    "hpLeft": 88,
+    "maxCharged": 4,
+    "maxUnguarded": 0,
+    "minutes": 1.7
+   },
+   "swift": {
+    "win": 100,
+    "turns": 14.6,
+    "hpLeft": 51,
+    "maxCharged": 52,
+    "maxUnguarded": 52,
+    "minutes": 1.63
+   }
+  },
+  "c_threshold": {
+   "newly60": {
+    "win": 100,
+    "turns": 16.8,
+    "hpLeft": 28,
+    "maxCharged": 68,
+    "maxUnguarded": 68,
+    "minutes": 1.79
+   },
+   "experienced": {
+    "win": 100,
+    "turns": 14.4,
+    "hpLeft": 51,
+    "maxCharged": 40,
+    "maxUnguarded": 40,
+    "minutes": 1.61
+   },
+   "upgraded": {
+    "win": 100,
+    "turns": 12.4,
+    "hpLeft": 52,
+    "maxCharged": 46,
+    "maxUnguarded": 46,
+    "minutes": 1.46
+   },
+   "noRare": {
+    "win": 100,
+    "turns": 12.8,
+    "hpLeft": 52,
+    "maxCharged": 43,
+    "maxUnguarded": 43,
+    "minutes": 1.49
+   },
+   "imperfect": {
+    "win": 100,
+    "turns": 15.1,
+    "hpLeft": 42,
+    "maxCharged": 40,
+    "maxUnguarded": 40,
+    "minutes": 1.67
+   },
+   "duo": {
+    "win": 100,
+    "turns": 14.4,
+    "hpLeft": 30,
+    "maxCharged": 40,
+    "maxUnguarded": 40,
+    "minutes": 1.61
+   },
+   "defensive": {
+    "win": 100,
+    "turns": 15.3,
+    "hpLeft": 96,
+    "maxCharged": 11,
+    "maxUnguarded": 0,
+    "minutes": 1.68
+   },
+   "basic": {
+    "win": 13,
+    "turns": 19.1,
+    "hpLeft": 0,
+    "maxCharged": 54,
+    "maxUnguarded": 54,
+    "minutes": 1.97
+   },
+   "oneGuard": {
+    "win": 100,
+    "turns": 18.3,
+    "hpLeft": 94,
+    "maxCharged": 11,
+    "maxUnguarded": 0,
+    "minutes": 1.9
+   },
+   "guardDuo": {
+    "win": 100,
+    "turns": 18.3,
+    "hpLeft": 92,
+    "maxCharged": 11,
+    "maxUnguarded": 0,
+    "minutes": 1.9
+   },
+   "guardDuo2": {
+    "win": 100,
+    "turns": 16.8,
+    "hpLeft": 69,
+    "maxCharged": 7,
+    "maxUnguarded": 0,
+    "minutes": 1.79
+   },
+   "swift": {
+    "win": 100,
+    "turns": 11.4,
+    "hpLeft": 65,
+    "maxCharged": 43,
+    "maxUnguarded": 43,
+    "minutes": 1.39
+   }
+  }
+ },
+ "waywarden": {
+  "newly60": {
+   "success": 100,
+   "turns": 3.3,
+   "why": {}
+  },
+  "experienced": {
+   "success": 100,
+   "turns": 3.3,
+   "why": {}
+  },
+  "upgraded": {
+   "success": 100,
+   "turns": 2,
+   "why": {}
+  },
+  "defensive": {
+   "success": 100,
+   "turns": 2,
+   "why": {}
+  },
+  "swift": {
+   "success": 100,
+   "turns": 2,
+   "why": {}
+  }
+ },
+ "economy": {
+  "elite:duo:heartwood": {
+   "firstXpPerMinute": 840,
+   "repeatXpPerMinute": 620,
+   "minutes": 4.8,
+   "failures": "0/4"
+  },
+  "elite:endure:heartwood": {
+   "firstXpPerMinute": 840,
+   "repeatXpPerMinute": 620,
+   "minutes": 4.8,
+   "failures": "0/4"
+  },
+  "elite:tactic:heartwood": {
+   "firstXpPerMinute": 530,
+   "repeatXpPerMinute": 398,
+   "minutes": 1.1,
+   "failures": "0/4"
+  },
+  "elite:duo:v_elderroot": {
+   "firstXpPerMinute": 449,
+   "repeatXpPerMinute": 332,
+   "minutes": 7.9,
+   "failures": "0/4"
+  },
+  "elite:endure:v_elderroot": {
+   "firstXpPerMinute": 453,
+   "repeatXpPerMinute": 326,
+   "minutes": 7.9,
+   "failures": "0/4"
+  },
+  "elite:tactic:v_elderroot": {
+   "firstXpPerMinute": 393,
+   "repeatXpPerMinute": 281,
+   "minutes": 1.5,
+   "failures": "0/4"
+  },
+  "elite:duo:o_forge": {
+   "firstXpPerMinute": 314,
+   "repeatXpPerMinute": 273,
+   "minutes": 4,
+   "failures": "4/4"
+  },
+  "elite:endure:o_forge": {
+   "firstXpPerMinute": 410,
+   "repeatXpPerMinute": 309,
+   "minutes": 8.5,
+   "failures": "0/4"
+  },
+  "elite:tactic:o_forge": {
+   "firstXpPerMinute": 235,
+   "repeatXpPerMinute": 162,
+   "minutes": 2.5,
+   "failures": "1/4"
+  },
+  "elite:duo:c_threshold": {
+   "firstXpPerMinute": 515,
+   "repeatXpPerMinute": 392,
+   "minutes": 7.3,
+   "failures": "0/4"
+  },
+  "elite:endure:c_threshold": {
+   "firstXpPerMinute": 517,
+   "repeatXpPerMinute": 364,
+   "minutes": 7.4,
+   "failures": "0/4"
+  },
+  "elite:tactic:c_threshold": {
+   "firstXpPerMinute": 241,
+   "repeatXpPerMinute": 231,
+   "minutes": 1.9,
+   "failures": "0/4"
+  },
+  "ascended:heartwood": {
+   "firstXpPerMinute": 465,
+   "repeatXpPerMinute": 447,
+   "minutes": 1.3,
+   "failures": "0/4"
+  },
+  "ascended:v_elderroot": {
+   "firstXpPerMinute": 374,
+   "repeatXpPerMinute": 380,
+   "minutes": 1.5,
+   "failures": "0/4"
+  },
+  "ascended:o_forge": {
+   "firstXpPerMinute": 300,
+   "repeatXpPerMinute": 330,
+   "minutes": 1.8,
+   "failures": "0/4"
+  },
+  "ascended:c_threshold": {
+   "firstXpPerMinute": 278,
+   "repeatXpPerMinute": 285,
+   "minutes": 2,
+   "failures": "0/4"
+  },
+  "starlight": {
+   "shop": 3260,
+   "before21c": 1200,
+   "added21c": 460,
+   "total": 1660,
+   "shareOfShop": 51
+  }
+ },
+ "tactical": {
+  "forgottenroad": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 100,
+    "turns": 3.3,
+    "holds": 0,
+    "why": {}
+   },
+   "swift": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   }
+  },
+  "gatheringhall": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "reliquary": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "swift": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   }
+  },
+  "drownedsteps": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "coldkiln": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "swift": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   }
+  },
+  "hollowveil": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "lanternorchard": {
+   "guard": {
+    "success": 100,
+    "turns": 2.4,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "windstair": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "resonancescar": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "heartwood": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "v_mossgate": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "swift": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   }
+  },
+  "v_aqueduct": {
+   "guard": {
+    "success": 100,
+    "turns": 2,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 21,
+    "holds": 19,
+    "why": {
+     "Floodgate landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 1,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 8
+    }
+   }
+  },
+  "v_spore": {
+   "guard": {
+    "success": 100,
+    "turns": 6.8,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 100,
+    "turns": 3.1,
+    "holds": 0,
+    "why": {}
+   },
+   "swift": {
+    "success": 0,
+    "turns": 5,
+    "holds": 1,
+    "why": {
+     "Spore Bloom landed unanswered.": 8
+    }
+   }
+  },
+  "v_archive": {
+   "guard": {
+    "success": 100,
+    "turns": 8.4,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 63,
+    "turns": 4.9,
+    "holds": 0,
+    "why": {
+     "Archive Seal landed unanswered.": 3
+    }
+   },
+   "swift": {
+    "success": 100,
+    "turns": 4,
+    "holds": 0,
+    "why": {}
+   }
+  },
+  "v_glow": {
+   "guard": {
+    "success": 100,
+    "turns": 6.8,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 100,
+    "turns": 3.5,
+    "holds": 0,
+    "why": {}
+   },
+   "swift": {
+    "success": 100,
+    "turns": 3,
+    "holds": 0,
+    "why": {}
+   }
+  },
+  "v_twinshrine": {
+   "guard": {
+    "success": 100,
+    "turns": 5,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 4,
+    "holds": 1,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2,
+     "Twin Eclipse landed unanswered.": 6
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 10.5,
+    "holds": 7.5,
+    "why": {
+     "Twin Eclipse landed unanswered.": 8
+    }
+   }
+  },
+  "v_canopy": {
+   "guard": {
+    "success": 100,
+    "turns": 9,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 26.1,
+    "holds": 22.3,
+    "why": {
+     "Gale Force landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 5.3,
+    "holds": 2.5,
+    "why": {
+     "Gale Force landed unanswered.": 8
+    }
+   }
+  },
+  "v_moonwell": {
+   "guard": {
+    "success": 100,
+    "turns": 2.1,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 10.5,
+    "holds": 7.5,
+    "why": {
+     "Tidal Hymn landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 21,
+    "holds": 19,
+    "why": {
+     "Tidal Hymn landed unanswered.": 8
+    }
+   }
+  },
+  "v_choir": {
+   "guard": {
+    "success": 100,
+    "turns": 8,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 4,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2,
+     "Resonant Collapse landed unanswered.": 6
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 16.8,
+    "holds": 12.8,
+    "why": {
+     "Resonant Collapse landed unanswered.": 7,
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 1
+    }
+   }
+  },
+  "v_elderroot": {
+   "guard": {
+    "success": 100,
+    "turns": 8,
+    "holds": 1,
+    "why": {}
+   },
+   "trio": {
+    "success": 75,
+    "turns": 5,
+    "holds": 0.8,
+    "why": {
+     "A barrier was broken without a special move.": 2
+    }
+   },
+   "swift": {
+    "success": 25,
+    "turns": 5,
+    "holds": 1,
+    "why": {
+     "Crown of Thorns landed unanswered.": 6
+    }
+   }
+  },
+  "o_cinder": {
+   "guard": {
+    "success": 100,
+    "turns": 11.3,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 63,
+    "turns": 5,
+    "holds": 0,
+    "why": {
+     "Ashfall landed unanswered.": 3
+    }
+   },
+   "swift": {
+    "success": 75,
+    "turns": 4.4,
+    "holds": 0,
+    "why": {
+     "Ashfall landed unanswered.": 2
+    }
+   }
+  },
+  "o_kilns": {
+   "guard": {
+    "success": 100,
+    "turns": 10.6,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 63,
+    "turns": 5,
+    "holds": 0,
+    "why": {
+     "Molten Glaze landed unanswered.": 3
+    }
+   },
+   "swift": {
+    "success": 63,
+    "turns": 4.5,
+    "holds": 0,
+    "why": {
+     "Molten Glaze landed unanswered.": 3
+    }
+   }
+  },
+  "o_rookery": {
+   "guard": {
+    "success": 100,
+    "turns": 8,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 63,
+    "turns": 4.9,
+    "holds": 0,
+    "why": {
+     "Cinder Dive landed unanswered.": 3
+    }
+   },
+   "swift": {
+    "success": 100,
+    "turns": 3.5,
+    "holds": 0,
+    "why": {}
+   }
+  },
+  "o_quench": {
+   "guard": {
+    "success": 100,
+    "turns": 5,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 8,
+    "holds": 1,
+    "why": {
+     "Cold Quench landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 29,
+    "holds": 24,
+    "why": {
+     "Cold Quench landed unanswered.": 8
+    }
+   }
+  },
+  "o_seams": {
+   "guard": {
+    "success": 100,
+    "turns": 8.1,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 4,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2,
+     "Blackout landed unanswered.": 6
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 4,
+    "holds": 0,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2,
+     "Blackout landed unanswered.": 6
+    }
+   }
+  },
+  "o_gallery": {
+   "guard": {
+    "success": 100,
+    "turns": 5,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 26.3,
+    "holds": 23.6,
+    "why": {
+     "Night Glass landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 7.6,
+    "holds": 4.5,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 1,
+     "Night Glass landed unanswered.": 7
+    }
+   }
+  },
+  "o_hollows": {
+   "guard": {
+    "success": 100,
+    "turns": 7.3,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 9.1,
+    "holds": 3.5,
+    "why": {
+     "Shatterlight landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 4.9,
+    "holds": 0.8,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2,
+     "Shatterlight landed unanswered.": 6
+    }
+   }
+  },
+  "o_orchard": {
+   "guard": {
+    "success": 100,
+    "turns": 15.4,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 5,
+    "holds": 0,
+    "why": {
+     "Ashbloom landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 18,
+    "holds": 12.8,
+    "why": {
+     "Ashbloom landed unanswered.": 8
+    }
+   }
+  },
+  "o_bellows": {
+   "guard": {
+    "success": 100,
+    "turns": 10.5,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 23.9,
+    "holds": 18.8,
+    "why": {
+     "Furnace Draught landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 7,
+    "holds": 2.8,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2,
+     "Furnace Draught landed unanswered.": 6
+    }
+   }
+  },
+  "o_forge": {
+   "guard": {
+    "success": 100,
+    "turns": 11.8,
+    "holds": 1.5,
+    "why": {}
+   },
+   "trio": {
+    "success": 25,
+    "turns": 15.9,
+    "holds": 2,
+    "why": {
+     "Heart of the Forge landed unanswered.": 6
+    }
+   },
+   "swift": {
+    "success": 13,
+    "turns": 10.5,
+    "holds": 0.9,
+    "why": {
+     "Heart of the Forge landed unanswered.": 7
+    }
+   }
+  },
+  "c_cloudstair": {
+   "guard": {
+    "success": 100,
+    "turns": 16.3,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 22.8,
+    "holds": 14.9,
+    "why": {
+     "Updraft landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 16.5,
+    "holds": 12.3,
+    "why": {
+     "The guardian fell before its charged move landed, so nothing was answered. A much stronger party can hold back for a turn or two (switch, or guard) until it charges.": 2,
+     "Updraft landed unanswered.": 6
+    }
+   }
+  },
+  "c_starfall": {
+   "guard": {
+    "success": 100,
+    "turns": 8,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 18.8,
+    "holds": 12.5,
+    "why": {
+     "Starfall landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 16.5,
+    "holds": 11.9,
+    "why": {
+     "Starfall landed unanswered.": 8
+    }
+   }
+  },
+  "c_orrery": {
+   "guard": {
+    "success": 100,
+    "turns": 13.1,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 13,
+    "turns": 10,
+    "holds": 0,
+    "why": {
+     "Orrery Turn landed unanswered.": 7
+    }
+   },
+   "swift": {
+    "success": 25,
+    "turns": 7.8,
+    "holds": 0,
+    "why": {
+     "Orrery Turn landed unanswered.": 6
+    }
+   }
+  },
+  "c_cistern": {
+   "guard": {
+    "success": 100,
+    "turns": 5,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 17.3,
+    "holds": 13.3,
+    "why": {
+     "Cloudburst landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 6,
+    "holds": 2,
+    "why": {
+     "Cloudburst landed unanswered.": 8
+    }
+   }
+  },
+  "c_lens": {
+   "guard": {
+    "success": 100,
+    "turns": 8.4,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 7,
+    "holds": 0,
+    "why": {
+     "Focal Ray landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 10.3,
+    "holds": 4.3,
+    "why": {
+     "Focal Ray landed unanswered.": 8
+    }
+   }
+  },
+  "c_twinhall": {
+   "guard": {
+    "success": 100,
+    "turns": 8,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 14.8,
+    "holds": 10.6,
+    "why": {
+     "Twin Dusk landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 19.1,
+    "holds": 14.9,
+    "why": {
+     "Twin Dusk landed unanswered.": 8
+    }
+   }
+  },
+  "c_chart": {
+   "guard": {
+    "success": 100,
+    "turns": 45.8,
+    "holds": 10.3,
+    "why": {}
+   },
+   "trio": {
+    "success": 13,
+    "turns": 25,
+    "holds": 5.8,
+    "why": {
+     "Hour Seal landed unanswered.": 7
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 21.3,
+    "holds": 3.9,
+    "why": {
+     "Hour Seal landed unanswered.": 8
+    }
+   }
+  },
+  "c_bellloft": {
+   "guard": {
+    "success": 100,
+    "turns": 8.3,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 20.8,
+    "holds": 13.5,
+    "why": {
+     "Bell Toll landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 8.3,
+    "holds": 2.3,
+    "why": {
+     "Bell Toll landed unanswered.": 8
+    }
+   }
+  },
+  "c_dome": {
+   "guard": {
+    "success": 100,
+    "turns": 21.1,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 15.5,
+    "holds": 8.8,
+    "why": {
+     "Umbral Hush landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 13,
+    "holds": 4.6,
+    "why": {
+     "Umbral Hush landed unanswered.": 8
+    }
+   }
+  },
+  "c_threshold": {
+   "guard": {
+    "success": 100,
+    "turns": 16.1,
+    "holds": 0,
+    "why": {}
+   },
+   "trio": {
+    "success": 0,
+    "turns": 23.9,
+    "holds": 13.6,
+    "why": {
+     "Keeper’s Dawn landed unanswered.": 8
+    }
+   },
+   "swift": {
+    "success": 0,
+    "turns": 20,
+    "holds": 10.9,
+    "why": {
+     "Keeper’s Dawn landed unanswered.": 8
+    }
+   }
+  }
+ }
+}

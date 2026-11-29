@@ -51,9 +51,11 @@ const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)
     ok(am.length === 4 && /✦11/.test(am[0]) && /Lv 60/.test(am[0]) && /to rank 12/.test(am[0]), 'the Aminas tab: level-60 Aminas by rank, level and rank shown apart (“Lv 60” and “✦11”), progress to the next rank');
     await ev(() => document.querySelector('[data-act="m21Tab"][data-tab="shop"]').click()); await sleep(400); await shot(page, 'm21-shop');
     const cats = await ev(() => [...document.querySelectorAll('[data-act="m21Cat"]')].map((b) => b.textContent.replace(/\s+/g, ' ')));
-    ok(cats.length === 4 && /Auras 0\/5/.test(cats[0]) && /Colour appearances 0\/6/.test(cats[1]) && /Island decorations 0\/6/.test(cats[2]) && /Titles 0\/4/.test(cats[3]), 'four categories with owned counts: ' + cats.join(' · '));
-    const tiles = await ev(() => [...document.querySelectorAll('.m21-item')].map((b) => ({ t: b.textContent.replace(/\s+/g, ' '), price: !!b.querySelector('.m21-price'), sw: !!b.querySelector('.m21-sw') })));
-    ok(tiles.length === 5 && tiles.every((x) => x.price && x.sw), 'each item shows a preview swatch and its Starlight price');
+    ok(cats.length === 4 && /Auras 0\/6/.test(cats[0]) && /Colour appearances 0\/6/.test(cats[1]) && /Island decorations 0\/6/.test(cats[2]) && /Titles 0\/4/.test(cats[3]), 'four categories with owned counts: ' + cats.join(' · '));
+    const tiles = await ev(() => [...document.querySelectorAll('.m21-item')].map((b) => ({ id: b.dataset.id, t: b.textContent.replace(/\s+/g, ' '), price: !!b.querySelector('.m21-price'), sw: !!b.querySelector('.m21-sw') })));
+    // Phase 21C adds a sixth aura, the Ascendant Light, earned (all four Ascended bosses) and never priced
+    const sold = tiles.filter((x) => x.id !== 'aura_ascendant'), award = tiles.find((x) => x.id === 'aura_ascendant');
+    ok(tiles.length === 6 && sold.length === 5 && sold.every((x) => x.price && x.sw) && award && award.sw && !award.price && /Ascended ×4/.test(award.t), 'each item shows a preview swatch and its Starlight price (the earned Ascendant Light shows its requirement instead)');
     // one item: preview and buying
     await ev(() => document.querySelector('[data-act="m21Item"][data-id="aura_prismatic"]').click()); await page.waitForFunction(() => { const v = document.querySelector('.m21-v'); return v && v.classList.contains('live'); }, null, { timeout: 30000 }).catch(() => {}); await sleep(1500);
     await shot(page, 'm21-item-preview');
