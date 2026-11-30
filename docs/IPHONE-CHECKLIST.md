@@ -372,6 +372,43 @@ save file**); you will import it into the app in step 4.
     Airplane Mode **before** opening it. iOS cannot open a web app whose files never arrived: note exactly what it
     shows.
 
+## 30. Detail packs, updates and moving your save (Phase 22B)
+
+**What has and has not been tested.** Automated, in Chromium on a computer: everything below except the iPhone
+itself. Not tested: any of it in Safari or on an iPhone. **This section needs the HTTPS testing address** (see
+`docs/PHASE22B.md` §15). It does not exist until the project owner approves the Vercel project. The claude.ai preview
+cannot do any of this section.
+
+1. [ ] **Install from the testing address.** Open it in Safari, landscape. The footer reads "… · test build xxxxxxxx".
+   Settings → Offline play reads **Core game ready offline**, and **Standard detail · this device · Ready offline**.
+   Note how long that took and your connection. High detail and Battery Saver detail read "Not downloaded" with sizes.
+2. [ ] **Move your save into Safari, then into the app.** Settings → Your save says the save belongs to **Safari**.
+   Tap **Moving your save** and follow it: Export save file (Save to Files), Add to Home Screen, open the app,
+   Settings → Import save file. The app shows what is in the file before anything changes; confirm. In the app,
+   Settings now says the save belongs to **the Home Screen app**.
+3. [ ] **Prepare the app.** In the app, wait for Core game ready offline and Standard detail ready (the app has its own
+   storage). Note the storage line in Settings.
+4. [ ] **Offline launch.** Close the app completely, Airplane Mode on, reopen. Title screen, Continue, the 3D island
+   with its building models.
+5. [ ] **Offline play, 20 minutes.** A dungeon battle, a building, feeding, the Starlight shop, a Survival wave, a
+   trial battle. Close and reopen (still offline): everything is there.
+6. [ ] **Battery Saver offline.** Turn on Battery Saver while offline. The island still draws its buildings (from
+   Standard detail). Turn it off.
+7. [ ] **An update arrives.** (The owner pushes a second build to the testing branch.) Online, open the app and wait.
+   Settings shows **Update downloading**, then **Update ready** with **Restart to update** and **Later**. Note how
+   long it took and how much data it used (Settings → Mobile Data, if you can see it).
+8. [ ] **Later, and the safe moments.** Tap **Later**: the game carries on, on the old build (footer). Start a dungeon
+   battle, then leave the battle screen for the island mid-dungeon (or open Settings during it if you can): Restart to update says to finish the current activity or dungeon first.
+9. [ ] **Restart to update.** From the island, Settings → **Restart to update**. The game restarts on the new build
+   (footer), your save exactly as it was. Airplane Mode on, close and reopen: the new build opens offline.
+10. [ ] **An interrupted update.** (A third build.) When "Update downloading" appears, turn on Airplane Mode. Settings
+    says the update could not be prepared; the game keeps working offline on the current build. Turn Airplane Mode
+    off: it tries again later and becomes ready.
+11. [ ] **The clock.** Settings → General → Date & Time: turn off Set Automatically, move the clock back 2 hours,
+    reopen the game. Nothing is lost; timers wait. Set the clock back to automatic.
+12. [ ] **A week later.** Without opening the app for a week, check the save is still there and offline play is still
+    ready. Note the iPhone Storage figure for the app. Export a save file at the end.
+
 ## When you have finished
 
 Use **Restore my save** in the Developer panel, then check that your own island is back. You also have the exported
