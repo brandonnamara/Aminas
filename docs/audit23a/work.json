@@ -1,0 +1,105 @@
+{
+ "note": "Chromium + SwiftShader (software WebGL), phone viewport, developer build on localhost. Counts per second over 5 s windows. Not an iPhone: absolute numbers differ on a GPU; the zeros and the differences between states are what matter.",
+ "rows": [
+  {
+   "state": "title screen",
+   "rafPerSec": 0,
+   "drawsPerSec": 0,
+   "timersPerSec": 0,
+   "intervalsPerSec": 0,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "island, idle (just arrived)",
+   "rafPerSec": 1.4,
+   "drawsPerSec": 52.8,
+   "timersPerSec": 7.2,
+   "intervalsPerSec": 4.4,
+   "savesPerSec": 0.4,
+   "saveKBPerSec": 3.79
+  },
+  {
+   "state": "island, idle after 20 s",
+   "rafPerSec": 0,
+   "drawsPerSec": 0,
+   "timersPerSec": 1.4,
+   "intervalsPerSec": 4.2,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "island, panning (camera moved back and forth)",
+   "rafPerSec": 10.8,
+   "drawsPerSec": 192.4,
+   "timersPerSec": 1,
+   "intervalsPerSec": 5.2,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "island, a sheet open (Collection)",
+   "rafPerSec": 0,
+   "drawsPerSec": 0,
+   "timersPerSec": 1,
+   "intervalsPerSec": 4,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "island, page hidden",
+   "rafPerSec": 0,
+   "drawsPerSec": 0,
+   "timersPerSec": 1,
+   "intervalsPerSec": 4,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "island, Battery Saver",
+   "rafPerSec": 1,
+   "drawsPerSec": 61,
+   "timersPerSec": 1.8,
+   "intervalsPerSec": 4.4,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "island, Reduce Motion",
+   "rafPerSec": 0,
+   "drawsPerSec": 0,
+   "timersPerSec": 1,
+   "intervalsPerSec": 3.6,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "battle, waiting for the player",
+   "rafPerSec": 10.4,
+   "drawsPerSec": 218.4,
+   "timersPerSec": 10.6,
+   "intervalsPerSec": 4,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "battle, page hidden",
+   "rafPerSec": 0,
+   "drawsPerSec": 0,
+   "timersPerSec": 0,
+   "intervalsPerSec": 0,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  },
+  {
+   "state": "battle, Battery Saver",
+   "rafPerSec": 11.2,
+   "drawsPerSec": 235.2,
+   "timersPerSec": 11.2,
+   "intervalsPerSec": 4,
+   "savesPerSec": 0,
+   "saveKBPerSec": 0
+  }
+ ],
+ "errors": []
+}

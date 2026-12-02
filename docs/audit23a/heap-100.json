@@ -1,0 +1,404 @@
+{
+ "note": "Phase 23A, tools/p23a-heap.js --rounds 12 (stopped by a workspace restart after round 10, so 100 Survival waves). Chromium + SwiftShader, phone viewport, developer build on localhost, the t21cAura save. Each round: 10 Survival waves won on the battle screen (foe left at 1 HP, finished by a real attack), back to the island, all four islands visited, the Starlight shop opened. A garbage collection was requested through DevTools before every sample (measurement only). No ElementHandles held.",
+ "samples": [
+  {
+   "heapMB": 37.15,
+   "nodes": 2541,
+   "geos": 44,
+   "tex": 2,
+   "saveKB": 9.5,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:925",
+    "missions:717"
+   ],
+   "perfEntries": 131,
+   "listeners": 51,
+   "timers": 5,
+   "snapshotMB": 51.14,
+   "detachedNodes": 2,
+   "label": "fresh page, island"
+  },
+  {
+   "heapMB": 56.8,
+   "nodes": 2732,
+   "geos": 96,
+   "tex": 4,
+   "saveKB": 9.9,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:928",
+    "missions:717"
+   ],
+   "perfEntries": 184,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 75.12,
+   "detachedNodes": 6,
+   "label": "after round 1 Survival (10 waves)"
+  },
+  {
+   "heapMB": 79.14,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 9.9,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:928",
+    "missions:717"
+   ],
+   "perfEntries": 192,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 97.21,
+   "detachedNodes": 6,
+   "label": "after round 1 islands + shop"
+  },
+  {
+   "heapMB": 72.42,
+   "nodes": 2732,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 9.9,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:928",
+    "missions:717"
+   ],
+   "perfEntries": 218,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 90.54,
+   "detachedNodes": 6,
+   "label": "after round 2 Survival (20 waves)"
+  },
+  {
+   "heapMB": 74,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 9.9,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:928",
+    "missions:717"
+   ],
+   "perfEntries": 223,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 92.58,
+   "detachedNodes": 6,
+   "label": "after round 2 islands + shop"
+  },
+  {
+   "heapMB": 83.63,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.1,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:928",
+    "missions:717"
+   ],
+   "perfEntries": 250,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 101.78,
+   "detachedNodes": 6,
+   "label": "after round 3 Survival (30 waves)"
+  },
+  {
+   "heapMB": 83.7,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.1,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:928",
+    "missions:717"
+   ],
+   "perfEntries": 256,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 101.9,
+   "detachedNodes": 6,
+   "label": "after round 3 islands + shop"
+  },
+  {
+   "heapMB": 75.87,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.2,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:927",
+    "missions:717"
+   ],
+   "perfEntries": 287,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 93.92,
+   "detachedNodes": 6,
+   "label": "after round 4 Survival (40 waves)"
+  },
+  {
+   "heapMB": 75.9,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.2,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:927",
+    "missions:717"
+   ],
+   "perfEntries": 291,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 94,
+   "detachedNodes": 6,
+   "label": "after round 4 islands + shop"
+  },
+  {
+   "heapMB": 75.09,
+   "nodes": 2732,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.3,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:942",
+    "missions:717"
+   ],
+   "perfEntries": 315,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 93.17,
+   "detachedNodes": 6,
+   "label": "after round 5 Survival (50 waves)"
+  },
+  {
+   "heapMB": 75.07,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.3,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:942",
+    "missions:717"
+   ],
+   "perfEntries": 320,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 93.14,
+   "detachedNodes": 6,
+   "label": "after round 5 islands + shop"
+  },
+  {
+   "heapMB": 83.8,
+   "nodes": 2732,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.3,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:942",
+    "missions:717"
+   ],
+   "perfEntries": 343,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 101.97,
+   "detachedNodes": 6,
+   "label": "after round 6 Survival (60 waves)"
+  },
+  {
+   "heapMB": 83.68,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.3,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:942",
+    "missions:717"
+   ],
+   "perfEntries": 351,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 101.97,
+   "detachedNodes": 6,
+   "label": "after round 6 islands + shop"
+  },
+  {
+   "heapMB": 73.94,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:942",
+    "missions:717"
+   ],
+   "perfEntries": 380,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 92.16,
+   "detachedNodes": 6,
+   "label": "after round 7 Survival (70 waves)"
+  },
+  {
+   "heapMB": 73.94,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:942",
+    "missions:717"
+   ],
+   "perfEntries": 387,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 92.09,
+   "detachedNodes": 6,
+   "label": "after round 7 islands + shop"
+  },
+  {
+   "heapMB": 80.13,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:942",
+    "missions:717"
+   ],
+   "perfEntries": 416,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 98.28,
+   "detachedNodes": 6,
+   "label": "after round 8 Survival (80 waves)"
+  },
+  {
+   "heapMB": 80.12,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:941",
+    "missions:717"
+   ],
+   "perfEntries": 421,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 98.31,
+   "detachedNodes": 6,
+   "label": "after round 8 islands + shop"
+  },
+  {
+   "heapMB": 77.97,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:941",
+    "missions:717"
+   ],
+   "perfEntries": 431,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 96.18,
+   "detachedNodes": 6,
+   "label": "after round 9 Survival (90 waves)"
+  },
+  {
+   "heapMB": 78.01,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:941",
+    "missions:717"
+   ],
+   "perfEntries": 431,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 96.21,
+   "detachedNodes": 7,
+   "label": "after round 9 islands + shop"
+  },
+  {
+   "heapMB": 84.14,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:941",
+    "missions:717"
+   ],
+   "perfEntries": 441,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 102.45,
+   "detachedNodes": 6,
+   "label": "after round 10 Survival (100 waves)"
+  },
+  {
+   "heapMB": 84.19,
+   "nodes": 2725,
+   "geos": 193,
+   "tex": 4,
+   "saveKB": 10.4,
+   "saveBig": [
+    "dungeon:2612",
+    "e21:1248",
+    "buildings:941",
+    "missions:717"
+   ],
+   "perfEntries": 441,
+   "listeners": 53,
+   "timers": 6,
+   "snapshotMB": 102.41,
+   "detachedNodes": 6,
+   "label": "after round 10 islands + shop"
+  }
+ ]
+}

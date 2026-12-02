@@ -113,7 +113,8 @@
     UI.wv = null; UI.renderWorld(true); UI.renderHud(); bindInput();
     UI.timers.tick = setInterval(UI.tick, 1000);
     if (A.Life) A.Life.start();
-    UI.timers.prod = setInterval(() => { if (UI.screen === 'island' && !UI.dragging) { W.tickProduction(st()); UI.renderObjects(); } }, 15000);
+    // Phase 23A: not while the page is hidden (production is worked out from time, so nothing is lost); one catch-up on return
+    UI.timers.prod = setInterval(() => { if (UI.screen === 'island' && !UI.dragging && !document.hidden) { W.tickProduction(st()); UI.renderObjects(); } }, 15000);
     if (s.pendingR2) R.awakenSpire(s);
     UI.afterAction();
     // a story scene that was due when the game last closed plays now (rewards were already given by the battle)
@@ -252,7 +253,7 @@
   // Leaving the page, or the window losing focus, now clears every touch in progress.
   function resetPointers() { if (!ptrs.size && !drag && !pinch) return; ptrs.clear(); drag = null; pinch = null; UI.dragging = false; const w = $('#world'); if (w) w.classList.remove('dragging'); UI.ptrResets = (UI.ptrResets || 0) + 1; }
   UI.resetPointers = resetPointers; UI.pointerState = () => ({ pointers: ptrs.size, drag: !!drag, pinch: !!pinch });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) resetPointers(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) resetPointers(); else if (UI.screen === 'island' && !UI.dragging && st()) { W.tickProduction(st()); UI.renderObjects(); } });
   root.addEventListener('pagehide', resetPointers); root.addEventListener('blur', resetPointers);
 
   function tap(target, px, py) {

@@ -224,6 +224,7 @@
   UI.selBind = () => { bindSel($('#comp')); if (!UI.timers.sel) { UI.selLast = Date.now(); UI.timers.sel = setInterval(UI.selTick, 500); } };
   UI.selTick = function () {
     if (UI.screen !== 'island' || !$('#comp')) return;
+    if (document.hidden) { UI.selLast = Date.now(); return; }   // Phase 23A: the carousel waits while the page is hidden
     const now = Date.now();
     if (!UI.selLast || UI.selPaused()) { UI.selLast = now; return; }
     if (now - (UI.selLast || 0) >= UI.SEL_MS) { UI.selLast = now; UI.selStep(1); }

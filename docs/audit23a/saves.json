@@ -1,0 +1,138 @@
+{
+ "note": "Chromium, phone viewport, developer build, the t21cAura save (a finished campaign with endgame records). Writes counted per localStorage key; bytes are characters written; times are this machine's.",
+ "rows": [
+  {
+   "action": "island, 20 s idle",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 18.9,
+   "storageMs": 0.2,
+   "stringifyMs": 0.7,
+   "saveKB": 9.5
+  },
+  {
+   "action": "island to island (Verdant)",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 18.9,
+   "storageMs": 0,
+   "stringifyMs": 0.2,
+   "saveKB": 9.5
+  },
+  {
+   "action": "dungeon: start a run and enter its first battle",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 19.1,
+   "storageMs": 0.1,
+   "stringifyMs": 0.3,
+   "saveKB": 9.6
+  },
+  {
+   "action": "a battle turn (one attack)",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 19.3,
+   "storageMs": 0,
+   "stringifyMs": 0,
+   "saveKB": 9.7
+  },
+  {
+   "action": "battle won (rewards)",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 19.3,
+   "storageMs": 0,
+   "stringifyMs": 0.1,
+   "saveKB": 9.7
+  },
+  {
+   "action": "the dungeon's last battle won (dungeon complete)",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 19.4,
+   "storageMs": 0.2,
+   "stringifyMs": 0.2,
+   "saveKB": 9.7
+  },
+  {
+   "action": "placing a building",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 19.7,
+   "storageMs": 0.2,
+   "stringifyMs": 0.3,
+   "saveKB": 10
+  },
+  {
+   "action": "buying a cosmetic (Starlight)",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 20.1,
+   "storageMs": 0.1,
+   "stringifyMs": 0.1,
+   "saveKB": 10.1
+  },
+  {
+   "action": "equipping an item",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 20.2,
+   "storageMs": 0.2,
+   "stringifyMs": 0.2,
+   "saveKB": 10.1
+  },
+  {
+   "action": "a new day (daily reset)",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 1,
+    "aminas-light-shadow-save-v1": 1
+   },
+   "total": 2,
+   "kb": 20.3,
+   "storageMs": 0.1,
+   "stringifyMs": 0.1,
+   "saveKB": 10.2
+  },
+  {
+   "action": "page hidden (going to the background)",
+   "writes": {
+    "aminas-light-shadow-save-v1-backup": 2,
+    "aminas-light-shadow-save-v1": 2
+   },
+   "total": 4,
+   "kb": 40.7,
+   "storageMs": 0.1,
+   "stringifyMs": 0.1,
+   "saveKB": 10.2
+  }
+ ],
+ "errors": []
+}
