@@ -131,6 +131,9 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
       // finished building or a full production bubble is counted as growth)
       await T.ev(() => { const s = A.State.state, W = A.World; W.buildingsOn(s, s.currentIsland).forEach((b) => { if (b.state === 'constructing' || b.state === 'upgrading') { b.state = 'built'; b.level = Math.max(1, b.level); } }); W.tickProduction(s, A.Rules.now()); W.buildingsOn(s, s.currentIsland).forEach((b) => { if (W.stock(s, b.id)) W.collect(s, b.id); }); A.State.save(); A.UI.closeAll(); A.UI.showIsland(true); });
       await T.until(() => A.UI.screen === 'island' && A.VoxIsland && A.VoxIsland.ready(), null, 120000);
+      // Phase 23B: and the imported models of the buildings on the island have finished loading (a Farm finished just
+      // above has its model requested only now; sampled mid-load, its voxel stand-in was counted: failed regression run 1)
+      await T.until(() => { const s = A.State.state; return A.World.buildingsOn(s, s.currentIsland).every((b) => !A.Data.BUILDING_MODELS[b.type] || b.state === 'ruined' || b.state === 'stored' || ['ready', 'failed'].indexOf(A.ModelSlots.status(b.type).state) >= 0); }, null, 120000);
       const end = await T.sample('end of pass ' + n, true); S.push(end);
       ok(battles >= 36 && done.dungeon >= 1 && done.boss === 2 && done.twokeys === 2 && done.stage2 === 2 && done.asc === 4 && done.cos === 3 && (n > 1 || done.build === 2), 'pass ' + n + ': 36 battles and the rest played: ' + JSON.stringify(Object.assign({ battles }, done)));
       return end;
