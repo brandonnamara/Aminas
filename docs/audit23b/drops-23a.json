@@ -1,0 +1,8 @@
+{"note":"Before (Phase 23A, build f1b86b64918d), live https://aminas-testing.vercel.app in real Chrome 158 (ChromeOS, Intel UHD Graphics CML GT2, 1536x730 at DPR 1.25), High. Measured with docs/audit23b/drops-helper.js. ms: window length; fps, p95, worst: frame intervals; over50: frames over 50 ms; longFrames/longMs: Long Animation Frames (main thread > 50 ms) and their total; top: duration/blocking and the heaviest scripts. NOT an iPhone.",
+"modelLoad":{"ms":2566,"fps":39.4,"p95":33.3,"worst":432.9,"over50":3,"longFrames":4,"longMs":899,"files":"hatchery.glb farm.glb hab_fire.glb","top":["410/16 35:loop@runtime.js 26:loop@island3d.js","259/157 138:loop@island3d.js 59:three.module (GLTF parse) 44:three.module","179/129 103:three.module (GLTF parse) 61:loop@island3d.js"]},
+"battleEnter":{"ms":2334,"fps":48.4,"p95":16.7,"worst":399.6,"over50":2,"longFrames":2,"longMs":485,"top":["405/350 100:loop@runtime.js 19:ui2.js enc-go.onclick","80/29 37:loop@runtime.js"]},
+"battleLeave":{"ms":1859,"fps":49.2,"p95":33.3,"worst":183.2,"over50":1,"longFrames":1,"longMs":181,"top":["181/125 160:setTimeout (island rebuild) 9:loop@island3d.js"]},
+"buildCatalogue":{"ms":855,"fps":47.1,"p95":50,"worst":133.2,"over50":1,"longFrames":1,"longMs":132,"cards":9,"top":["132/82 78:setTimeout 53:ui-world.js rAF"]},
+"buildSelectFarm":{"ms":914,"fps":33.8,"p95":83.4,"worst":149.8,"over50":3,"longFrames":2,"longMs":220,"top":["134/84 130:setTimeout","86/32 82:loop@island3d.js"]},
+"buildDrag60":{"ms":1985,"fps":44.1,"p95":49.9,"worst":66.7,"over50":1,"longFrames":1,"longMs":56,"top":["56/0 32:loop@island3d.js"]},
+"pan5s":{"ms":5615,"fps":35.1,"p95":50,"worst":66.6,"over50":4,"longFrames":0,"longMs":0}}

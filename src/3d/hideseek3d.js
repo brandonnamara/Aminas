@@ -25,6 +25,7 @@ import * as THREE from '../vendor/three-0.170.0/build/three.module.min.js';
 import { VoxGrid, meshGrid, hash, pick } from './voxmesh.js';
 import { PAL, TV, DV, UNIT_PX, HEIGHT_PX, LIGHT } from './voxstyle.js';
 import * as VB from './voxbuild.js';
+import * as MS from './modelslots.js'; // Phase 23B: buildings with an imported model are drawn from it here too
 import './library/vegetation.js'; import './library/terrain.js'; import './library/decor.js';
 import { buildTerrain } from './island3d.js';
 
@@ -38,8 +39,27 @@ const tier = () => (A && A.Perf && A.Perf.tier ? A.Perf.tier() : { prCap: COARSE
 const SWAY = { oak: 1, pine: 1, bush: 1 };
 
 /* ------------------------------------------------------------------ models for a descriptor (the island's own) */
+// Phase 23B: a building whose type has an imported model is drawn from that model (the file of the current quality
+// tier), exactly as the island draws it; the parts are kept as { geo, mat, local } so genuine buildings and disguises
+// still share geometry and material. preload() loads those models before the round is set up, so every copy of a
+// building in a round uses the same model; one that fails or is slow keeps its voxel model for that round.
+const glbParts = new Map();
+function glbModel(d) {
+  if (d.state === 'ruined' || d.state === 'constructing' || !MS.slotFor(d.type)) return null;
+  const st = MS.status(d.type); if (st.state !== 'ready') return null;
+  const key = [d.type, d.rot ? 1 : 0, d.w0, d.h0, st.url].join('|'); let md = glbParts.get(key);
+  if (!md) { const inst = MS.instance(d.type, d.w0, d.h0, d.rot); if (!inst) return null; inst.updateMatrixWorld(true); const parts = [];
+    inst.traverse((o) => { if (o.isMesh) parts.push({ geo: o.geometry, mat: o.material, local: o.matrixWorld.clone() }); });
+    md = { glb: true, type: d.type, file: st.url, parts, height: inst.userData.height || 2 }; glbParts.set(key, md); }
+  return md;
+}
+export function preload(map, ms) {
+  const types = [...new Set((map.items || []).filter((it) => it.k === 'b' && it.state !== 'ruined' && it.state !== 'constructing' && MS.slotFor(it.type)).map((it) => it.type))];
+  return Promise.race([Promise.all(types.map((t) => new Promise((res) => { const s0 = MS.status(t).state; if (s0 === 'ready' || s0 === 'failed') res(); else MS.request(t, () => res()); if (MS.status(t).state !== 'loading') res(); }))), new Promise((res) => setTimeout(res, ms || 8000))]);
+}
 export function modelFor(d) {
   if (!d) return null;
+  if (d.src === 'b' && glbModel(d)) return glbModel(d);
   if (d.src === 'b') return VB.hasBuilding(d.art, d.cat) ? VB.buildingModel({ type: d.type, level: d.level, state: d.state, rot: d.rot }, { w0: d.w0, h0: d.h0 }, { art: d.art, cat: d.cat }) : null;
   if (d.src === 'o') return VB.hasNature(d.type) ? VB.natureModel(d.type, d.seed, d.w, d.h) : null;
   if (d.src === 's') return VB.hasNature(d.kind) ? VB.natureModel(d.kind, d.seed) : null;
@@ -129,6 +149,9 @@ export function createView(host, map, m, opts) {
   [matSolid, matGlow, matTerrain, matSway].forEach((x) => dispose.push(x));
   const lod = !!tier().natureLod;
   const geoOf = (md) => (lod && md.lod && md.lod.geo ? md.lod.geo : md.geo), glowOf = (md) => (lod && md.lod && md.lod.geo ? md.lod.glow : md.glow);
+  // Phase 23B: what a model is drawn from: [{ geo, mat, local, glow }] (local: the part's place within an imported model)
+  const partsOf = (md, d) => (md.glb ? md.parts.map((p) => ({ geo: p.geo, mat: p.mat, local: p.local, glow: false })) : [[geoOf(md), false], [glowOf(md), true]].filter(([g]) => g).map(([geo, gl]) => ({ geo, mat: matOf(d, gl), local: null, glow: gl })));
+  const withLocal = (mx, local) => (local ? mx.clone().multiply(local) : mx);
 
   /* ---- terrain (the island's own builder) ---- */
   const terr = buildTerrain(map.cols, (map.extras || []).filter((e) => e.kind === 'jetty' || e.kind === 'skiff').map((e) => [e.x, e.z]));
@@ -159,13 +182,13 @@ export function createView(host, map, m, opts) {
   const matrixOf = (x, y, z, ry, s) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), Q.clone().setFromAxisAngle(YAX, ry || 0), new THREE.Vector3(s || 1, s || 1, s || 1));
   m.props.forEach((p) => {
     if (!p.model) return; const md = modelFor(p.model); if (!md) return; const s = p.model.s || 1;
-    [[geoOf(md), false], [glowOf(md), true]].forEach(([geo, gl]) => { if (!geo) return; const mat = matOf(p.model, gl), k = geo.uuid + mat.uuid; let b = batches.get(k); if (!b) batches.set(k, (b = { geo, mat, list: [], nature: natureFor(p.model) })); b.list.push(matrixOf(p.x, p.y, p.z, p.ry, s)); });
+    partsOf(md, p.model).forEach(({ geo, mat, local, glow }) => { const k = geo.uuid + mat.uuid; let b = batches.get(k); if (!b) batches.set(k, (b = { geo, mat, list: [], nature: natureFor(p.model), glow })); b.list.push(withLocal(matrixOf(p.x, p.y, p.z, p.ry, s), local)); });
   });
   batches.forEach((b) => {
     const im = new THREE.InstancedMesh(b.geo, b.mat, b.list.length);
     b.list.forEach((mx, i) => { im.setMatrixAt(i, mx); if (b.nature && b.mat !== matGlow) im.setColorAt(i, tintAt(mx.elements[12], mx.elements[14])); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
-    if (b.mat !== matGlow) { im.castShadow = true; im.receiveShadow = true; } im.computeBoundingSphere(); scene.add(im); dispose.push(im);
+    if (!b.glow) { im.castShadow = true; im.receiveShadow = true; } im.computeBoundingSphere(); scene.add(im); dispose.push(im);
   });
 
   /* ---- sun and shadow framing ---- */
@@ -187,7 +210,7 @@ export function createView(host, map, m, opts) {
       if (v.wisp) { v.group.remove(v.wisp); v.wisp = null; }
       if (h.key && h.model) {
         const md = modelFor(h.model);
-        [[geoOf(md), false], [glowOf(md), true]].forEach(([geo, gl]) => { if (!geo) return; const im = new THREE.InstancedMesh(geo, matOf(h.model, gl), 1); if (natureFor(h.model) && !gl) im.setColorAt(0, tintAt(h.x, h.z)); if (!gl) { im.castShadow = true; im.receiveShadow = true; } im.frustumCulled = false; v.group.add(im); v.inst.push(im); });
+        partsOf(md, h.model).forEach(({ geo, mat, local, glow: gl }) => { const im = new THREE.InstancedMesh(geo, mat, 1); im.userData.local = local; if (natureFor(h.model) && !gl) im.setColorAt(0, tintAt(h.x, h.z)); if (!gl) { im.castShadow = true; im.receiveShadow = true; } im.frustumCulled = false; v.group.add(im); v.inst.push(im); });
         v.tx = h.x; v.tz = h.z;
       } else { const w = new THREE.Group(); w.add(new THREE.Mesh(wispGeo, wispMat)); const bl = new THREE.Mesh(blobGeo, blobMat); bl.scale.setScalar(0.8); w.add(bl); w.userData.blob = bl; v.wisp = w; v.group.add(w); }
       v.key = h.key; shadowDirty = true;
@@ -281,7 +304,7 @@ export function createView(host, map, m, opts) {
       if (moving && h.key) shadowDirty = true;
       const y = groundY(h.x, h.z); v.y = v.y == null ? y : v.y + (y - v.y) * Math.min(1, dt * 10);
       if (h.found) { // the disguise pops away, the spirit rises and fades
-        if (v.pop) { v.pop += dt; const k = Math.max(0, 1 - v.pop / 0.3); v.inst.forEach((im) => { im.setMatrixAt(0, matrixOf(h.x, v.y, h.z, h.ry, (h.ys || 1) * k)); im.instanceMatrix.needsUpdate = true; });
+        if (v.pop) { v.pop += dt; const k = Math.max(0, 1 - v.pop / 0.3); v.inst.forEach((im) => { im.setMatrixAt(0, withLocal(matrixOf(h.x, v.y, h.z, h.ry, (h.ys || 1) * k), im.userData.local)); im.instanceMatrix.needsUpdate = true; });
           if (v.pop > 0.3 && !v.risen) { v.risen = true; v.inst.forEach((im) => (im.visible = false)); shadowDirty = true; const w = new THREE.Mesh(wispGeo, wispMat.clone()); v.group.add(w); v.rise = w; w.position.set(h.x, v.y + 0.2, h.z); }
           if (v.rise) { v.rise.position.y += dt * 0.9; v.rise.rotation.y += dt * 3; v.rise.material.opacity = Math.max(0, 1 - (v.pop - 0.3) / 1.6); if (v.pop > 2) { v.group.remove(v.rise); v.rise.material.dispose(); v.rise = null; } } }
         else v.group.visible = false;
@@ -304,7 +327,7 @@ export function createView(host, map, m, opts) {
       }
       v.lean += (rx - v.lean) * Math.min(1, dt * 8); v.lean2 = (v.lean2 || 0) + (rz - (v.lean2 || 0)) * Math.min(1, dt * 8); v.yo = (v.yo || 0) + (yo - (v.yo || 0)) * Math.min(1, dt * 10);
       const s = h.ys || 1, mx = new THREE.Matrix4().compose(new THREE.Vector3(h.x, v.y + v.yo, h.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(v.lean, h.ry, v.lean2, 'XYZ')), new THREE.Vector3(s, s, s));
-      v.inst.forEach((im) => { im.setMatrixAt(0, mx); im.instanceMatrix.needsUpdate = true; });
+      v.inst.forEach((im) => { im.setMatrixAt(0, withLocal(mx, im.userData.local)); im.instanceMatrix.needsUpdate = true; });
       if (go > 0.2 && opts.sound && t - (v.sndT || 0) > (look.move === 'rock' ? 0.45 : 0.32)) { v.sndT = t; opts.sound(look.move === 'rock' || look.move === 'building' ? 'hsRock' : look.move === 'wood' || look.move === 'deco' ? 'hsWood' : 'hsLeaf', h); }
     });
     // the Seeker: walks, turns smoothly, swings, celebrates, slumps after a miss, covers its eyes while counting
@@ -360,7 +383,7 @@ export function createView(host, map, m, opts) {
     const tgt = api.aim ? api.aim() : null;
     if (tgt) { const o = m.props.find((p) => p.id === tgt.id) || m.hiders.find((h) => h.id === tgt.id), sh = o.shape, r = sh.r != null ? sh.r + 0.12 : Math.max(sh.hx, sh.hz) + 0.15; aim.visible = true; aim.position.set(sh.x, groundY(sh.x, sh.z) + 0.05, sh.z); aim.scale.setScalar(r); aimMat.opacity = 0.35 + 0.2 * Math.sin(clock * 6); aimMat.color.set(A.Rules.HideSeek.attackReady(m) ? '#ffffff' : '#ff9a8a'); } else aim.visible = false;
     const me = api.mineId && m.hiders.find((h) => h.id === api.mineId && !h.found);
-    if (me) { const md = me.key ? modelFor(me.model) : null, top = !me.key ? 0.75 : (md && md.geo && md.geo.boundingBox ? md.geo.boundingBox.max.y * (me.ys || 1) : 1.5); mine.visible = true; mine.position.set(me.x, groundY(me.x, me.z) + Math.min(top, 6) + 0.3 + (calm() ? 0 : Math.sin(clock * 3) * 0.06), me.z); mine.rotation.y = calm() ? 0 : clock * 1.5; } else mine.visible = false;
+    if (me) { const md = me.key ? modelFor(me.model) : null, top = !me.key ? 0.75 : md && md.glb ? md.height * (me.ys || 1) : (md && md.geo && md.geo.boundingBox ? md.geo.boundingBox.max.y * (me.ys || 1) : 1.5); mine.visible = true; mine.position.set(me.x, groundY(me.x, me.z) + Math.min(top, 6) + 0.3 + (calm() ? 0 : Math.sin(clock * 3) * 0.06), me.z); mine.rotation.y = calm() ? 0 : clock * 1.5; } else mine.visible = false;
     if (useShadows && shadowDirty && now - lastShadow > 125) { R.shadowMap.needsUpdate = true; shadowDirty = false; lastShadow = now; }
     const s0 = performance.now(); R.render(scene, camera); api.stats.drawMs = +(performance.now() - s0).toFixed(2); api.stats.frames++;
     raf = requestAnimationFrame(render);
@@ -391,7 +414,7 @@ export function createView(host, map, m, opts) {
     renderOnce() { sync(0.016); step(0.016); api.snapFocus(); if (useShadows) R.shadowMap.needsUpdate = true; R.render(scene, camera); },
     info() { let tris = 0, calls = 0; R.info.reset && R.info.reset(); R.render(scene, camera); tris = R.info.render.triangles; calls = R.info.render.calls; return { triangles: tris, calls, geometries: R.info.memory.geometries, shadows: useShadows, lod, fps: saver() ? 20 : 30, seeker: seekerObj.userData.glb ? 'glb' : 'voxel-' + m.seeker.look, silhouette: silParts, markerOnTop: mine.material.depthTest === false }; },
     // what a disguised hider looks like next to its genuine twin: their model, material and tint (for the tests)
-    compare(hid) { const h = m.hiders.find((q) => q.id === hid); if (!h || !h.key) return null; const v = views.get(hid), src = A.Rules.HideSeek.sourceFor(m, h.key, h.x, h.z), md = modelFor(src.model), b = [...batches.values()].find((x) => x.geo === geoOf(md));
+    compare(hid) { const h = m.hiders.find((q) => q.id === hid); if (!h || !h.key) return null; const v = views.get(hid), src = A.Rules.HideSeek.sourceFor(m, h.key, h.x, h.z), md = modelFor(src.model), b = [...batches.values()].find((x) => x.geo === partsOf(md, src.model)[0].geo);
       return { sameGeometry: !!b && v.inst[0].geometry === b.geo, sameMaterial: !!b && v.inst[0].material === b.mat, tintRule: !natureFor(h.model) || (!!v.inst[0].instanceColor && Math.abs(v.inst[0].instanceColor.getX(0) - tintAt(v.tx, v.tz).r) < 1e-5 && Math.abs(v.inst[0].instanceColor.getZ(0) - tintAt(v.tx, v.tz).b) < 1e-5), extraMeshes: v.group.children.length - v.inst.length, model: h.model, look: h.look }; },
     // the drawn orientation of a disguise (its instance matrix), for checking that the camera never turns it
     disguiseMatrix(id) { const v = views.get(id); if (!v || !v.inst[0]) return null; const mx = new THREE.Matrix4(); v.inst[0].getMatrixAt(0, mx); return Array.from(mx.elements); },
@@ -412,7 +435,7 @@ export function createView(host, map, m, opts) {
     const src = m.props.find((p) => p.key === key); if (!src) return null; const md = modelFor(src.model); if (!md) return null;
     const S = 96; if (!thumbRT) thumbRT = new THREE.WebGLRenderTarget(S, S, { colorSpace: THREE.SRGBColorSpace });
     const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.hemi)); const sl = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunI); sl.position.set(-9, 22, 17); sc.add(sl);
-    const g = new THREE.Group(); if (md.geo) g.add(new THREE.Mesh(md.geo, matSolid)); if (md.glow) g.add(new THREE.Mesh(md.glow, matGlow)); g.rotation.y = src.ry; sc.add(g);
+    const g = new THREE.Group(); partsOf(md, src.model).forEach((p) => { const mm = new THREE.Mesh(p.geo, p.mat); if (p.local) mm.applyMatrix4(p.local); g.add(mm); }); g.rotation.y = src.ry; sc.add(g);
     const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()), r = Math.max(sz.x, sz.y, sz.z) * 0.62;
     const cam = new THREE.OrthographicCamera(-r, r, r, -r, -50, 50); cam.up.copy(UP); cam.position.copy(c).addScaledVector(BACK, 20); cam.lookAt(c); cam.updateProjectionMatrix();
     const prev = R.getRenderTarget(), sh = R.shadowMap.enabled; R.shadowMap.enabled = false; R.setRenderTarget(thumbRT); R.setClearColor(0x000000, 0); R.clear(); R.render(sc, cam); const px = new Uint8Array(S * S * 4); R.readRenderTargetPixels(thumbRT, 0, 0, S, S, px); R.setRenderTarget(prev); R.shadowMap.enabled = sh;

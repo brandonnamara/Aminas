@@ -36,7 +36,8 @@
     const box = $('.hsround', ov), host = $('.hs-host', ov);
     const R0 = { ov, closed: false };
     UI.HSR = R0;
-    load().then((M) => {
+    // Phase 23B: the island's imported building models are loaded first, so the round draws them as the island does
+    load().then((M) => (M.preload ? M.preload(A.VoxIsland.mapData('starter')).then(() => M) : M)).then((M) => {
       if (!ov.isConnected) return;
       const map = A.VoxIsland.mapData('starter');
       const avatar = (s.avatar && s.avatar.look) || D.AVATAR_DEFAULT || {};

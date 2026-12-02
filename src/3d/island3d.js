@@ -660,6 +660,31 @@ export function createIsland() {
     lodPairs.forEach(([full, lo, nature]) => { const on = sv || (far && nature); full.visible = !on; lo.visible = on; if (full.userData.twin) full.userData.twin.visible = !on; if (lo.userData.twin) lo.userData.twin.visible = on; }); state.shadowDirty = true;
   }
 
+  /* ---- Phase 23B: adaptive resolution while the camera moves ----
+     On a device that cannot pan at the page's frame rate at full resolution, the island is drawn at 70% of its
+     resolution (about half the pixels) while the camera moves, and at full resolution again as soon as it stops
+     (160 ms after the last move). A device that pans smoothly never leaves full resolution. The verdict comes from the
+     first 10 frames of panning at full resolution (median frame interval over 20 ms on a 60 fps page, or 1.2 frames
+     where the page gets fewer); it is measured again after the page returns from the background, when the quality
+     tier changes, and after every 15 gestures at the lower resolution, so a device that has cooled down or been
+     plugged in goes back to full resolution while moving. Battery saver (already at 1×) and 1× screens are unchanged. */
+  const mv = { last: 0, s: [], slow: false, low: false, timer: 0, switches: 0, gestures: 0, base: 0, verdicts: [] };
+  const basePr = () => Math.min(window.devicePixelRatio || 1, tier().prCap);
+  const movePr = () => Math.max(1, Math.round(basePr() * 0.7 * 100) / 100);
+  const moveResOn = () => !(A && A.Perf && A.Perf.moveRes === false);
+  function applyPr(pr) { if (R.getPixelRatio() === pr) return; R.setPixelRatio(pr); mv.switches++; occ.dirty = true; state.dirty = true; }
+  function moveFrame(now) {
+    // frames of one movement: under 250 ms apart, or (up to 3 s) while the player is still dragging or the camera is
+    // still gliding (a very slow device's frames are far apart but still one movement)
+    const gap = now - mv.last, dt = mv.last && (gap < 250 || (cameraLive() && gap < 3000)) ? gap : null; mv.last = now;
+    const b = basePr(); if (b !== mv.base) { mv.base = b; mv.s = []; mv.slow = false; }
+    if (dt != null && !mv.low) { mv.s.push(dt); if (mv.s.length >= 10) { const med = mv.s.slice().sort((x, y) => x - y)[5], lim = Math.max(20, (A && A.Perf && A.Perf.displayMs ? A.Perf.displayMs() : 1000 / 60) * 1.2); mv.slow = med > lim; mv.verdicts.push({ t: Math.round(performance.now()), medianMs: Math.round(med * 10) / 10, limitMs: Math.round(lim * 10) / 10, slow: mv.slow }); if (mv.verdicts.length > 20) mv.verdicts.shift(); mv.s = []; } }
+    if (mv.slow && !mv.low && moveResOn() && movePr() < b) { mv.low = true; mv.gestures++; applyPr(movePr()); }
+    clearTimeout(mv.timer); mv.timer = setTimeout(restPr, 160);
+  }
+  const cameraLive = () => !!(A && A.UI && (A.UI.dragging || A.UI.panning > 0));
+  function restPr() { mv.timer = 0; if (!mv.low) return; if (cameraLive()) { mv.timer = setTimeout(restPr, 160); return; } /* still moving: wait */ mv.low = false; if (mv.gestures >= 15) { mv.gestures = 0; mv.slow = false; mv.s = []; } applyPr(basePr()); kick(); }
+
   /* ---- camera: same view as the 2D layer ---- */
   function setView(cam, view) {
     state.view = { x: cam.x, y: cam.y, z: cam.z, w: view.w, h: view.h };
@@ -668,7 +693,7 @@ export function createIsland() {
     camera.position.copy(t).addScaledVector(BACK, 60); camera.lookAt(t); camera.updateProjectionMatrix();
     // parallax: the distant islands follow the camera part of the way, so they drift more slowly than the island
     if (farBase) farGroup.children.forEach((m) => { const k = m.userData.far.k; m.position.copy(m.userData.base).addScaledVector(new THREE.Vector3(t.x - farBase.x, 0, t.z - farBase.z), 1 - k); });
-    const pr = Math.min(window.devicePixelRatio || 1, tier().prCap);
+    const pr = mv.low ? movePr() : basePr(); // Phase 23B: the lower moving resolution while a slow device pans
     if (R.getPixelRatio() !== pr) R.setPixelRatio(pr);
     const sz = R.getSize(new THREE.Vector2()); if (sz.x !== view.w || sz.y !== view.h) R.setSize(view.w, view.h, true);
     applyLod(false); state.dirty = true; state.moved = true; kick();
@@ -684,7 +709,7 @@ export function createIsland() {
   // usual moment a phone's conditions change (cooled down, unplugged, another app closed). A device that is still slow
   // trips it again within six frames. It is not re-measured on island travel: there it would make what the GPU holds
   // depend on frame timing, which the round-trip checks of 19B and 20B (correctly) refuse.
-  const remeasure = reMeasure = () => { if (slow && window.console) console.info('Voxel island: re-measuring ambient frame rate'); slow = false; gaps = []; prev = 0; };
+  const remeasure = reMeasure = () => { if (slow && window.console) console.info('Voxel island: re-measuring ambient frame rate'); slow = false; gaps = []; prev = 0; mv.slow = false; mv.s = []; };
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden) remeasure(); });
   function kick() { if (!raf) raf = requestAnimationFrame(loop); if (!occ.timer && occ.fn) occ.timer = setTimeout(pollOcc, 60); } // the occlusion poll stops while the island is away and restarts here
   // Phase 7 performance fix: a callback that drew nothing is light, so the interval to the next one is set by the
@@ -714,10 +739,11 @@ export function createIsland() {
   }
   function draw() {
     if (!state.view) return;
+    if (thumbQ.length) renderThumbs(); // Phase 23B: catalogue pictures first (the island frame below is drawn whole)
     const s0 = performance.now();
     // Auto quality: report the interval between frames drawn for camera moves (not the 12 fps ambient tick)
     if (state.moved && lastMoveDraw && s0 - lastMoveDraw < 100 && A && A.Perf && A.Perf.sample) A.Perf.sample(s0 - lastMoveDraw);
-    if (state.moved) lastMoveDraw = s0;
+    if (state.moved) { moveFrame(s0); lastMoveDraw = s0; }
     const T = tier();
     if (detailArgs && (T.detail == null ? 1 : T.detail) !== detailDens) { buildDetail(detailArgs[0], detailArgs[1]); state.shadowDirty = true; }
     // Phase 4 soft shadows: High filters the shadow map with variance shadows (a wide, soft penumbra, blurred once when
@@ -745,11 +771,85 @@ export function createIsland() {
     // Phase 16C: counted for the profile (a whole occlusion frame: proxies, stencil pass, read-back and full redraw)
     if (region) { occ.passes++; occ.frameCost = occ.frameCost ? occ.frameCost * 0.6 + ms * 0.4 : ms; }
   }
+  /* ---- Phase 23B: Build Mode in 3D ----
+     The building being placed or moved (the ghost) and the pictures in the build catalogue are drawn from the same
+     model the island draws for that building: the imported model of its quality tier where the type has one, the
+     built-in voxel model otherwise (and while that model loads, or if it fails). Before this, both were the old 2D
+     drawings, so Build Mode showed retired designs of the Hatchery, Farm and habitats. */
+  // the model the island would draw for a building: { obj, kind: 'glb' | 'voxel', wait } (wait: an imported model is
+  // still loading, so the voxel stand-in is drawn for now, as on the island)
+  function modelFor(sp, mk) {
+    const slot = sp.state !== 'ruined' && sp.state !== 'constructing' ? MS.slotFor(sp.type) : null;
+    let obj = slot ? MS.instance(sp.type, sp.w0, sp.h0, sp.rot) : null;
+    if (obj) { obj.traverse((o) => { if (!o.isMesh) return; o.material = Array.isArray(o.material) ? o.material.map(mk) : mk(o.material); o.castShadow = false; o.receiveShadow = false; }); return { obj, kind: 'glb', wait: false }; }
+    const md = VB.buildingModel({ type: sp.type, level: sp.level, state: sp.state === 'constructing' ? 'built' : sp.state, rot: sp.rot }, { w0: sp.w0, h0: sp.h0 }, { art: sp.art, cat: sp.cat });
+    if (!md) return null;
+    obj = new THREE.Group(); obj.add(new THREE.Mesh(md.geo, mk(matSolid))); if (md.glow) obj.add(new THREE.Mesh(md.glow, mk(matGlow)));
+    const st = slot ? MS.status(sp.type).state : 'empty';
+    return { obj, kind: 'voxel', wait: !!slot && st !== 'failed' };
+  }
+  const ghostGroup = new THREE.Group(); ghostGroup.name = 'ghost'; scene.add(ghostGroup);
+  let ghostKey = '', ghostMats = [], ghostSpec = null, ghostKind = null;
+  function clearGhost() { ghostGroup.clear(); ghostMats.splice(0).forEach((m) => m.dispose()); ghostKey = ''; ghostKind = null; }
+  function ghostMat(ok) { return (m) => { const c = m.clone(); c.transparent = true; c.opacity = 0.78 * (m.opacity == null ? 1 : m.opacity); if (!ok && c.color) c.color.multiply(new THREE.Color(1, 0.5, 0.5)); ghostMats.push(c); return c; }; }
+  function setGhost(g) {
+    ghostSpec = g || null;
+    if (!g) { if (ghostKey || ghostGroup.children.length) { clearGhost(); state.dirty = true; kick(); } return; }
+    const key = [g.type, g.level, g.state, g.rot ? 1 : 0, g.ok ? 1 : 0, MS.signature()].join('|');
+    if (key !== ghostKey) {
+      clearGhost(); ghostKey = key;
+      const m = modelFor(g, ghostMat(!!g.ok));
+      if (m) { ghostGroup.add(m.obj); ghostKind = m.kind; if (m.wait) MS.request(g.type, () => { if (ghostSpec && ghostSpec.type === g.type) { ghostKey = ''; setGhost(ghostSpec); } }); }
+    }
+    ghostGroup.position.set(g.x + g.w / 2, 0, g.y + g.h / 2);
+    state.dirty = true; kick();
+  }
+  function ghostInfo() { if (!ghostSpec || !ghostGroup.children.length) return null; const o = ghostGroup.children[0]; let meshes = 0, see = true; o.traverse((m) => { if (m.isMesh) { meshes++; [].concat(m.material).forEach((x) => { if (!x.transparent || x.opacity >= 1) see = false; }); } });
+    return { type: ghostSpec.type, kind: ghostKind, file: ghostKind === 'glb' ? MS.status(ghostSpec.type).url : null, x: ghostGroup.position.x, z: ghostGroup.position.z, meshes, translucent: see, ok: !!ghostSpec.ok }; }
+
+  // catalogue pictures: rendered in a corner of the island's own canvas just before an island frame (same renderer,
+  // colour pipeline and tone mapping, so the picture matches the island), copied out, and the frame then redrawn whole
+  const thumbQ = [], tScene = new THREE.Scene(), tCam = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 200);
+  const tHemi = new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.hemi), tSun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunI);
+  tSun.position.set(-9, 22, 17); tScene.add(tHemi); tScene.add(tSun); tScene.add(tSun.target); tCam.up.copy(UP);
+  let thumbsMade = 0;
+  function thumb(sp, done) {
+    const m = modelFor(sp, (x) => x); if (!m) { done(null); return; }
+    if (m.wait) { MS.request(sp.type, () => thumb(sp, done)); return; } // wait for the imported model (failure: the voxel one)
+    thumbQ.push({ sp, m, done }); state.dirty = true; kick();
+  }
+  const THUMB_PX = 192, cnr = [0, 1].flatMap((a) => [0, 1].flatMap((b) => [0, 1].map((c) => [a, b, c])));
+  function renderThumbs() {
+    const cv = R.domElement, pr = R.getPixelRatio(), size = R.getSize(new THREE.Vector2());
+    const px = Math.min(THUMB_PX, cv.width, cv.height), css = px / pr, nu = R.shadowMap.needsUpdate; R.shadowMap.needsUpdate = false;
+    const box = new THREE.Box3(), v = new THREE.Vector3(), c = new THREE.Vector3();
+    thumbQ.splice(0, 6).forEach(({ sp, m, done }) => {
+      let out = null;
+      try {
+        tScene.add(m.obj); m.obj.updateMatrixWorld(true); box.setFromObject(m.obj); box.getCenter(c);
+        tCam.position.copy(c).addScaledVector(BACK, 60); tCam.lookAt(c); tCam.updateMatrixWorld(true);
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        cnr.forEach(([a, b, d]) => { v.set(a ? box.max.x : box.min.x, b ? box.max.y : box.min.y, d ? box.max.z : box.min.z).applyMatrix4(tCam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); });
+        const half = Math.max(x1 - x0, y1 - y0) / 2 * 1.04 || 1, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+        tCam.left = mx - half; tCam.right = mx + half; tCam.top = my + half; tCam.bottom = my - half; tCam.updateProjectionMatrix();
+        tSun.target.position.copy(c); tSun.position.copy(c).add(v.set(-9, 22, 17)); tSun.target.updateMatrixWorld(true);
+        R.setScissorTest(true); R.setViewport(0, 0, css, css); R.setScissor(0, 0, css, css); R.setClearColor(0x000000, 0); R.clear(); R.render(tScene, tCam);
+        out = document.createElement('canvas'); out.width = out.height = px; out.getContext('2d').drawImage(cv, 0, cv.height - px, px, px, 0, 0, px, px); thumbsMade++;
+      } catch (e) { out = null; } finally { tScene.remove(m.obj); }
+      const info = { kind: m.kind, file: m.kind === 'glb' ? MS.status(sp.type).url : null };
+      if (!out) done(null); else out.toBlob((bl) => done(bl ? Object.assign({ src: URL.createObjectURL(bl) }, info) : null), 'image/png');
+    });
+    R.setScissorTest(false); R.setViewport(0, 0, size.x, size.y); R.shadowMap.needsUpdate = nu; state.dirty = true;
+    if (thumbQ.length) kick();
+  }
+
   // Phase 16C: the controller the context-loss handlers talk to (the island on screen)
   live = { lost() { if (raf) cancelAnimationFrame(raf); raf = 0; }, restored() { state.dirty = true; state.shadowDirty = true; state.moved = true; occ.dirty = true; occ.sig = null; if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } kick(); } };
   return {
     canvas: R.domElement, occCanvas,
     setTerrain, sync, setView, kick, setOverlay, occludedAt,
+    moveRes: () => ({ slow: mv.slow, low: mv.low, pr: R.getPixelRatio(), base: basePr(), moving: movePr(), switches: mv.switches, samples: mv.s.length, verdicts: mv.verdicts.slice(), on: moveResOn() }),
+    setGhost, ghostInfo, thumb, modelSig: () => MS.signature(), thumbStats: () => ({ made: thumbsMade, queued: thumbQ.length }), // Phase 23B
     redraw() { state.dirty = true; kick(); },
     // Phase 14: where each imported building model stands, against its building's footprint (tests and the report)
     falls() { return terr ? terr.falls.map((f) => ({ sx: f.sx, sz: f.sz, x: f.x, z: f.z, y0: f.y0, y1: f.y1 })) : []; },

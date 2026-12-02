@@ -90,7 +90,7 @@
 
   // Called by UI.renderWorld whenever the island's terrain is (re)drawn.
   V.terrain = function (iid, key, t) {
-    V.on = false; const w = document.getElementById('world'); if (w) w.classList.remove('vox');
+    V.on = false; const w = document.getElementById('world'); if (w) w.classList.remove('vox'); if (ctrl && ctrl.setGhost) ctrl.setGhost(null);
     // Phase 1 covers the Starter Island; the other islands keep their 2D art until their own phase
     if (!V.wanted() || V.ISLANDS.indexOf(iid) < 0) { IA.voxHas = null; if (ctrl && ctrl.canvas.parentNode) ctrl.canvas.parentNode.removeChild(ctrl.canvas); if (ctrl && ctrl.occCanvas.parentNode) ctrl.occCanvas.parentNode.removeChild(ctrl.occCanvas); return; }
     load().then((m) => {
@@ -104,6 +104,7 @@
       ctrl.setOverlay(overlay);
       if (A.UI.applyCam) A.UI.applyCam();
       if (A.UI.renderObjects) A.UI.renderObjects();
+      if (A.UI.bm && A.UI.renderGhost) A.UI.renderGhost(); // Phase 23B: the ghost moves into the 3D scene
       world.classList.add('vox');
       if (!V.firstMs && V.t0) { V.firstMs = Math.round(performance.now() - V.t0); V.firstAt = Math.round(performance.now()); }
     });
@@ -202,6 +203,39 @@
   V.sceneGeos = () => (ctrl && ctrl.sceneGeos ? ctrl.sceneGeos() : null); // Phase 21A (diagnostics only)
   V.uploadAll = () => (ctrl && ctrl.uploadAll ? ctrl.uploadAll() : null); // Phase 21A (diagnostics only)
   V.geoOwner = (g) => (ctrl && ctrl.geoOwner ? ctrl.geoOwner(g) : '?'); // Phase 21A (diagnostics only)
+  /* ---- Phase 23B: Build Mode draws from the island's own models ----
+     The ghost (a building being placed or moved) is a translucent copy of the model the island draws for it, and the
+     catalogue's pictures are rendered from those models too. Both fall back to the 2D drawings only when the 3D
+     island is off (the 2D island) or unavailable. */
+  V.ghost = function (g) {
+    if (!ctrl || !V.on || !ctrl.setGhost) return false;
+    if (!g) { ctrl.setGhost(null); return true; }
+    const d = D.BUILDINGS[g.type]; if (!d) { ctrl.setGhost(null); return false; }
+    const sz = A.World.size(g.type, g.rot);
+    ctrl.setGhost({ type: g.type, art: d.art || d.id, cat: d.cat, level: g.level || 1, state: g.state || 'built', rot: g.rot ? 1 : 0, x: g.x, y: g.y, w: sz.w, h: sz.h, w0: d.w, h0: d.h, ok: !!g.ok });
+    return true;
+  };
+  V.moveRes = () => (ctrl && ctrl.moveRes ? ctrl.moveRes() : null); // Phase 23B: adaptive resolution while panning
+  V.ghostInfo = () => (ctrl && ctrl.ghostInfo ? ctrl.ghostInfo() : null);
+  const thumbs = new Map(), thumbWait = new Map(); V.thumbFallbacks = 0;
+  const thumbReady = () => !!(ctrl && V.on && ctrl.thumb && ctrl.canvas.isConnected && !document.hidden);
+  // { key, src?, kind?, file? } or null (no 3D: the caller draws the 2D picture)
+  V.thumb = function (b) {
+    if (!thumbReady()) return null;
+    const d = D.BUILDINGS[b.type]; if (!d) return null;
+    const lv = Math.max(1, b.level || 1), state = b.state === 'ruined' ? 'ruined' : 'built';
+    const key = b.type + '|' + lv + '|' + state + '|' + ctrl.modelSig().replace(/:(loading)?(?=\||$)/g, ':ready').replace(/[^a-z0-9_|:.-]/gi, '');
+    const have = thumbs.get(key); if (have) return Object.assign({ key }, have);
+    if (!thumbWait.has(key)) {
+      const spec = { type: b.type, art: d.art || d.id, cat: d.cat, level: lv, state, rot: 0, w0: d.w, h0: d.h };
+      const fill = (t) => { thumbWait.delete(key); if (t) thumbs.set(key, t); else V.thumbFallbacks++;
+        document.querySelectorAll('[data-t3="' + key + '"]').forEach((el) => { el.outerHTML = t ? '<img class="thumb thumb3d" alt="" draggable="false" data-model="' + t.kind + '" src="' + t.src + '">' : A.UI.thumb2d(Object.assign({}, b, { level: lv, state })); }); };
+      thumbWait.set(key, setTimeout(() => { if (thumbWait.has(key)) fill(null); }, 8000)); // never left blank
+      ctrl.thumb(spec, (t) => { if (thumbWait.has(key)) { clearTimeout(thumbWait.get(key)); fill(t); } });
+    }
+    return { key };
+  };
+  V.thumbStats = () => ({ cached: thumbs.size, waiting: thumbWait.size, fallbacks: V.thumbFallbacks, made: ctrl && ctrl.thumbStats ? ctrl.thumbStats().made : 0 });
   V.falls = () => (ctrl && ctrl.falls ? ctrl.falls() : []);
   V.spinModels = (dt) => ctrl && ctrl.spinModels && ctrl.spinModels(dt);
 })(typeof window !== 'undefined' ? window : globalThis);

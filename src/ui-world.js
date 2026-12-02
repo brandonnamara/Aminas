@@ -326,7 +326,7 @@
     if (!st().struct.hollow) { UI.toast('Restore the Sunlit Hollow first. Building on an empty stomach is frowned upon.', 't'); return false; }
     UI.closeAll(); UI.bm = { ghost: null }; UI.refresh(); return true;
   };
-  UI.exitBuild = function () { UI.bm = null; $('#ghost') && ($('#ghost').innerHTML = ''); $('#fp') && ($('#fp').innerHTML = ''); UI.refresh(); };
+  UI.exitBuild = function () { UI.bm = null; if (A.VoxIsland && A.VoxIsland.ghost) A.VoxIsland.ghost(null); $('#ghost') && ($('#ghost').innerHTML = ''); $('#fp') && ($('#fp').innerHTML = ''); UI.refresh(); };
   UI.act('build', () => { if (UI.bm) UI.exitBuild(); else UI.enterBuild(); });
   UI.act('bmDone', () => UI.exitBuild());
   UI.act('bmCatalog', () => UI.catalog());
@@ -363,12 +363,15 @@
   UI.ghostCheck = function () { const g = UI.bm && UI.bm.ghost; if (!g) return null; return W.canPlace(st(), st().currentIsland, g.type, g.x, g.y, g.rot, g.id); };
   UI.renderGhost = function () {
     const gEl = $('#ghost'), fp = $('#fp'); if (!gEl) return;
-    const g = UI.bm && UI.bm.ghost; if (!g) { gEl.innerHTML = ''; fp.innerHTML = ''; return; }
+    const g = UI.bm && UI.bm.ghost, V = A.VoxIsland; if (!g) { gEl.innerHTML = ''; fp.innerHTML = ''; if (V && V.ghost) V.ghost(null); return; }
     const chk = UI.ghostCheck(), s = W.size(g.type, g.rot), [cx, cy] = Iso.center(g.x, g.y, s.w, s.h);
     fp.innerHTML = IA.footprint(chk.cells || W.footprint(g.type, g.x, g.y, g.rot), chk.ok);
     const b = g.id ? Object.assign({}, st().buildings[g.id], { x: g.x, y: g.y, rot: g.rot, state: st().buildings[g.id].state === 'stored' ? 'built' : st().buildings[g.id].state }) : { type: g.type, level: 1, rot: g.rot, state: 'built' };
     const hgt = IA.heightOf(b);
-    gEl.innerHTML = '<g data-ghost="1" class="ghost ' + (chk.ok ? 'ok' : 'bad') + '" transform="translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')"><g opacity=".85">' + IA.building(b, st()) + '</g>' +
+    // Phase 23B: on the 3D island the ghost is the building's own model, drawn translucent in the 3D scene; the 2D
+    // drawing is only used on the 2D island. The outline, the drag area and the move hint stay here either way.
+    const in3d = !!(V && V.ghost && V.ghost({ type: b.type, level: b.level, state: b.state, rot: g.rot, x: g.x, y: g.y, ok: chk.ok }));
+    gEl.innerHTML = '<g data-ghost="1" data-ghost3d="' + (in3d ? 1 : 0) + '" class="ghost ' + (chk.ok ? 'ok' : 'bad') + '" transform="translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')">' + (in3d ? '' : '<g opacity=".85">' + IA.building(b, st()) + '</g>') +
       '<polygon points="' + IA.foot(s.w, s.h).map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" fill="none" stroke="' + (chk.ok ? '#5dff8a' : '#ff5a6a') + '" stroke-width="3" stroke-dasharray="8 5" opacity=".95"/>' +
       '<polygon points="' + IA.foot(s.w + 1.2, s.h + 1.2).map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" fill="transparent"/><rect x="' + (-(s.w + s.h) * 16) + '" y="' + (-hgt) + '" width="' + ((s.w + s.h) * 32) + '" height="' + hgt + '" fill="transparent"/>' +
       '<g class="drag-hint" transform="translate(0 ' + (-hgt - 18) + ')"><circle r="15" fill="#2b2147" stroke="#fff" stroke-width="2"/><path d="M-8 0h16M0 -8v16M-8 0l3 -3M-8 0l3 3M8 0l-3 -3M8 0l-3 3M0 -8l-3 3M0 -8l3 3M0 8l-3 -3M0 8l3 -3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>';
@@ -456,7 +459,15 @@
   UI.sparklesAt = function (px, py) { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:' + px + 'px;top:' + py + 'px;width:1px;height:1px'; $('#app').appendChild(d); UI.sparkles(d, 16); setTimeout(() => d.remove(), 1100); };
 
   /* =========================================================== thumbnails */
+  // Phase 23B: with the 3D island on, a building's picture is rendered from the model the island draws for it (its
+  // imported model at the current quality, or its voxel model); a placeholder stands in for the few frames that
+  // takes. The 2D drawing is used for the 2D island (and if 3D cannot draw the picture).
   UI.thumb = function (b) {
+    const t = A.VoxIsland && A.VoxIsland.thumb ? A.VoxIsland.thumb(b) : null;
+    if (t) return t.src ? '<img class="thumb thumb3d" alt="" draggable="false" data-model="' + t.kind + '" src="' + t.src + '">' : '<span class="thumb thumb3d pend" data-t3="' + t.key + '"></span>';
+    return UI.thumb2d(b);
+  };
+  UI.thumb2d = function (b) {
     const s = W.size(b.type, b.rot || 0), hgt = IA.heightOf(b), wd = (s.w + s.h) * 18 + 8;
     return '<svg class="thumb" viewBox="' + (-wd) + ' ' + (-hgt - 12) + ' ' + (wd * 2) + ' ' + (hgt + (s.w + s.h) * 9 + 20) + '" xmlns="' + NS + '">' + IA.building(b, st()) + '</svg>';
   };

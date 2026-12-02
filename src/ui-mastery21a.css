@@ -62,7 +62,7 @@
 .m21-sw.hue i:first-child { background: #f2efe6; } /* the pale detail before */
 .h-gilded i:last-child { background: #e8c36a; } .h-moonsilver i:last-child { background: #c9c6e8; } .h-frost i:last-child { background: #bfeaf2; } .h-rosegold i:last-child { background: #efb7a0; }
 .h-starlit i:last-child { background: #fbfbff; box-shadow: 0 0 8px #9fe8ff; } .h-dusk i:last-child { background: #9a8fb8; }
-.m21-sw.decor { border-radius: 12px; width: 64px; } .m21-sw.decor svg { width: 100%; height: 100%; }
+.m21-sw.decor { border-radius: 12px; width: 64px; } .m21-sw.decor svg, .m21-sw.decor .thumb3d { width: 100%; height: 100%; } /* Phase 23B: 3D pictures too */
 .m21-sw.title { color: var(--ec); } .m21-sw.title .icon { width: 30px; height: 30px; }
 
 /* one item: the preview */

@@ -379,6 +379,12 @@ textarea.code { width: 100%; height: 4rem; border-radius: .6rem; background: rgb
 .bp { display: grid; grid-template-columns: 9rem 1fr; gap: .8rem; align-items: start; }
 .bp-art { background: radial-gradient(circle at 50% 70%, rgba(255, 255, 255, .14), rgba(0, 0, 0, .15)); border-radius: 1rem; padding: .3rem; }
 .thumb { width: 100%; height: auto; display: block; overflow: visible; }
+/* Phase 23B: building pictures rendered from the island's 3D models (a soft placeholder for the frames that takes) */
+img.thumb3d { object-fit: contain; aspect-ratio: 1; -webkit-user-drag: none; user-select: none; }
+.thumb3d.pend { aspect-ratio: 1; border-radius: .8rem; background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%); animation: t3pulse 1.2s ease-in-out infinite alternate; }
+.bcard .thumb3d.pend { width: 5.4rem; }
+@keyframes t3pulse { from { opacity: .45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .thumb3d.pend { animation: none; } }
 .bp-desc { margin: .1rem 0 .4rem; font-size: .88rem; line-height: 1.35; }
 .bpanel .sh-foot .sp, .sh-foot .sp { margin-right: auto; }
 .timer-box { background: rgba(0, 0, 0, .25); border-radius: .8rem; padding: .4rem .6rem; margin: .3rem 0; font-size: .85rem; }
@@ -436,6 +442,8 @@ details.donel summary { cursor: pointer; list-style: none; }
 body.calm *, body.calm *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .iso *, .backdrop * { animation: none !important; } }
 #hlx, #fp, .timerbar, .hl-arrow { pointer-events: none; }
+/* Phase 23B: on the 3D island the ghost is drawn in the 3D scene, under the footprint cells; a lighter fill keeps it readable */
+#world.vox #fp .fp > polygon { fill-opacity: .35; }
 .toast { top: calc(6.4rem + var(--sat)); }
 .comp .btn { white-space: nowrap; }
 /* touch targets: never smaller than ~34 CSS px, even on the smallest iPhones */
