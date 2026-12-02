@@ -56,6 +56,10 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
       stopSurvival: async () => { await ev(() => { const s = document.querySelector('#sv-stop'); if (s) s.click(); }); await sleep(900); },
       hidden: (h) => ev((h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (h ? 'hidden' : 'visible') }); document.dispatchEvent(new Event('visibilitychange')); }, h),
       async sample(label, snapshot) {
+        // three.js uploads a geometry the first time the camera sees it, so the renderer's geometry count depends on where the
+        // camera has been; uploading everything in the scene first (21A diagnostics) makes samples comparable. Geometries
+        // created and never disposed still count, so a leak would still show.
+        await ev(() => { if (A.UI.screen === 'island' && A.VoxIsland && A.VoxIsland.uploadAll) A.VoxIsland.uploadAll(); });
         await sleep(1200); await cdp.send('HeapProfiler.collectGarbage'); await sleep(200); await cdp.send('HeapProfiler.collectGarbage');
         const m = await ev(() => { const s = A.VoxIsland && A.VoxIsland.stats ? A.VoxIsland.stats() : {}; return { heapMB: +(performance.memory.usedJSHeapSize / 1048576).toFixed(1), elements: document.getElementsByTagName('*').length, geos: s.geometries, tex: s.textures, listeners: window.__w.listeners, intervals: window.__w.intervals.size, contexts: window.__w.contexts, canvases: document.querySelectorAll('canvas').length, saveKB: +(localStorage.getItem(A.Data.SAVE_KEY).length / 1024).toFixed(1), items: (A.VoxIsland && A.VoxIsland.items || []).slice(), breakdown: A.VoxIsland && A.VoxIsland.breakdown ? A.VoxIsland.breakdown() : null,
           tags: (() => { const t = {}; document.querySelectorAll('#app *').forEach((e) => { const k = e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : ''); t[k] = (t[k] || 0) + 1; }); return t; })() }; });
