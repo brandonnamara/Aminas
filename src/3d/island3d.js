@@ -743,7 +743,8 @@ export function createIsland() {
     const s0 = performance.now();
     // Auto quality: report the interval between frames drawn for camera moves (not the 12 fps ambient tick)
     if (state.moved && lastMoveDraw && s0 - lastMoveDraw < 100 && A && A.Perf && A.Perf.sample) A.Perf.sample(s0 - lastMoveDraw);
-    if (state.moved) { moveFrame(s0); lastMoveDraw = s0; }
+    if (state.moved) { moveFrame(s0); lastMoveDraw = s0; } else if (ghostMoved) moveFrame(s0); // Phase 23B: dragging a ghost redraws the island too
+    ghostMoved = false;
     const T = tier();
     if (detailArgs && (T.detail == null ? 1 : T.detail) !== detailDens) { buildDetail(detailArgs[0], detailArgs[1]); state.shadowDirty = true; }
     // Phase 4 soft shadows: High filters the shadow map with variance shadows (a wide, soft penumbra, blurred once when
@@ -789,19 +790,24 @@ export function createIsland() {
     return { obj, kind: 'voxel', wait: !!slot && st !== 'failed' };
   }
   const ghostGroup = new THREE.Group(); ghostGroup.name = 'ghost'; scene.add(ghostGroup);
-  let ghostKey = '', ghostMats = [], ghostSpec = null, ghostKind = null;
-  function clearGhost() { ghostGroup.clear(); ghostMats.splice(0).forEach((m) => m.dispose()); ghostKey = ''; ghostKind = null; }
-  function ghostMat(ok) { return (m) => { const c = m.clone(); c.transparent = true; c.opacity = 0.78 * (m.opacity == null ? 1 : m.opacity); if (!ok && c.color) c.color.multiply(new THREE.Color(1, 0.5, 0.5)); ghostMats.push(c); return c; }; }
+  let ghostKey = '', ghostMats = [], ghostSpec = null, ghostKind = null, ghostOk = null, ghostMoved = false;
+  function clearGhost() { ghostGroup.clear(); ghostMats.splice(0).forEach((m) => m.dispose()); ghostKey = ''; ghostKind = null; ghostOk = null; }
+  const BAD = new THREE.Color(1, 0.5, 0.5);
+  function ghostMat(m) { const c = m.clone(); c.transparent = true; c.opacity = 0.78 * (m.opacity == null ? 1 : m.opacity); if (c.color) c.userData.base = c.color.clone(); ghostMats.push(c); return c; }
+  // green or red: the same materials are re-tinted in place (no new model while the ghost is dragged across spots)
+  function tintGhost(ok) { if (ghostOk === ok) return; ghostOk = ok; ghostMats.forEach((c) => { if (c.userData.base) { c.color.copy(c.userData.base); if (!ok) c.color.multiply(BAD); } }); }
   function setGhost(g) {
     ghostSpec = g || null;
     if (!g) { if (ghostKey || ghostGroup.children.length) { clearGhost(); state.dirty = true; kick(); } return; }
-    const key = [g.type, g.level, g.state, g.rot ? 1 : 0, g.ok ? 1 : 0, MS.signature()].join('|');
+    const key = [g.type, g.level, g.state, g.rot ? 1 : 0, MS.signature()].join('|');
     if (key !== ghostKey) {
       clearGhost(); ghostKey = key;
-      const m = modelFor(g, ghostMat(!!g.ok));
+      const m = modelFor(g, ghostMat);
       if (m) { ghostGroup.add(m.obj); ghostKind = m.kind; if (m.wait) MS.request(g.type, () => { if (ghostSpec && ghostSpec.type === g.type) { ghostKey = ''; setGhost(ghostSpec); } }); }
     }
-    ghostGroup.position.set(g.x + g.w / 2, 0, g.y + g.h / 2);
+    tintGhost(!!g.ok);
+    const px = g.x + g.w / 2, pz = g.y + g.h / 2; if (ghostGroup.position.x !== px || ghostGroup.position.z !== pz) ghostMoved = true; // a drag step: counts as movement for the moving resolution
+    ghostGroup.position.set(px, 0, pz);
     state.dirty = true; kick();
   }
   function ghostInfo() { if (!ghostSpec || !ghostGroup.children.length) return null; const o = ghostGroup.children[0]; let meshes = 0, see = true; o.traverse((m) => { if (m.isMesh) { meshes++; [].concat(m.material).forEach((x) => { if (!x.transparent || x.opacity >= 1) see = false; }); } });
