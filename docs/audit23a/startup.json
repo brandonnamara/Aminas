@@ -1,0 +1,29 @@
+{
+ "note": "Chromium + SwiftShader on localhost as a phone (touch, 844x390). Medians of 5 runs. Not an iPhone, and no network delay: compare the builds, do not read these as real loading times.",
+ "builds": {
+  "22B": {
+   "build": "a7a8c3938ddf",
+   "firstOnlineTitleMs": 251,
+   "cachedOnlineTitleMs": 160,
+   "offlineTitleMs": 156,
+   "continueToIslandMs": 787,
+   "longGapTitlePlusIslandMs": 858,
+   "largeSaveContinueToIslandMs": 666,
+   "saveLoadMs": 1.4,
+   "largeSaveLoadMs": 2,
+   "largeSaveKB": 27.5
+  },
+  "23A": {
+   "build": "f1b86b64918d",
+   "firstOnlineTitleMs": 246,
+   "cachedOnlineTitleMs": 171,
+   "offlineTitleMs": 171,
+   "continueToIslandMs": 763,
+   "longGapTitlePlusIslandMs": 863,
+   "largeSaveContinueToIslandMs": 709,
+   "saveLoadMs": 1.1,
+   "largeSaveLoadMs": 1.5,
+   "largeSaveKB": 27.5
+  }
+ }
+}

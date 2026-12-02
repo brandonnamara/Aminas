@@ -1,0 +1,9 @@
+  ok  the installed 22B app opens from its offline copy (a7a8c3938ddf, 375 ms to the title)
+  ok  it finds the 23A update on the testing address and prepares it beside 22B in 2.8 s: 3 files downloaded, 200 copied
+  ok  the save made on 22B is still there, unchanged
+  ok  Restart to update: back on 23A (f1b86b64918d) in 3.1 s, the save exactly as it was; footer "ice only · test build f1b86b64"
+  ok  caches: 23A and the kept 22B: aminas-app-a7a8c3938ddf, aminas-app-f1b86b64918d, aminas-meta, aminas-pack-a7a8c3938ddf-lite, aminas-pack-f1b86b64918d-lite
+  ok  offline after the update: 23A opens and draws the 3D island
+  ok  no page errors
+
+installed-app update on the testing address: 7 passed, 0 failed

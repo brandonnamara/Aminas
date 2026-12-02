@@ -409,6 +409,28 @@ cannot do any of this section.
 12. [ ] **A week later.** Without opening the app for a week, check the save is still there and offline play is still
     ready. Note the iPhone Storage figure for the app. Export a save file at the end.
 
+## 31. Long sessions, background and the 23A update (Phase 23A)
+
+**What has and has not been tested.** Automated, in Chromium on a computer: memory over 100 battles and over two
+36-battle passes, background and Reduce Motion behaviour, side modes, reopening, the UI at four iPhone sizes with
+simulated notches. Not tested: any of it on an iPhone. Use `docs/IPHONE-FEEDBACK.md` for each session.
+
+1. [ ] **The 23A update arrives on your installed app.** Open the Home Screen app (installed in section 30 on build
+   `a7a8c393`) with a connection. Settings shows **Update downloading**, then **Update ready**. Tap **Restart to
+   update**. The footer shows the new test build; your save is exactly as it was.
+2. [ ] **A long session (30 minutes or more).** Battles, dungeons, Survival, the islands, the shop. Note the battery
+   before and after, whether the phone gets warm, and any slowdown late in the session compared with the start.
+3. [ ] **Panning.** On each island, drag the camera around at Auto, then High, Balanced and Battery Saver. Is it
+   smooth? Note which island and setting feel worst.
+4. [ ] **Background and back.** Mid-battle, go to the Home Screen for a minute and come back: the battle is where you
+   left it. On the island, leave the app in the background for 15 minutes, come back: production has caught up.
+5. [ ] **Small controls.** In a creature's details, tap the sound buttons ("Ouch", "Special"); in Settings, the "3D
+   voxel island" switch; in a dungeon list, a dungeon row. Note any that are hard to hit or hit the wrong thing.
+6. [ ] **Notch and home bar.** In landscape both ways, check that nothing you need to tap is under the notch or
+   Dynamic Island, or on the home bar, on: the island, battles, the shop, the endgame screen, Settings.
+7. [ ] **Close and reopen** five times in a row (swipe the app away). It opens to the title screen each time, Continue
+   works, nothing is lost.
+
 ## When you have finished
 
 Use **Restore my save** in the Developer panel, then check that your own island is back. You also have the exported

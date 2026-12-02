@@ -1,0 +1,11 @@
+  ok  the Phase 22B release is installed and offline-ready (a7a8c3938ddf)
+  ok  the 23A update downloads only what changed: 3 files fetched, 200 copied from 22B (136 KB served: /build-info.js, /src/ui-v07.js, /src/ui-world.js)
+  ok  prepared beside the working version: aminas-app-a7a8c3938ddf, aminas-app-f1b86b64918d, aminas-meta, aminas-pack-a7a8c3938ddf-lite, aminas-pack-f1b86b64918d-lite
+  ok  Restart to update: now on 23A (f1b86b64918d), the save exactly as it was
+  ok  no developer shortcuts in 23A: channel test, developer tools off, no developer scenarios
+  ok  the 22B version is kept for recovery: aminas-app-a7a8c3938ddf, aminas-app-f1b86b64918d, aminas-meta, aminas-pack-a7a8c3938ddf-lite, aminas-pack-f1b86b64918d-lite
+  ok  offline: 23A opens from its offline copy and draws the 3D island
+  ok  recovery: with 23A's stored files damaged, the kept 22B version opens instead, with the save (a7a8c3938ddf)
+  ok  no page errors
+
+22B -> 23A update: 9 passed, 0 failed
