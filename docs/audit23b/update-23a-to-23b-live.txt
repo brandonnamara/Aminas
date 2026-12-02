@@ -1,0 +1,23 @@
+[first deployment 4f1289b79b6e]
+Phase 23B, live testing address, persistent phone profile (installed 23A f1b86b64918d, with a save) -> 23B 4f1289b79b6e. Headless Chromium as a phone, not Safari, not an iPhone.
+NOTE: this was run with the unchanged Phase 23A script by mistake, so its assertions expected the 22B->23A build ids and the 22B save: the FAIL lines are those expectations, not update failures. What it observed: the installed copy opened from its offline copy (23A f1b86b64918d, 367 ms); the update was prepared in 3.2 s (8 files downloaded, 195 copied); Restart to update gave 23B 4f1289b79b6e in 3.5 s with no difference in the save across the restart; caches held 23B and the kept 23A; no page errors. The 'offline' line compared against the 23A id and so does not show whether 23B drew offline; that is shown by the local check (update-23a-to-23b-local.txt). The profile is now on 23B, so the live run cannot be repeated with corrected expectations.
+
+FAIL  the installed 22B app opens from its offline copy (f1b86b64918d, 367 ms to the title)
+FAIL  it finds the 23A update on the testing address and prepares it beside 22B in 3.2 s: 8 files downloaded, 195 copied
+FAIL  the save made on 22B is still there, unchanged
+FAIL  Restart to update: back on 23A (4f1289b79b6e) in 3.5 s, the save exactly as it was; footer "ice only · test build 4f1289b7"
+FAIL  caches: 23A and the kept 22B: aminas-app-4f1289b79b6e, aminas-app-f1b86b64918d, aminas-meta, aminas-pack-4f1289b79b6e-lite, aminas-pack-f1b86b64918d-lite
+FAIL  offline after the update: 23A opens and draws the 3D island
+  ok  no page errors
+
+installed-app update on the testing address: 1 passed, 6 failed
+
+[final deployment 6777d7701f3e: the same phone profile, now on the first 23B deployment, updated to the final one; script adapted with the right expectations]
+  ok  the installed first 23B deployment (4f1289b79b6e) opens from its offline copy (4f1289b79b6e, 334 ms to the title)
+  ok  it finds the final 23B update on the testing address and prepares it beside it in 3.0 s: 2 files downloaded, 201 copied
+  ok  Restart to update: now on the final 23B (6777d7701f3e) in 2.5 s, the save exactly as it was; footer "ice only · test build 6777d770"
+  ok  caches: final 23B and the kept first 23B: aminas-app-4f1289b79b6e, aminas-app-6777d7701f3e, aminas-meta, aminas-pack-4f1289b79b6e-lite, aminas-pack-6777d7701f3e-lite
+  ok  offline after the update: the final 23B opens and draws the 3D island
+  ok  no page errors
+
+installed-app update on the testing address: 6 passed, 0 failed

@@ -1,0 +1,55 @@
+{
+ "titleMs": 3317,
+ "manifest": {
+  "name": "Aminas: Light & Shadow",
+  "display": "standalone",
+  "orientation": "landscape",
+  "start": "./",
+  "scope": "./",
+  "icons": 4
+ },
+ "apple": {
+  "capable": "yes",
+  "touchIcon": true,
+  "title": "Aminas: Light & Shadow"
+ },
+ "readyMs": 12141,
+ "state": {
+  "offline": "ready",
+  "packs": {
+   "lite": "ready",
+   "saver": "absent",
+   "full": "absent"
+  },
+  "caches": [
+   "aminas-app-6777d7701f3e",
+   "aminas-meta",
+   "aminas-pack-6777d7701f3e-lite"
+  ],
+  "usageMB": 6.9,
+  "build": "6777d7701f3e",
+  "channel": "test",
+  "settings": [
+   "Core game ready offline",
+   "Every core file of this version is stored and checked. Saves stay on this device."
+  ]
+ },
+ "offline": {
+  "online": false,
+  "controlled": true,
+  "island3d": true,
+  "calls": 78,
+  "tris": 140790,
+  "models": [
+   "hatchery:assets/models/hatchery-lite.glb:loading",
+   "farm:assets/models/farm-lite.glb:",
+   "hab_fire:assets/models/hab_fire-lite.glb:"
+  ]
+ },
+ "fallback2d": {
+  "screen": "island",
+  "canvas2d": true
+ },
+ "externalRequests": [],
+ "errors": []
+}

@@ -1,0 +1,161 @@
+{
+ "note": "Headless Chromium on the workspace computer with SOFTWARE WebGL (SwiftShader): every GPU cost becomes CPU time, so absolute figures are 10-50x worse than any real device and only the comparison between the two builds under the same conditions is meaningful. 844x390 at 1x (so the moving resolution has nothing to lower). Same helper as the real-Chrome run. NOT a GPU, NOT an iPhone.",
+ "before": {
+  "label": "23A",
+  "build": "f1b86b64918d test loaf:true",
+  "modelLoad": {
+   "ms": 18730,
+   "fps": 4.1,
+   "p95": 2916.5,
+   "worst": 4599.8,
+   "over50": 12,
+   "longFrames": 10,
+   "longMs": 16964
+  },
+  "buildCatalogue": {
+   "ms": 1515,
+   "fps": 7.5,
+   "p95": 133.4,
+   "worst": 133.4,
+   "over50": 1,
+   "longFrames": 0,
+   "longMs": 0
+  },
+  "buildSelectFarm": {
+   "ms": 2487,
+   "fps": 0.4,
+   "p95": 2466.6,
+   "worst": 2466.6,
+   "over50": 1,
+   "longFrames": 1,
+   "longMs": 63
+  },
+  "buildDrag60": {
+   "ms": 9242,
+   "fps": 9.7,
+   "p95": 883.3,
+   "worst": 1466.7,
+   "over50": 7,
+   "longFrames": 6,
+   "longMs": 4963
+  },
+  "battleEnter": {
+   "ms": 2945,
+   "fps": 4.3,
+   "p95": 1133.3,
+   "worst": 1133.3,
+   "over50": 12,
+   "longFrames": 2,
+   "longMs": 540
+  },
+  "battleLeave": {
+   "ms": 4540,
+   "fps": 20,
+   "p95": 16.8,
+   "worst": 2949.8,
+   "over50": 2,
+   "longFrames": 2,
+   "longMs": 1735
+  },
+  "pan5s": {
+   "ms": 8377,
+   "fps": 1,
+   "p95": 1433.2,
+   "worst": 1433.2,
+   "over50": 5,
+   "longFrames": 3,
+   "longMs": 1994,
+   "moveRes": null,
+   "rest": null
+  }
+ },
+ "after": {
+  "label": "23B-2",
+  "build": "6777d7701f3e test loaf:true",
+  "modelLoad": {
+   "ms": 22746,
+   "fps": 3.3,
+   "p95": 3266.6,
+   "worst": 4099.9,
+   "over50": 16,
+   "longFrames": 10,
+   "longMs": 20670
+  },
+  "buildCatalogue": {
+   "ms": 8547,
+   "fps": 19.7,
+   "p95": 50,
+   "worst": 2833.2,
+   "over50": 4,
+   "longFrames": 10,
+   "longMs": 2181
+  },
+  "buildSelectFarm": {
+   "ms": 4139,
+   "fps": 0.4,
+   "p95": 2766.6,
+   "worst": 2766.6,
+   "over50": 1,
+   "longFrames": 0,
+   "longMs": 0
+  },
+  "buildDrag60": {
+   "ms": 42550,
+   "fps": 1.4,
+   "p95": 1500,
+   "worst": 1699.9,
+   "over50": 36,
+   "longFrames": 22,
+   "longMs": 15489
+  },
+  "battleEnter": {
+   "ms": 3173,
+   "fps": 5.2,
+   "p95": 983.2,
+   "worst": 983.2,
+   "over50": 16,
+   "longFrames": 4,
+   "longMs": 2808
+  },
+  "battleLeave": {
+   "ms": 2950,
+   "fps": 30.7,
+   "p95": 16.7,
+   "worst": 1450,
+   "over50": 1,
+   "longFrames": 1,
+   "longMs": 687
+  },
+  "pan5s": {
+   "ms": 8095,
+   "fps": 1,
+   "p95": 1499.8,
+   "worst": 1499.8,
+   "over50": 5,
+   "longFrames": 3,
+   "longMs": 1880,
+   "moveRes": {
+    "slow": false,
+    "low": false,
+    "pr": 1,
+    "base": 1,
+    "moving": 1,
+    "switches": 0,
+    "samples": 4,
+    "verdicts": [],
+    "on": true
+   },
+   "rest": {
+    "slow": false,
+    "low": false,
+    "pr": 1,
+    "base": 1,
+    "moving": 1,
+    "switches": 0,
+    "samples": 4,
+    "verdicts": [],
+    "on": true
+   }
+  }
+ }
+}

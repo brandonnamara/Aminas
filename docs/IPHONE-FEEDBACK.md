@@ -44,3 +44,21 @@ List the files you attach (side button + volume up for a screenshot; Control Cen
 ## Reproducible issues
 
 For each: what you did, step by step; what you expected; what happened; how often (always / sometimes / once).
+
+## Recorded sessions
+
+### Session 01 (Phase 23A build, reported at the start of Phase 23B)
+
+As reported by you; verified physical-device results, not filled in or estimated by Claude.
+
+| | |
+|---|---|
+| iPhone model | iPhone 14 |
+| Graphics quality | High |
+| Session length | 10 minutes |
+| Battery at start / end | not recorded / 98% (no battery use is worked out from this) |
+| Temperature | Normal |
+| Smoothness | Occasional frame drops |
+| Offline | Offline gameplay worked |
+| Visual defects | Build Mode showed outdated models of the Hatchery, Berry Farm and habitats (fixed in Phase 23B) |
+

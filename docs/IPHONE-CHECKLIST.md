@@ -431,6 +431,32 @@ simulated notches. Not tested: any of it on an iPhone. Use `docs/IPHONE-FEEDBACK
 7. [ ] **Close and reopen** five times in a row (swipe the app away). It opens to the title screen each time, Continue
    works, nothing is lost.
 
+## 32. Build Mode models, frame drops and the 23B update (Phase 23B)
+
+**What has and has not been tested.** Automated, in Chromium on a computer: every building's catalogue picture and
+ghost against the island's model at High, Balanced and Battery Saver, the 2D island, moving buildings, Hide and Seek,
+and the moving resolution. Your 23A session (iPhone 14, 10 minutes, High) is recorded in docs/PHASE23B.md section 1.
+Not tested: any of the below on an iPhone.
+
+1. [ ] **The 23B update arrives on your installed app.** Open the Home Screen app with a connection. Settings shows
+   **Update downloading**, then **Update ready**. Tap **Restart to update**. The footer shows the new test build; your
+   save is exactly as it was.
+2. [ ] **Build Mode pictures.** Build → Catalogue: the Berry Farm (Production) and every habitat (Habitats) look like
+   the buildings on your island (the Farm with its red roof and windmill, the Ember Habitat as the lava fortress). A
+   faint glow may show for a moment before each picture appears the first time.
+3. [ ] **Moving.** Tap Build, then your Old Hatchery, your Farm and a habitat in turn: the see-through copy you drag is
+   the same building, green on free ground and red on a blocked spot. Drop it, then Cancel: it goes back.
+4. [ ] **Where the frame drops happen.** Play as in your first session (High). Each time you notice a drop, note what
+   had just happened: the island first appearing, a battle starting or ending, opening Build Mode, picking up a
+   building, panning, a menu.
+5. [ ] **Panning.** Drag the island around quickly. It should feel smoother than in 23A; the island may look very
+   slightly softer while it moves and sharp again as soon as it stops. Say if the change is visible or distracting.
+6. [ ] **Battery.** Note the battery level at the **start** and the end of a 20–30 minute session, and whether the phone
+   was charging.
+7. [ ] **Temperature** after 20–30 minutes of play: cool, warm or hot, and when it started.
+8. [ ] **Offline for longer.** In Airplane Mode, play for 15 minutes including Build Mode (the pictures and ghosts should
+   still show the right models), close the app, reopen it offline.
+
 ## When you have finished
 
 Use **Restore my save** in the Developer panel, then check that your own island is back. You also have the exported

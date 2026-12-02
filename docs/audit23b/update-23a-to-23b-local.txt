@@ -1,0 +1,11 @@
+  ok  the Phase 23A release is installed and offline-ready (f1b86b64918d)
+  ok  the 23B update downloads only what changed: 8 files fetched, 195 copied from 23A (438 KB served: /build-info.js, /src/3d/hideseek3d.js, /src/3d/island3d.js, /src/style.css, /src/ui-hideseek.js, /src/ui-mastery21a.css, /src/ui-world.js, /src/vox-island.js)
+  ok  prepared beside the working version: aminas-app-6777d7701f3e, aminas-app-f1b86b64918d, aminas-meta, aminas-pack-6777d7701f3e-lite, aminas-pack-f1b86b64918d-lite
+  ok  Restart to update: now on 23B (6777d7701f3e), the save exactly as it was
+  ok  no developer shortcuts in 23B: channel test, developer tools off, no developer scenarios
+  ok  the 23A version is kept for recovery: aminas-app-6777d7701f3e, aminas-app-f1b86b64918d, aminas-meta, aminas-pack-6777d7701f3e-lite, aminas-pack-f1b86b64918d-lite
+  ok  offline: 23B opens from its offline copy and draws the 3D island
+  ok  recovery: with 23B's stored files damaged, the kept 23A version opens instead, with the save (f1b86b64918d)
+  ok  no page errors
+
+23A -> 23B update: 9 passed, 0 failed
