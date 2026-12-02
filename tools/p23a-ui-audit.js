@@ -10,7 +10,7 @@
 'use strict';
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path'); const cp = require('child_process'); const os = require('os');
 const ROOT = path.join(__dirname, '..'); const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const SHOTS = path.join(ROOT, 'docs/audit23a/ui'), OUT = path.resolve(ROOT, arg('--out', 'docs/audit23a/ui-audit.json'));
+const SHOTS = path.resolve(ROOT, arg('--shots', 'docs/audit23a/ui')), OUT = path.resolve(ROOT, arg('--out', 'docs/audit23a/ui-audit.json'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // landscape CSS sizes; insets as iOS reports them in landscape (left/right for the notch side, bottom for the home indicator)
@@ -58,6 +58,8 @@ if (!BUILD) { BUILD = fs.mkdtempSync(path.join(os.tmpdir(), 'p23aui-')); const r
         const areas = A.UI.tapAreas ? A.UI.tapAreas() : [];
         for (const a of areas) { const r = a.r || a.area || a; const el = a.el || a.e; const w = (r.right - r.left) || r.width, h = (r.bottom - r.top) || r.height; if (!(w > 0 && h > 0)) continue;
           const risky = el && A.UI.tapRisky && A.UI.tapRisky(el); let m = Math.min(w, h); if (risky) { const b = el.getBoundingClientRect(); m = Math.min(b.width, b.height); out.risky++; }
+          const lab = el ? ((el.id ? '#' + el.id : '') + (el.dataset.act ? '[' + el.dataset.act + ']' : '') + ' "' + (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20) + '" ' + Math.round(w) + '×' + Math.round(h) + (risky ? ' (direct hit)' : '')) : '?';
+          if (m < 44) (out.effAll = out.effAll || []).push(lab); // 23B closeout: every area under 44 px, for review
           if (m < 44) { out.eff44++; if (m < 32) { out.eff32++; if (out.effSmall.length < 8 && el) out.effSmall.push(((el.id ? '#' + el.id : '') + (el.dataset.act ? '[' + el.dataset.act + ']' : '') + ' "' + (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20) + '" ' + Math.round(w) + '×' + Math.round(h) + (risky ? ' (direct hit)' : ''))); } } }
         out.areas = areas.length; out.inUnsafe = out.inUnsafe.slice(0, 8); out.offscreen = out.offscreen.slice(0, 8); return out;
       }, D);

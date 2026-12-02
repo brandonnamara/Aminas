@@ -456,6 +456,11 @@ Not tested: any of the below on an iPhone.
 7. [ ] **Temperature** after 20–30 minutes of play: cool, warm or hot, and when it started.
 8. [ ] **Offline for longer.** In Airplane Mode, play for 15 minutes including Build Mode (the pictures and ghosts should
    still show the right models), close the app, reopen it offline.
+9. [ ] **Touch sizes (closeout).** In a creature's details, tap Hop, Attack, Ouch, Cheer and Special; in Settings, flip
+   each switch; in the Collection, tap the element chips and the sort buttons; on the island, the arrows beside the
+   Amina portrait. Each should be easy to hit first time.
+10. [ ] **Smoother camera movement (closeout).** Settings → "Smoother camera movement" is on. Pan quickly, then switch
+   it off and pan again. Say which feels better and whether you see the island soften while it moves.
 
 ## When you have finished
 

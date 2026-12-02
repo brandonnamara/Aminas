@@ -150,6 +150,13 @@ const PICTURE = async (b) => {
     ok(mv.moved.x === mv.sp[0] && mv.moved.y === mv.sp[1] && Math.abs(mv.at.x - (mv.sp[0] + mv.sz.w / 2)) < 1e-6 && Math.abs(mv.at.z - (mv.sp[1] + mv.sz.h / 2)) < 1e-6, 'a free spot: the ghost stands on its footprint and the move is saved there');
     ok(mv.back.x === mv.before.x && mv.back.y === mv.before.y && mv.saved.id === mv.before.id && mv.saved.type === 'farm' && mv.saved.level === mv.before.level && mv.saved.state === mv.before.state && mv.saved.x === mv.before.x && mv.saved.rot === mv.before.rot && mv.rate2 === mv.rate,
       'Cancel puts it back; its id, type, level, state, place, rotation and production rate are unchanged in the save');
+    // 23B closeout: on a slow screen (software rendering at 2x) the habitat catalogue still shows only 3D pictures;
+    // before the fix, pictures slower than 8 s fell back to the old 2D drawings
+    await g.ev(() => { A.UI.enterBuild(); A.UI.catTab = 'habitat'; A.UI.catalog(); });
+    await waitFn(g.page, () => !document.querySelector('.thumb3d.pend'), null, 300000);
+    const slowCat = await g.ev(() => ({ cards: document.querySelectorAll('.bcard').length, img: document.querySelectorAll('.bcard img.thumb3d').length, svg: document.querySelectorAll('.bcard svg.thumb').length, fb: A.VoxIsland.thumbStats().fallbacks }));
+    ok(slowCat.cards >= 9 && slowCat.img === slowCat.cards && slowCat.svg === 0 && slowCat.fb === 0, 'slow screen: all ' + slowCat.cards + ' habitat pictures are 3D, none fell back to the 2D drawing (' + JSON.stringify(slowCat) + ')');
+    await g.ev(() => { A.UI.closeAll(); A.UI.exitBuild(); });
     // Hide and Seek draws the island's imported models too (genuine buildings and disguises share them)
     const hs = await g.ev(async () => { const M = await import(new URL('src/3d/hideseek3d.js', document.baseURI).href); const map = A.VoxIsland.mapData('starter'); await M.preload(map); const it = map.items.find((i) => i.k === 'b' && i.type === 'hatchery'); const v = map.items.find((i) => i.k === 'b' && i.type === 'mine');
       const md = M.modelFor(Object.assign({ src: 'b' }, it)), mv = M.modelFor(Object.assign({ src: 'b' }, v)); return { glb: !!(md && md.glb), file: md && md.file, island: A.ModelSlots.status('hatchery').url, parts: md && md.parts ? md.parts.length : 0, voxel: !!(mv && mv.geo && !mv.glb) }; });

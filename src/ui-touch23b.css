@@ -1,0 +1,15 @@
+/* Phase 23B closeout: touch targets. The 23A audit found 7 tap areas under 32 px and 96 under 44 px (effective areas,
+   iPhone SE to 15 Pro Max). These bring the crowded ones to 44 px without changing what any control does. */
+/* creature details: the animation and sound preview buttons (Hop, Attack, Ouch, Cheer, Special), 27-37 px tall */
+.clipbar .fchip { min-height: 44px; }
+/* Settings: every switch row at least 44 px tall (32-43 px before) */
+.toggle { min-height: 44px; box-sizing: border-box; flex-shrink: 0; }
+/* Collection: the sort and order buttons (All, No., A-Z), 37-42 px wide */
+.colctl .seg button { min-height: 44px; min-width: 44px; }
+/* island HUD: the previous / next Amina arrows beside the picker, 37-40 px wide */
+.selnav .round.xs { width: 44px; height: 44px; min-width: 44px; }
+/* Forge: Craft needs a direct hit (a purchase), 41 px tall on the 13 mini */
+.fi-act .btn.small { min-height: 44px; }
+/* Collection: the element filter chips (All, Light, Dark ...): "All" was 40-41 px wide in effect; at least 44 px wide.
+   Their height stays (the touch slop already gives each a 44 px tall area) so the creature grid keeps its room */
+.colbar .fchips .fchip { min-width: 44px; }

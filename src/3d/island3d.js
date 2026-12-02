@@ -668,10 +668,11 @@ export function createIsland() {
      where the page gets fewer); it is measured again after the page returns from the background, when the quality
      tier changes, and after every 15 gestures at the lower resolution, so a device that has cooled down or been
      plugged in goes back to full resolution while moving. Battery saver (already at 1×) and 1× screens are unchanged. */
-  const mv = { last: 0, s: [], slow: false, low: false, timer: 0, switches: 0, gestures: 0, base: 0, verdicts: [] };
+  const mv = { last: 0, gap: 0, s: [], slow: false, low: false, timer: 0, switches: 0, gestures: 0, base: 0, verdicts: [] };
   const basePr = () => Math.min(window.devicePixelRatio || 1, tier().prCap);
   const movePr = () => Math.max(1, Math.round(basePr() * 0.7 * 100) / 100);
-  const moveResOn = () => !(A && A.Perf && A.Perf.moveRes === false);
+  // off with the player's setting (Settings: Smoother camera movement) or the test lever A.Perf.moveRes = false
+  const moveResOn = () => !(A && ((A.Perf && A.Perf.moveRes === false) || (A.State && A.State.state && A.State.state.settings && A.State.state.settings.moveRes === false)));
   function applyPr(pr) { if (R.getPixelRatio() === pr) return; R.setPixelRatio(pr); mv.switches++; occ.dirty = true; state.dirty = true; }
   function moveFrame(now) {
     // frames of one movement: under 250 ms apart, or (up to 3 s) while the player is still dragging or the camera is
@@ -679,11 +680,14 @@ export function createIsland() {
     const gap = now - mv.last, dt = mv.last && (gap < 250 || (cameraLive() && gap < 3000)) ? gap : null; mv.last = now;
     const b = basePr(); if (b !== mv.base) { mv.base = b; mv.s = []; mv.slow = false; }
     if (dt != null && !mv.low) { mv.s.push(dt); if (mv.s.length >= 10) { const med = mv.s.slice().sort((x, y) => x - y)[5], lim = Math.max(20, (A && A.Perf && A.Perf.displayMs ? A.Perf.displayMs() : 1000 / 60) * 1.2); mv.slow = med > lim; mv.verdicts.push({ t: Math.round(performance.now()), medianMs: Math.round(med * 10) / 10, limitMs: Math.round(lim * 10) / 10, slow: mv.slow }); if (mv.verdicts.length > 20) mv.verdicts.shift(); mv.s = []; } }
+    if (mv.low && !moveResOn()) { mv.low = false; applyPr(b); } // switched off mid-gesture: full resolution at once
     if (mv.slow && !mv.low && moveResOn() && movePr() < b) { mv.low = true; mv.gestures++; applyPr(movePr()); }
-    clearTimeout(mv.timer); mv.timer = setTimeout(restPr, 160);
+    // rest: 160 ms after the last moving frame, or three frame intervals on a device whose frames are further apart
+    // than that (so a slow device is not restored between two frames of the same movement)
+    if (dt != null) mv.gap = dt; clearTimeout(mv.timer); mv.timer = setTimeout(restPr, Math.min(2000, Math.max(160, 3 * (mv.gap || 0))));
   }
   const cameraLive = () => !!(A && A.UI && (A.UI.dragging || A.UI.panning > 0));
-  function restPr() { mv.timer = 0; if (!mv.low) return; if (cameraLive()) { mv.timer = setTimeout(restPr, 160); return; } /* still moving: wait */ mv.low = false; if (mv.gestures >= 15) { mv.gestures = 0; mv.slow = false; mv.s = []; } applyPr(basePr()); kick(); }
+  function restPr() { mv.timer = 0; if (!mv.low) return; if (cameraLive()) { mv.timer = setTimeout(restPr, Math.min(2000, Math.max(160, 3 * (mv.gap || 0)))); return; } /* still moving: wait */ mv.low = false; if (mv.gestures >= 15) { mv.gestures = 0; mv.slow = false; mv.s = []; } applyPr(basePr()); kick(); }
 
   /* ---- camera: same view as the 2D layer ---- */
   function setView(cam, view) {
@@ -818,7 +822,8 @@ export function createIsland() {
   const thumbQ = [], tScene = new THREE.Scene(), tCam = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 200);
   const tHemi = new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.hemi), tSun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunI);
   tSun.position.set(-9, 22, 17); tScene.add(tHemi); tScene.add(tSun); tScene.add(tSun.target); tCam.up.copy(UP);
-  let thumbsMade = 0;
+  let thumbsMade = 0, thumbsRead = 0, thumbsBlank = 0;
+  const blank = (x, px) => { const d = x.getImageData(0, 0, px, px).data; for (let i = 3; i < d.length; i += 16) if (d[i] > 8) return false; return true; };
   function thumb(sp, done) {
     const m = modelFor(sp, (x) => x); if (!m) { done(null); return; }
     if (m.wait) { MS.request(sp.type, () => thumb(sp, done)); return; } // wait for the imported model (failure: the voxel one)
@@ -840,7 +845,13 @@ export function createIsland() {
         tCam.left = mx - half; tCam.right = mx + half; tCam.top = my + half; tCam.bottom = my - half; tCam.updateProjectionMatrix();
         tSun.target.position.copy(c); tSun.position.copy(c).add(v.set(-9, 22, 17)); tSun.target.updateMatrixWorld(true);
         R.setScissorTest(true); R.setViewport(0, 0, css, css); R.setScissor(0, 0, css, css); R.setClearColor(0x000000, 0); R.clear(); R.render(tScene, tCam);
-        out = document.createElement('canvas'); out.width = out.height = px; out.getContext('2d').drawImage(cv, 0, cv.height - px, px, px, 0, 0, px, px); thumbsMade++;
+        out = document.createElement('canvas'); out.width = out.height = px; const ox = out.getContext('2d'); ox.drawImage(cv, 0, cv.height - px, px, px, 0, 0, px, px);
+        // a browser that will not copy the 3D canvas this way gives an empty picture: read the pixels back instead
+        // (same frame, same colour pipeline; the rows come bottom-up)
+        if (blank(ox, px)) { R.clear(); R.render(tScene, tCam); const gl = R.getContext(), buf = new Uint8Array(px * px * 4); gl.readPixels(0, 0, px, px, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+          const im = ox.createImageData(px, px); for (let y = 0; y < px; y++) im.data.set(buf.subarray((px - 1 - y) * px * 4, (px - y) * px * 4), y * px * 4); ox.putImageData(im, 0, 0); thumbsRead++;
+          if (blank(ox, px)) { out = null; thumbsBlank++; } }
+        if (out) thumbsMade++;
       } catch (e) { out = null; } finally { tScene.remove(m.obj); }
       const info = { kind: m.kind, file: m.kind === 'glb' ? MS.status(sp.type).url : null };
       if (!out) done(null); else out.toBlob((bl) => done(bl ? Object.assign({ src: URL.createObjectURL(bl) }, info) : null), 'image/png');
@@ -855,7 +866,7 @@ export function createIsland() {
     canvas: R.domElement, occCanvas,
     setTerrain, sync, setView, kick, setOverlay, occludedAt,
     moveRes: () => ({ slow: mv.slow, low: mv.low, pr: R.getPixelRatio(), base: basePr(), moving: movePr(), switches: mv.switches, samples: mv.s.length, verdicts: mv.verdicts.slice(), on: moveResOn() }),
-    setGhost, ghostInfo, thumb, modelSig: () => MS.signature(), thumbStats: () => ({ made: thumbsMade, queued: thumbQ.length }), // Phase 23B
+    setGhost, ghostInfo, thumb, modelSig: () => MS.signature(), thumbStats: () => ({ made: thumbsMade, readBack: thumbsRead, blank: thumbsBlank, queued: thumbQ.length }), // Phase 23B
     redraw() { state.dirty = true; kick(); },
     // Phase 14: where each imported building model stands, against its building's footprint (tests and the report)
     falls() { return terr ? terr.falls.map((f) => ({ sx: f.sx, sz: f.sz, x: f.x, z: f.z, y0: f.y0, y1: f.y1 })) : []; },

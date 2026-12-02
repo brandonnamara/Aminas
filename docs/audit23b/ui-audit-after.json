@@ -1,0 +1,1029 @@
+{
+ "note": "Chromium landscape at iPhone CSS sizes with simulated safe areas; not Safari or an iPhone. Sizes are the control's own box; padding around it can make the effective target larger.",
+ "results": [
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 12,
+   "under32": 3,
+   "controls": 16,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 128×30",
+    "[map] \"Island map\" 34×23",
+    "[wallet] \"Wallet: currencies and e\" 248×29"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[ask] \"Ask The Entity\" 43×44",
+    "[settings] \"Settings\" 43×44"
+   ],
+   "areas": 16,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "island HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 3,
+   "controls": 9,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 128×30",
+    "[map] \"Island map\" 34×23",
+    "[wallet] \"Wallet: currencies and e\" 248×29"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[ask] \"Ask The Entity\" 43×44",
+    "[settings] \"Settings\" 43×44"
+   ],
+   "areas": 9,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "building controls"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 4,
+   "controls": 12,
+   "small": [
+    "[dIsle] \"Sanctuary\" 69×28",
+    "[dIsle] \"Wilds\" 46×28",
+    "[dIsle] \"Reach\" 48×28",
+    "[dIsle] \"Crown\" 50×28"
+   ],
+   "eff44": 1,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[dSel] \"The HeartwoodIsland \" 168×44"
+   ],
+   "areas": 11,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "dungeon list"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 5,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "endgame hub"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 15,
+   "under32": 10,
+   "controls": 28,
+   "small": [
+    "[colSet] \"All\" 44×26",
+    "[colSet] \"Light 1/6\" 62×26",
+    "[colSet] \"Dark 1/6\" 60×26",
+    "[colSet] \"Nature 0/9\" 73×26",
+    "[colSet] \"Fire 0/12\" 62×26",
+    "[colSet] \"Water 1/9\" 67×26",
+    "[colSet] \"Earth 0/6\" 66×26",
+    "[colSet] \"Wind 1/3\" 63×26"
+   ],
+   "eff44": 3,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[cxOpen] \"Milestones 1\" 157×44",
+    "[bag] \"Bag\" 84×44",
+    "[close] \"Close\" 74×44"
+   ],
+   "areas": 22,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "collection"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 15,
+   "under32": 5,
+   "controls": 15,
+   "small": [
+    "[dTab] \"About\" 55×26",
+    "[dTab] \"Battle\" 54×26",
+    "[dTab] \"Moves\" 58×26",
+    "[dTab] \"Gear\" 48×26",
+    "[dTab] \"Growth\" 62×26"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[ask] \"Ask The Entity\" 43×44",
+    "[settings] \"Settings\" 43×44"
+   ],
+   "areas": 16,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "creature details"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 6,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 2,
+   "areas": 8,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "equipment (Forge)"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 7,
+   "controls": 13,
+   "small": [
+    "[m21Tab] \"Aminas\" 64×26",
+    "[m21Tab] \"Starlight shop\" 98×26",
+    "[m21Tab] \"Rewards\" 69×26",
+    "[m21Cat] \"Auras 1/6\" 67×26",
+    "[m21Cat] \"Colour appearances 0/6\" 143×26",
+    "[m21Cat] \"Island decorations 0/6\" 134×26",
+    "[m21Cat] \"Titles 0/4\" 68×26"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 9,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "cosmetic shop"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 8,
+   "under32": 5,
+   "controls": 8,
+   "small": [
+    "[setPref] \"Music\" 39×22",
+    "[setPref] \"Sound effects\" 39×22",
+    "[setPref] \"Reduce motion\" 39×22",
+    "[setPref] \"Show the build grid all \" 39×22",
+    "[setPref] \"3D creatures\" 39×22"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 8,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "settings"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 2,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 2,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "moving your save"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 1,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 1,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 1,
+   "effAll": [
+    "[bRetreat] \"Leave the battle\" 44×44 (direct hit)"
+   ],
+   "areas": 8,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "battle HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 15,
+   "under32": 3,
+   "controls": 19,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 128×30",
+    "[map] \"Island map\" 34×23",
+    "[wallet] \"Wallet: currencies and e\" 248×29"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 3,
+   "device": "iPhone SE (3rd gen)",
+   "screen": "dialogue (story scene)"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 12,
+   "under32": 3,
+   "controls": 16,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 128×30",
+    "[map] \"Island map\" 122×23",
+    "[wallet] \"Wallet: currencies and e\" 248×29"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[ask] \"Ask The Entity\" 43×44",
+    "[settings] \"Settings\" 43×44"
+   ],
+   "areas": 16,
+   "device": "iPhone 13 mini",
+   "screen": "island HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 3,
+   "controls": 9,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 128×30",
+    "[map] \"Island map\" 122×23",
+    "[wallet] \"Wallet: currencies and e\" 248×29"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[ask] \"Ask The Entity\" 43×44",
+    "[settings] \"Settings\" 43×44"
+   ],
+   "areas": 9,
+   "device": "iPhone 13 mini",
+   "screen": "building controls"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 4,
+   "controls": 11,
+   "small": [
+    "[dIsle] \"Sanctuary\" 69×28",
+    "[dIsle] \"Wilds\" 46×28",
+    "[dIsle] \"Reach\" 48×28",
+    "[dIsle] \"Crown\" 50×28"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[dSel] \"The Resonance ScarBa\" 168×33",
+    "[dSel] \"The HeartwoodIsland \" 168×44"
+   ],
+   "areas": 11,
+   "device": "iPhone 13 mini",
+   "screen": "dungeon list"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 5,
+   "device": "iPhone 13 mini",
+   "screen": "endgame hub"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 15,
+   "under32": 10,
+   "controls": 28,
+   "small": [
+    "[colSet] \"All\" 44×26",
+    "[colSet] \"Light 1/6\" 62×26",
+    "[colSet] \"Dark 1/6\" 60×26",
+    "[colSet] \"Nature 0/9\" 73×26",
+    "[colSet] \"Fire 0/12\" 62×26",
+    "[colSet] \"Water 1/9\" 67×26",
+    "[colSet] \"Earth 0/6\" 66×26",
+    "[colSet] \"Wind 1/3\" 63×26"
+   ],
+   "eff44": 3,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[cxOpen] \"Milestones 1\" 157×44",
+    "[bag] \"Bag\" 84×44",
+    "[close] \"Close\" 74×44"
+   ],
+   "areas": 22,
+   "device": "iPhone 13 mini",
+   "screen": "collection"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 10,
+   "under32": 5,
+   "controls": 14,
+   "small": [
+    "[dTab] \"About\" 56×26",
+    "[dTab] \"Battle\" 54×26",
+    "[dTab] \"Moves\" 59×26",
+    "[dTab] \"Gear\" 49×26",
+    "[dTab] \"Growth\" 63×26"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[vPlay] \"Ouch\" 71×36",
+    "[vPlay] \"Cheer\" 71×36"
+   ],
+   "areas": 12,
+   "device": "iPhone 13 mini",
+   "screen": "creature details"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 6,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 2,
+   "areas": 8,
+   "device": "iPhone 13 mini",
+   "screen": "equipment (Forge)"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 7,
+   "controls": 13,
+   "small": [
+    "[m21Tab] \"Aminas\" 64×26",
+    "[m21Tab] \"Starlight shop\" 98×26",
+    "[m21Tab] \"Rewards\" 69×26",
+    "[m21Cat] \"Auras 1/6\" 67×26",
+    "[m21Cat] \"Colour appearances 0/6\" 143×26",
+    "[m21Cat] \"Island decorations 0/6\" 134×26",
+    "[m21Cat] \"Titles 0/4\" 68×26"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 9,
+   "device": "iPhone 13 mini",
+   "screen": "cosmetic shop"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 8,
+   "under32": 5,
+   "controls": 8,
+   "small": [
+    "[setPref] \"Music\" 39×22",
+    "[setPref] \"Sound effects\" 39×22",
+    "[setPref] \"Reduce motion\" 39×22",
+    "[setPref] \"Show the build grid all \" 39×22",
+    "[setPref] \"3D creatures\" 39×22"
+   ],
+   "eff44": 1,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[setPref] \"3D creatures\" 44×35"
+   ],
+   "areas": 8,
+   "device": "iPhone 13 mini",
+   "screen": "settings"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 2,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 2,
+   "device": "iPhone 13 mini",
+   "screen": "moving your save"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 1,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 1,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 1,
+   "effAll": [
+    "[bRetreat] \"Leave the battle\" 44×44 (direct hit)"
+   ],
+   "areas": 8,
+   "device": "iPhone 13 mini",
+   "screen": "battle HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 15,
+   "under32": 3,
+   "controls": 19,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 128×30",
+    "[map] \"Island map\" 122×23",
+    "[wallet] \"Wallet: currencies and e\" 248×29"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 3,
+   "device": "iPhone 13 mini",
+   "screen": "dialogue (story scene)"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 6,
+   "under32": 3,
+   "controls": 16,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 129×31",
+    "[map] \"Island map\" 128×24",
+    "[wallet] \"Wallet: currencies and e\" 251×29"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 16,
+   "device": "iPhone 15",
+   "screen": "island HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 3,
+   "controls": 9,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 129×31",
+    "[map] \"Island map\" 128×24",
+    "[wallet] \"Wallet: currencies and e\" 251×29"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 9,
+   "device": "iPhone 15",
+   "screen": "building controls"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 4,
+   "controls": 12,
+   "small": [
+    "[dIsle] \"Sanctuary\" 72×28",
+    "[dIsle] \"Wilds\" 48×28",
+    "[dIsle] \"Reach\" 51×28",
+    "[dIsle] \"Crown\" 52×28"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 11,
+   "device": "iPhone 15",
+   "screen": "dungeon list"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 5,
+   "device": "iPhone 15",
+   "screen": "endgame hub"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 15,
+   "under32": 10,
+   "controls": 28,
+   "small": [
+    "[colSet] \"All\" 44×28",
+    "[colSet] \"Light 1/6\" 63×28",
+    "[colSet] \"Dark 1/6\" 61×28",
+    "[colSet] \"Nature 0/9\" 74×28",
+    "[colSet] \"Fire 0/12\" 63×28",
+    "[colSet] \"Water 1/9\" 68×28",
+    "[colSet] \"Earth 0/6\" 67×28",
+    "[colSet] \"Wind 1/3\" 64×28"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 22,
+   "device": "iPhone 15",
+   "screen": "collection"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 10,
+   "under32": 5,
+   "controls": 14,
+   "small": [
+    "[dTab] \"About\" 59×28",
+    "[dTab] \"Battle\" 57×28",
+    "[dTab] \"Moves\" 62×28",
+    "[dTab] \"Gear\" 51×28",
+    "[dTab] \"Growth\" 65×28"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[vPlay] \"Ouch\" 74×41",
+    "[vPlay] \"Cheer\" 74×41"
+   ],
+   "areas": 12,
+   "device": "iPhone 15",
+   "screen": "creature details"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 6,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 2,
+   "areas": 8,
+   "device": "iPhone 15",
+   "screen": "equipment (Forge)"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 7,
+   "controls": 13,
+   "small": [
+    "[m21Tab] \"Aminas\" 67×28",
+    "[m21Tab] \"Starlight shop\" 102×28",
+    "[m21Tab] \"Rewards\" 73×28",
+    "[m21Cat] \"Auras 1/6\" 67×28",
+    "[m21Cat] \"Colour appearances 0/6\" 144×28",
+    "[m21Cat] \"Island decorations 0/6\" 135×28",
+    "[m21Cat] \"Titles 0/4\" 69×28"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 9,
+   "device": "iPhone 15",
+   "screen": "cosmetic shop"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 8,
+   "under32": 5,
+   "controls": 8,
+   "small": [
+    "[setPref] \"Music\" 41×23",
+    "[setPref] \"Sound effects\" 41×23",
+    "[setPref] \"Reduce motion\" 41×23",
+    "[setPref] \"Show the build grid all \" 41×23",
+    "[setPref] \"3D creatures\" 41×23"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 8,
+   "device": "iPhone 15",
+   "screen": "settings"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 2,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 2,
+   "device": "iPhone 15",
+   "screen": "moving your save"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 1,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 1,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 1,
+   "effAll": [
+    "[bRetreat] \"Leave the battle\" 44×44 (direct hit)"
+   ],
+   "areas": 8,
+   "device": "iPhone 15",
+   "screen": "battle HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 3,
+   "controls": 19,
+   "small": [
+    "[profile] \"Player Rank 25, open pro\" 129×31",
+    "[map] \"Island map\" 128×24",
+    "[wallet] \"Wallet: currencies and e\" 251×29"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 3,
+   "device": "iPhone 15",
+   "screen": "dialogue (story scene)"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 7,
+   "under32": 2,
+   "controls": 18,
+   "small": [
+    "[map] \"Island map\" 140×26",
+    "[wallet] \"Wallet: currencies and e\" 257×30"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[zoom] \"Zoom in\" 44×44",
+    "[zoom] \"Zoom out\" 44×44"
+   ],
+   "areas": 18,
+   "device": "iPhone 15 Pro Max",
+   "screen": "island HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 10,
+   "under32": 2,
+   "controls": 11,
+   "small": [
+    "[map] \"Island map\" 140×26",
+    "[wallet] \"Wallet: currencies and e\" 257×30"
+   ],
+   "eff44": 2,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "effAll": [
+    "[zoom] \"Zoom in\" 44×44",
+    "[zoom] \"Zoom out\" 44×44"
+   ],
+   "areas": 11,
+   "device": "iPhone 15 Pro Max",
+   "screen": "building controls"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 4,
+   "controls": 12,
+   "small": [
+    "[dIsle] \"Sanctuary\" 79×28",
+    "[dIsle] \"Wilds\" 52×28",
+    "[dIsle] \"Reach\" 55×28",
+    "[dIsle] \"Crown\" 57×28"
+   ],
+   "eff44": 1,
+   "eff32": 1,
+   "effSmall": [
+    "[dSel] \"The Windworn StairBa\" 193×28"
+   ],
+   "risky": 0,
+   "effAll": [
+    "[dSel] \"The Windworn StairBa\" 193×28"
+   ],
+   "areas": 12,
+   "device": "iPhone 15 Pro Max",
+   "screen": "dungeon list"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 5,
+   "device": "iPhone 15 Pro Max",
+   "screen": "endgame hub"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 15,
+   "under32": 10,
+   "controls": 28,
+   "small": [
+    "[colSet] \"All\" 44×30",
+    "[colSet] \"Light 1/6\" 64×30",
+    "[colSet] \"Dark 1/6\" 62×30",
+    "[colSet] \"Nature 0/9\" 76×30",
+    "[colSet] \"Fire 0/12\" 64×30",
+    "[colSet] \"Water 1/9\" 69×30",
+    "[colSet] \"Earth 0/6\" 68×30",
+    "[colSet] \"Wind 1/3\" 65×30"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 28,
+   "device": "iPhone 15 Pro Max",
+   "screen": "collection"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 10,
+   "under32": 5,
+   "controls": 15,
+   "small": [
+    "[dTab] \"About\" 64×30",
+    "[dTab] \"Battle\" 62×30",
+    "[dTab] \"Moves\" 67×30",
+    "[dTab] \"Gear\" 56×30",
+    "[dTab] \"Growth\" 71×30"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 12,
+   "device": "iPhone 15 Pro Max",
+   "screen": "creature details"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 6,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 2,
+   "areas": 8,
+   "device": "iPhone 15 Pro Max",
+   "screen": "equipment (Forge)"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 7,
+   "controls": 14,
+   "small": [
+    "[m21Tab] \"Aminas\" 73×30",
+    "[m21Tab] \"Starlight shop\" 112×30",
+    "[m21Tab] \"Rewards\" 79×30",
+    "[m21Cat] \"Auras 1/6\" 69×30",
+    "[m21Cat] \"Colour appearances 0/6\" 145×30",
+    "[m21Cat] \"Island decorations 0/6\" 137×30",
+    "[m21Cat] \"Titles 0/4\" 70×30"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 9,
+   "device": "iPhone 15 Pro Max",
+   "screen": "cosmetic shop"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 9,
+   "under32": 6,
+   "controls": 9,
+   "small": [
+    "[setPref] \"Music\" 45×26",
+    "[setPref] \"Sound effects\" 45×26",
+    "[setPref] \"Reduce motion\" 45×26",
+    "[setPref] \"Show the build grid all \" 45×26",
+    "[setPref] \"3D creatures\" 45×26",
+    "[setPref] \"3D voxel island\" 45×26"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 8,
+   "device": "iPhone 15 Pro Max",
+   "screen": "settings"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 2,
+   "under32": 0,
+   "controls": 2,
+   "small": [],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 2,
+   "device": "iPhone 15 Pro Max",
+   "screen": "moving your save"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 1,
+   "under32": 0,
+   "controls": 8,
+   "small": [],
+   "eff44": 1,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 1,
+   "effAll": [
+    "[bRetreat] \"Leave the battle\" 44×44 (direct hit)"
+   ],
+   "areas": 8,
+   "device": "iPhone 15 Pro Max",
+   "screen": "battle HUD"
+  },
+  {
+   "sideways": false,
+   "inUnsafe": [],
+   "offscreen": [],
+   "under44": 10,
+   "under32": 2,
+   "controls": 21,
+   "small": [
+    "[map] \"Island map\" 140×26",
+    "[wallet] \"Wallet: currencies and e\" 257×30"
+   ],
+   "eff44": 0,
+   "eff32": 0,
+   "effSmall": [],
+   "risky": 0,
+   "areas": 3,
+   "device": "iPhone 15 Pro Max",
+   "screen": "dialogue (story scene)"
+  }
+ ],
+ "errors": []
+}

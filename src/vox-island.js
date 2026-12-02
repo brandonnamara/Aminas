@@ -230,12 +230,16 @@
       const spec = { type: b.type, art: d.art || d.id, cat: d.cat, level: lv, state, rot: 0, w0: d.w, h0: d.h };
       const fill = (t) => { thumbWait.delete(key); if (t) thumbs.set(key, t); else V.thumbFallbacks++;
         document.querySelectorAll('[data-t3="' + key + '"]').forEach((el) => { el.outerHTML = t ? '<img class="thumb thumb3d" alt="" draggable="false" data-model="' + t.kind + '" src="' + t.src + '">' : A.UI.thumb2d(Object.assign({}, b, { level: lv, state })); }); };
-      thumbWait.set(key, setTimeout(() => { if (thumbWait.has(key)) fill(null); }, 8000)); // never left blank
+      // never left blank: if the 3D island stops drawing (another screen, lost context) the 2D picture stands in after
+      // 8 s; while it is still drawing, the picture is only slow (a busy or slow device), so it keeps waiting for the
+      // 3D one (23B closeout: the timeout had put old 2D pictures in a slow catalogue)
+      const guard = () => { if (!thumbWait.has(key)) return; if (thumbReady()) thumbWait.set(key, setTimeout(guard, 8000)); else fill(null); };
+      thumbWait.set(key, setTimeout(guard, 8000));
       ctrl.thumb(spec, (t) => { if (thumbWait.has(key)) { clearTimeout(thumbWait.get(key)); fill(t); } });
     }
     return { key };
   };
-  V.thumbStats = () => ({ cached: thumbs.size, waiting: thumbWait.size, fallbacks: V.thumbFallbacks, made: ctrl && ctrl.thumbStats ? ctrl.thumbStats().made : 0 });
+  V.thumbStats = () => ({ cached: thumbs.size, waiting: thumbWait.size, fallbacks: V.thumbFallbacks, made: ctrl && ctrl.thumbStats ? ctrl.thumbStats().made : 0, readBack: ctrl && ctrl.thumbStats ? ctrl.thumbStats().readBack : 0, blank: ctrl && ctrl.thumbStats ? ctrl.thumbStats().blank : 0 });
   V.falls = () => (ctrl && ctrl.falls ? ctrl.falls() : []);
   V.spinModels = (dt) => ctrl && ctrl.spinModels && ctrl.spinModels(dt);
 })(typeof window !== 'undefined' ? window : globalThis);
