@@ -51,7 +51,7 @@ To decide for production:
 | `noindex` | yes (agreed) | **Your choice.** Keep it if the game should not appear in search results; remove it for a public launch |
 | Minification | off (23A: 0.22–0.27 MB smaller, no measurable gain) | off |
 | Header rules (`vercel.json`) | `sw.js` and `index.html` never cached; `nosniff`, `no-referrer` | same |
-| Release size | 209 files, 16.1 MB (10.0 MB compressed); a phone stores core + lite | same |
+| Release size | 210 files, 16.1 MB (10.0 MB compressed); a phone stores core + lite | same |
 | Phase 16A opening | off | off |
 
 ## 4. Production deployment strategy
