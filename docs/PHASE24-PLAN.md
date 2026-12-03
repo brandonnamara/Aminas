@@ -1,6 +1,6 @@
 # Phase 24 — Release-candidate plan (plan only)
 
-**Status: proposal for your approval. Nothing in this plan has been implemented or deployed.** Phase 24 starts only
+**Status: superseded by `docs/PHASE24.md` (the release candidate is built and on the testing address). The production steps here are still awaiting approval.** Phase 24 starts only
 after:
 * physical-device acceptance (your second iPhone session, checklist section 32);
 * any reproducible release-blocking defect from it is fixed;

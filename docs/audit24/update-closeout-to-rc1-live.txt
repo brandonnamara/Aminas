@@ -1,0 +1,8 @@
+  ok  the installed 23B closeout deployment (7d0f813d9d9f) opens from its offline copy (7d0f813d9d9f, 1073 ms to the title)
+FAIL  it finds the v1.0.0-rc.1 update on the testing address and prepares it beside it in 4.3 s: 4 files downloaded, 200 copied
+FAIL  Restart to update: now on v1.0.0-rc.1 (a3248c65c720) in 6.8 s, the save exactly as it was (changed: o19); footer ".1 · saves on this device only"
+  ok  caches: the candidate and the kept closeout: aminas-app-7d0f813d9d9f, aminas-app-a3248c65c720, aminas-meta, aminas-pack-7d0f813d9d9f-lite, aminas-pack-a3248c65c720-lite
+  ok  offline after the update: the candidate opens and draws the 3D island
+  ok  no page errors
+
+installed-app update on the testing address: 4 passed, 2 failed

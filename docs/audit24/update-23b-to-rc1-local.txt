@@ -1,0 +1,11 @@
+  ok  the Phase 23B release is installed and offline-ready (6777d7701f3e)
+  ok  the v1.0.0-rc.1 update downloads only what changed: 8 files fetched, 196 copied from 23B (272 KB served: /build-info.js, /index.html, /src/3d/island3d.js, /src/data.js, /src/offline22a.js, /src/ui-touch23b.css, /src/ui.js, /src/vox-island.js)
+  ok  prepared beside the working version: aminas-app-6777d7701f3e, aminas-app-a3248c65c720, aminas-meta, aminas-pack-6777d7701f3e-lite, aminas-pack-a3248c65c720-lite
+  ok  Restart to update: now on v1.0.0-rc.1 (a3248c65c720), the save exactly as it was
+  ok  no developer shortcuts in v1.0.0-rc.1: channel rc, developer tools off, no developer scenarios
+  ok  the 23B version is kept for recovery: aminas-app-6777d7701f3e, aminas-app-a3248c65c720, aminas-meta, aminas-pack-6777d7701f3e-lite, aminas-pack-a3248c65c720-lite
+  ok  offline: v1.0.0-rc.1 opens from its offline copy and draws the 3D island
+  ok  recovery: with v1.0.0-rc.1's stored files damaged, the kept 23B version opens instead, with the save (6777d7701f3e)
+  ok  no page errors
+
+23B -> v1.0.0-rc.1 update: 9 passed, 0 failed
