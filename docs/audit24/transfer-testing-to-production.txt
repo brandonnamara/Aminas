@@ -1,0 +1,12 @@
+  ok  testing app (1.0.0-rc.1, a3248c65c720): holds a full end-game save (campaign complete, 7 level-60 Aminas, Mastery, Starlight cosmetic, Elite and Duo records) and exports it (aminas-save-Rowan-20261203-1141.json, 21832 characters)
+  ok  production (1.0.0, 6e2f80f05471) starts with no save: the testing save does not cross addresses by itself
+  ok  production already has its own game ("Production"); its backup is exported first, as the guide says (4015 characters)
+  ok  reading the file shows what is in it and changes nothing yet ({"name":"Rowan","rank":30,"aminas":7,"best":{"sp":"lumifern","name":"Lumifern","lv":60},"starter":"Lumifern","gold":123456,"food":25384,"gems":876,"dungeons":40)
+  ok  after confirming, the production save matches the testing save part for part: Aminas, levels, XP, equipment, Mastery, cosmetics, buildings, currencies, campaign, trials, achievements, islands
+  ok  it is stored: after a reload production loads the transferred save unchanged
+  ok  the transferred end-game save plays: Continue opens its island in 3D
+  ok  Undo last import brings back the production game that was there ("Production"): nothing was destroyed
+  ok  the testing app still has its own save, unchanged (separate storage both ways)
+  ok  no page errors
+
+testing → production transfer: 10 passed, 0 failed  [computer-based; not an iPhone, not Safari]

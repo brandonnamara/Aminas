@@ -1,15 +1,28 @@
-# Production deployment configuration (prepared, not deployed)
+# Production deployment
 
-**Nothing here has been deployed.** The production project does not exist yet. It is created only after the project
-owner gives explicit final approval. The testing project (`aminas-testing`, https://aminas-testing.vercel.app) is
-separate and stays as it is.
+**Live: https://aminas-light-and-shadow.vercel.app** — Vercel project `aminas-light-and-shadow` (account
+`brandonnamara-5237`), created 3 December 2026 with the project owner's approval. First production deployment
+`dpl_C7H85wkg1ZNQc7cJCcjxmfEZGxuD`, 11:31 UTC: v1.0.0, build `6e2f80f05471`, from tag `v1.0.0` (commit `b6c5169`),
+deployed with **`vercel.noindex.json`** (noindex kept for the initial release period, as the owner decided). Public, no
+sign-in protection. Not connected to Git: pushing never deploys.
+
+The testing project (`aminas-testing`, https://aminas-testing.vercel.app) is separate and stays as it is (v1.0.0-rc.1,
+`a3248c65c720`).
+
+## Recovery artefacts
+
+* Tag `v1.0.0-rc.1` (commit `e1bd899`) rebuilds the validated candidate `a3248c65c720` with
+  `node tools/build-release.js --channel rc --approved --rc 1`; the same build is live on the testing project.
+* Tag `v1.0.0` (commit `b6c5169`) rebuilds `6e2f80f05471` byte for byte with
+  `node tools/build-release.js --channel prod --approved` (checked: identical output).
+* Tag `main-pre-1.0.0` and branch `backup/main-0fc9e368` keep the old `main`.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `vercel.json` | Production headers. The testing headers minus `X-Robots-Tag: noindex`, so search engines may list the game. Use it for a public launch |
-| `vercel.noindex.json` | The same with `noindex, nofollow` kept, for a private launch. Rename it to `vercel.json` to use it |
+| `vercel.json` | Production headers without `X-Robots-Tag: noindex`, for when the owner decides to allow search engines |
+| `vercel.noindex.json` | The same with `noindex, nofollow`. **In use for v1.0.0** (copied as `vercel.json` into the upload folder) |
 | `.vercelignore` | Keeps `.env*`, `.vercel`, logs and `node_modules` out of the upload |
 
 Both configurations:
@@ -27,17 +40,10 @@ HTTPS and HSTS are Vercel's defaults. The service worker is served from the root
 
 ## Project name
 
-Suggested: `aminas-light-and-shadow`.
+`aminas-light-and-shadow`, granted exactly as requested on 3 December 2026 (the address had answered
+`404 DEPLOYMENT_NOT_FOUND` before). Saves and Home Screen installs belong to this address, so it should be kept.
 
-On 3 December 2026, https://aminas-light-and-shadow.vercel.app answered `404 DEPLOYMENT_NOT_FOUND`, so no Vercel
-deployment uses that name now. Whether Vercel grants it is only known when the project is created. If it is taken,
-Vercel adds a suffix, as it did for `leonida-atlas-green`. `aminas.vercel.app` is already in use by someone else.
-
-The account holds `aminas-testing`, `echoes-of-aether-game` and `leonida-atlas`, and nothing was changed in any of
-them. **The production address should be decided once and kept:** saves and Home Screen installs belong to an address.
-A custom domain is better chosen before launch than after.
-
-## Steps, after approval
+## Steps (as followed for v1.0.0; repeat for each release)
 
 1. From the approved commit, run `node tools/build-release.js --channel prod --approved --out <dir>`. It is stamped
    v1.0.0 and must print `valid`.
@@ -55,6 +61,10 @@ A custom domain is better chosen before launch than after.
 7. The project owner installs it on the iPhone, from the production address, and checks it.
 
 ## Rollback
+
+There is no earlier production deployment yet. For v1.0.0 itself, the fallback is the release candidate: build it from
+`v1.0.0-rc.1` and deploy it to this project. It has the same save schema (6), so it opens every v1.0.0 save. For any
+later release, roll back to the previous production deployment as below.
 
 * **Hosting:** in Vercel → the production project → Deployments, "Promote to Production" on the previous good
   deployment. With the CLI, `vercel rollback <deployment-url>` does the same in seconds. Installed apps then see the

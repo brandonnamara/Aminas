@@ -1,0 +1,35 @@
+# HTTPS, headers, files (Node fetch)
+  ok  HTTP redirects to HTTPS (308 → https://aminas-light-and-shadow.vercel.app/)
+  ok  HTTPS 200 with HSTS (max-age=63072000; includeSubDomains; preload)
+  ok  search engine indexing disabled: X-Robots-Tag "noindex, nofollow" on the page
+  ok  serving build 6e2f80f05471: version 1.0.0, channel prod, developer tools off, save schema 6
+  ok  asset availability: 210/210 files served with the right SHA-256 and size
+  ok  X-Robots-Tag noindex on every file ({"noindex":210})
+  ok  sw.js: never cached (no-cache, no-store, must-revalidate), Service-Worker-Allowed "/", JavaScript, names the build
+  ok  manifest served as application/manifest+json; charset=utf-8
+  ok  models served as model/gltf-binary
+  ok  nosniff and no-referrer
+  ok  developer and private paths are not served (15 checked, all 404)
+  ok  public: no sign-in protection (200 without credentials)
+
+# A new player in headless Chromium as an iPhone (landscape, touch, iPhone user agent; not Safari)
+  ok  title screen in 2785 ms; footer "v1.0.0 · saves on this device only"
+  ok  developer-tool restrictions: D.DEV_TOOLS false, no opening-preview switch, no build label on the title screen
+  ok  developer switches in the address (?dev=1&debug=1&proto15=1#dev) do nothing
+  ok  installation requirements: secure context, manifest "Aminas: Light & Shadow" (standalone, landscape, 4 icons, all served), Apple touch icon and Home Screen tags
+  ok  service worker registered with scope https://aminas-light-and-shadow.vercel.app/
+  ok  offline preparation: ready in 14 s (aminas-app-6e2f80f05471, aminas-meta, aminas-pack-6e2f80f05471-lite; 6.9 MB stored)
+  ok  a first visit has no save and offers New game only
+  ok  onboarding: name entry, intro, the first conversation, then the starter choice (lumifern, umbrit)
+  ok  onboarding ends on the island: Rowan with lumifern (1 Amina)
+  ok  island rendering: the 3D voxel island draws (74 draw calls, 133568 triangles)
+  ok  save created (2508 characters) and loaded after a reload with Continue: Rowan, lumifern
+  ok  on day one the first dungeon asks for the Sunlit Hollow to be restored first (the opening task)
+FAIL  battle rendering: the first dungeon battle (entered with "Enter · battle 1" → "Enter the dungeon" → "Fight") draws in 3D (0 voxel cubes) with 3 move buttons
+  ok  building-model consistency: all 29 buildings use the same model for the catalogue picture and the Build Mode ghost (hatchery, farm, hab_fire imported; the rest voxel)
+  ok  save export (aminas-save-Rowan-20261203-1138.json, 5953 characters) and import restore the save; Undo last import available: true
+  ok  offline startup: with the network off the game opens (6e2f80f05471, controlled by the service worker), continues the save and draws the 3D island (75 draw calls)
+  ok  no request to any other site
+  ok  no page errors
+
+production https://aminas-light-and-shadow.vercel.app/ (6e2f80f05471): 29 passed, 1 failed  [computer-based; not an iPhone, not Safari]

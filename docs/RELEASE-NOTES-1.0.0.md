@@ -1,5 +1,8 @@
 # Aminas: Light & Shadow 1.0.0
 
+**Play at https://aminas-light-and-shadow.vercel.app** — open it in Safari on your iPhone, then Share → Add to Home
+Screen. Released 3 December 2026.
+
 Welcome to the sanctuary. Aminas is a monster-collecting adventure on floating voxel islands. You befriend and raise
 creatures called Aminas, build their home, and follow the light and shadow across four islands.
 
@@ -56,8 +59,15 @@ All modes are played on your phone. There is no online multiplayer.
 * No ads, no tracking, no account. Your progress is stored on your phone only, so use **Export save file** in Settings
   to keep a copy or to move your save to another phone or address.
 
+## Coming from the testing app?
+The released game has its own address and its own storage. Export your save from the testing app (Settings → Export
+save file) and import it into the released game (Settings → Import save file). Everything carries over. The player
+guide has the steps.
+
 ## Good to know
-* Your save lives on this phone, in this app. Export it from time to time.
+* Aminas is a web app installed from Safari. It is not in the App Store.
+* Your save lives on this phone, in this app. There is no cloud save: export it from time to time.
 * Saves do not move between Safari and the Home Screen app, or between addresses, without Export and Import.
 * The first visit needs a connection.
 * A short pause can happen the first time a building model loads or as a battle starts.
+* Long sessions warm the phone like any 3D game; Battery Saver helps.

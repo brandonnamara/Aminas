@@ -1,0 +1,16 @@
+  ok  build-info: version 1.0.0, channel prod, developer tools off, save schema 6, build 6e2f80f05471
+  ok  src/data.js: D.VERSION = '1.0.0', D.DEV_TOOLS = false
+  ok  asset hashes: all 210 inventoried files match their SHA-256 and size
+  ok  no file outside the inventory except the generated service worker: asset-inventory.json, sw.js
+  ok  no developer files (tests, tools, docs, deploy, .env, source maps, package files, developer panels): none; reviewed and kept: src/ui-dev8.js, src/vendor/three-0.170.0/README.md
+  ok  no secrets, keys, tokens, private paths or account names in 131 text files
+  ok  no external dependency: no script, style, import, fetch or url() to another site
+  ok  three.js is local (3 files under vendor/three) with its LICENSE
+  ok  licence notice: src/vendor/three-0.170.0/LICENSE (MIT, "three.js authors")
+  ok  manifest manifest.webmanifest: "Aminas: Light & Shadow", standalone, landscape, start ./, scope ./, 4 icons present
+  ok  Home Screen tags and Apple touch icon in index.html
+  ok  service worker: names build 6e2f80f05471, handles fetch, and lists all 210 files
+  ok  unminified: every game script keeps its source lines
+  ok  against proj/site: only asset-inventory.json, build-info.js, src/data.js, sw.js differ (the version stamp and what records it)
+
+artifact 6e2f80f05471: 14 passed, 0 failed

@@ -1,0 +1,13 @@
+  ok  the v1.0.0-rc.1 release is installed and offline-ready (a3248c65c720)
+  ok  the v1.0.0 update downloads only what changed: 2 files fetched, 202 copied from rc.1 (46 KB served: /build-info.js, /src/data.js)
+  ok  prepared beside the working version: aminas-app-6e2f80f05471, aminas-app-a3248c65c720, aminas-meta, aminas-pack-6e2f80f05471-lite, aminas-pack-a3248c65c720-lite
+  ok  Restart to update: now on v1.0.0 (6e2f80f05471), the save exactly as it was
+  ok  title-screen footer: "v1.0.0 · saves on this device only"
+  ok  Settings diagnostics still show version, channel and build: "v1.0.0 · save schema 6 · offline · no ads, no tracking · prod build 6e2f80f05471Title"
+  ok  no developer shortcuts in v1.0.0: channel prod, developer tools off, no developer scenarios
+  ok  the rc.1 version is kept for recovery: aminas-app-6e2f80f05471, aminas-app-a3248c65c720, aminas-meta, aminas-pack-6e2f80f05471-lite, aminas-pack-a3248c65c720-lite
+  ok  offline: v1.0.0 opens from its offline copy and draws the 3D island
+  ok  recovery: with v1.0.0's stored files damaged, the kept rc.1 version opens instead, with the save (a3248c65c720)
+  ok  no page errors
+
+v1.0.0-rc.1 -> v1.0.0 update: 11 passed, 0 failed

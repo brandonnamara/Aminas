@@ -478,6 +478,20 @@ release. Record what you see; nothing is estimated from it.
 4. [ ] If it got warm: 15 more minutes with Battery Saver on, and the same notes.
 5. [ ] Optional: the same on another iPhone model, if one is available.
 
+## 34. Production v1.0.0 (https://aminas-light-and-shadow.vercel.app)
+
+Not yet done on an iPhone; everything so far on production was checked on a computer.
+1. [ ] **Before anything:** in the testing app, Settings → Export save file → Save to Files.
+2. [ ] Open https://aminas-light-and-shadow.vercel.app in Safari, Share → Add to Home Screen, open the new icon. It is a
+   separate app from the testing one: both icons can stay.
+3. [ ] The title screen reads "v1.0.0 · saves on this device only". Settings shows "prod build 6e2f80f05471".
+4. [ ] Settings → Offline play reaches "ready". Then airplane mode, close the app fully, reopen: it starts and the 3D
+   island draws.
+5. [ ] Settings → Import save file → your testing export. Check the preview, confirm, and check your collection,
+   island and progress. (Undo last import is there if anything looks wrong.)
+6. [ ] Play about 10 minutes: island, Build Mode, a battle. Note temperature and anything odd.
+7. [ ] Open the testing app: your testing save is still there, unchanged.
+
 ## When you have finished
 
 Use **Restore my save** in the Developer panel, then check that your own island is back. You also have the exported
