@@ -219,7 +219,7 @@
     stage().innerHTML = '<div class="screen">' + Art.titleBg() + '</div><div class="title-wrap"><div class="logo"><div class="a">AMINAS</div><div class="b">LIGHT <i>&amp;</i> SHADOW</div></div><div class="menu">' +
       (has ? '<button class="btn gold" data-act="continue">Continue</button>' : '') +
       '<button class="btn ' + (has ? '' : 'gold') + '" data-act="newgame">New Game</button><button class="btn ghost" data-act="howto">How to Play</button><button class="btn ghost" data-act="settings">Settings</button></div></div>' +
-      installBanner() + (S.status && S.status.lastError === 'storage-unavailable' ? '<div class="banner warn">This browser is not allowing saves (Private Browsing?). You can play, but progress will be lost when the page closes.</div>' : '') + '<div class="title-foot">v' + D.VERSION + ' · provisional title · saves on this device only</div>';
+      installBanner() + (S.status && S.status.lastError === 'storage-unavailable' ? '<div class="banner warn">This browser is not allowing saves (Private Browsing?). You can play, but progress will be lost when the page closes.</div>' : '') + '<div class="title-foot">v' + D.VERSION + ' · saves on this device only</div>';
     Au.setMode('light');
   };
   UI.act('continue', () => { if (S.load() && st().starter) { UI.showIsland(true); if (UI.bootNote) { UI.toast(UI.bootNote, 'n'); UI.bootNote = null; } } else UI.act_newgame(); });

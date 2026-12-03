@@ -13,7 +13,7 @@ ok(inv1.build === inv2.build && JSON.stringify(inv1.assets) === JSON.stringify(i
 let bad = 0; for (const a of inv1.assets) { const b = fs.readFileSync(path.join(A1, a.path)); if (crypto.createHash('sha256').update(b).digest('hex') !== a.sha256 || b.length !== a.bytes) bad++; }
 ok(bad === 0, 'every file of the generated output matches its SHA-256 and size in the inventory (' + inv1.assets.length + ' files)');
 const bi = (() => { const s = fs.readFileSync(path.join(A1, 'build-info.js'), 'utf8'); return JSON.parse(s.slice(s.indexOf('=') + 1, s.indexOf(';\n'))); })();
-ok(bi.schema === 6 && bi.version === '0.7.0-dev' && bi.channel === 'test' && bi.dev === false, 'save schema 6 and version 0.7.0-dev, as in Phase 22B; channel test; not a developer build');
+ok(bi.schema === 6 && bi.version === '1.0.0-dev' && bi.channel === 'test' && bi.dev === false, 'save schema 6 as in Phase 22B; version 1.0.0-dev (Phase 24: the development identifier of 1.0.0, was 0.7.0-dev); channel test; not a developer build');
 const data = fs.readFileSync(path.join(A1, 'src/data.js'), 'utf8');
 ok(/DEV_TOOLS\s*=\s*false/.test(data) && !fs.existsSync(path.join(A1, 'src/bench.js')) && !fs.existsSync(path.join(A1, 'src/voxel-proto15.js')) && !fs.existsSync(path.join(A1, 'tests')) && !fs.existsSync(path.join(A1, 'tools')) && !fs.existsSync(path.join(A1, 'docs')) && !fs.existsSync(path.join(A1, 'vercel.json')),
   'developer tools are off; benchmark, prototype roster, tests, tools, docs and the Vercel settings are not in the output');

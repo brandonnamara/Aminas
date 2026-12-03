@@ -121,9 +121,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   await page.mouse.click(4, 200); await sleep(300);
   ok(await ev(() => !document.querySelector('#modal-root .overlay')) && used >= 1, 'a tap on the dimmed backdrop still closes the panel, as before');
   await ev(() => { A.UI.collection(); }); await sleep(300); await ev(() => A.UI.closeAll());
-  const gh = await ev(() => { const g = document.querySelector('.ov-ghost16'); return { g: !!g, ids: g ? g.querySelectorAll('[id],[data-act]').length : -1 }; }); await sleep(300);
+  const gh = await ev(() => { const g = document.querySelector('.ov-ghost16'); window.__gt0 = performance.now(); return { g: !!g, ids: g ? g.querySelectorAll('[id],[data-act]').length : -1 }; });
   if (!gh.g) console.log('      (saver ' + await ev(() => !!(A.Perf.saver && A.Perf.saver())) + ')');
-  ok(gh.g && gh.ids === 0 && await ev(() => !document.querySelector('.ov-ghost16')), 'closing fades a copy for 150 ms with no ids or actions, then removes it');
+  // Phase 24: wait for the removal instead of looking once after 300 ms. The copy is removed by a 160 ms timer; a busy
+  // software-rendered page sometimes held that timer past 300 ms (2 failures in about 13 runs, main thread blocked).
+  // The check is unchanged: a copy, with no ids or actions, that is then removed (bounded at 2 s; the time is reported).
+  const life = await page.waitForFunction(() => !document.querySelector('.ov-ghost16') && performance.now() - window.__gt0, null, { timeout: 2000 }).then((h) => h.jsonValue().then((v) => (h.dispose(), Math.round(v)))).catch(() => null);
+  ok(gh.g && gh.ids === 0 && life !== null, 'closing fades a copy for 150 ms with no ids or actions, then removes it (gone ' + life + ' ms after closing was seen)');
   await ev(() => { document.body.classList.add('calm'); A.State.state.settings.reduceMotion = true; A.UI.collection(); }); await sleep(200); await ev(() => A.UI.closeAll());
   ok(await ev(() => !document.querySelector('.ov-ghost16') || getComputedStyle(document.querySelector('.ov-ghost16')).display === 'none'), 'Reduce Motion: no fade');
   await ev(() => { document.body.classList.remove('calm'); A.State.state.settings.reduceMotion = false; });

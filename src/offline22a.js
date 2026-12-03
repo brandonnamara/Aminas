@@ -218,7 +218,9 @@
     return ov; }; }
   if (UI.showTitle) { const t0 = UI.showTitle; UI.showTitle = function () { const r = t0.apply(this, arguments); const host = doc.querySelector('.title-wrap');
     if (host && !host.querySelector('.of22-title') && B) host.insertAdjacentHTML('beforeend', '<div class="of22-title of22-slot">' + O.html(true) + '</div>');
-    const foot = doc.querySelector('.title-foot'); if (foot && B && !foot.dataset.of22) { foot.dataset.of22 = 1; foot.insertAdjacentText('beforeend', ' · ' + B.channel + ' build ' + B.id.slice(0, 8)); }
+    // Phase 24: the title screen names the build only on development and testing builds; a release candidate or the
+    // release shows just its version there (the build id stays in Settings, beside the version)
+    const foot = doc.querySelector('.title-foot'); if (foot && B && !foot.dataset.of22 && (B.channel === 'dev' || B.channel === 'test')) { foot.dataset.of22 = 1; foot.insertAdjacentText('beforeend', ' · ' + B.channel + ' build ' + B.id.slice(0, 8)); }
     return r; }; }
   // offline, a computer keeps its current detail level when High detail is not stored, and says why
   const guard = (wantHigh) => { if (!B || online() || TOUCH || !wantHigh || packReady('full')) return true; UI.toast('High detail is not stored for offline play yet, so the game stays on Balanced detail. Download it in Settings when you are online.', 'n'); return false; };

@@ -4,7 +4,7 @@
   const A = (root.A = root.A || {});
   const D = (A.Data = {});
 
-  D.VERSION = '0.7.0-dev';
+  D.VERSION = '1.0.0-dev'; // Phase 24: release builds stamp 1.0.0-rc.<n> (rc) or 1.0.0 (prod) here; dev and test keep -dev
   // Hidden testing panel (Settings > tap the version line 7 times). MUST be false for an App Store / public release build.
   D.DEV_TOOLS = true;
   D.SAVE_KEY = 'aminas-light-shadow-save-v1';

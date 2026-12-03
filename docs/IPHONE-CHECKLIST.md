@@ -462,6 +462,22 @@ Not tested: any of the below on an iPhone.
 10. [ ] **Smoother camera movement (closeout).** Settings → "Smoother camera movement" is on. Pan quickly, then switch
    it off and pan again. Say which feels better and whether you see the island soften while it moves.
 
+## 33. Release candidate and optional extended session (Phase 24)
+
+**Release candidate (on the testing address):**
+1. [ ] The installed app updates to **v1.0.0-rc.1** with Restart to update. The title screen shows "v1.0.0-rc.1 · saves
+   on this device only" and no "provisional title". Settings shows the version, save schema 6 and "rc build <id>".
+2. [ ] Your save is exactly as it was.
+
+**Optional extended session.** Only if you want evidence beyond the 10-minute sessions; it is not required for the
+release. Record what you see; nothing is estimated from it.
+1. [ ] Note the battery level and the time, unplugged, screen brightness as usual.
+2. [ ] Play 30–45 minutes at High: the island, a few battles, Build Mode, a side mode.
+3. [ ] Note the battery level and the time at the end, whether the phone felt cool, warm or hot (and when it changed),
+   and any slowdown, reload or crash.
+4. [ ] If it got warm: 15 more minutes with Battery Saver on, and the same notes.
+5. [ ] Optional: the same on another iPhone model, if one is available.
+
 ## When you have finished
 
 Use **Restore my save** in the Developer panel, then check that your own island is back. You also have the exported

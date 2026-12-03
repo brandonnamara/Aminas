@@ -1,0 +1,137 @@
+{
+ "islands": [
+  {
+   "id": "starter",
+   "name": "Sunlit Sanctuary",
+   "dungeons": 10
+  },
+  {
+   "id": "verdant",
+   "name": "Verdant Wilds",
+   "dungeons": 10
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian Reach",
+   "dungeons": 10
+  },
+  {
+   "id": "celestial",
+   "name": "Celestial Crown",
+   "dungeons": 10
+  }
+ ],
+ "dungeons": {
+  "total": 40,
+  "playable": 40,
+  "perIsland": 10,
+  "battlesPerDungeon": 10
+ },
+ "battles": 400,
+ "speciesDefined": 63,
+ "speciesLegacy": 28,
+ "lines": 21,
+ "speciesObtainable": 63,
+ "codexTotal": 63,
+ "speciesByObtain": {
+  "normal": 57,
+  "legendary": 6
+ },
+ "e21": [
+  "trials",
+  "order",
+  "sl",
+  "rematch",
+  "titles",
+  "taperFloor"
+ ],
+ "c21": [
+  "elite",
+  "ascTier",
+  "ascHp",
+  "ascAtk",
+  "waywarden",
+  "asc",
+  "side"
+ ],
+ "m21": [
+  "base",
+  "step",
+  "ranks",
+  "cost",
+  "starCost",
+  "slRank",
+  "slStar",
+  "wearRank",
+  "decorPerIsland",
+  "frames"
+ ],
+ "advancedTrials": {
+  "kinds": [
+   "duo",
+   "endure",
+   "tactic"
+  ],
+  "perDungeon": 3,
+  "total": 120
+ },
+ "rematches": 4,
+ "rematchBosses": [
+  "heartwood",
+  "v_elderroot",
+  "o_forge",
+  "c_threshold"
+ ],
+ "eliteTrials": {
+  "dungeons": [
+   "heartwood",
+   "v_elderroot",
+   "o_forge",
+   "c_threshold"
+  ],
+  "kinds": [
+   "duo",
+   "endure",
+   "tactic"
+  ],
+  "total": 12,
+  "level": 60
+ },
+ "ascended": {
+  "bosses": [
+   "heartwood",
+   "v_elderroot",
+   "o_forge",
+   "c_threshold"
+  ],
+  "total": 4
+ },
+ "mastery": {
+  "ranks": 20,
+  "resonanceStarXp": 18542,
+  "starlightPerStar": 30
+ },
+ "achievements": 47,
+ "modes": {
+  "explorationAreas": 15,
+  "survival": true,
+  "islandDefence": true,
+  "hideAndSeek": true,
+  "breeding": true,
+  "forge": true,
+  "gearTiers": 4,
+  "campaignEnding": true,
+  "masteryAfterCampaign": true,
+  "levelCap": 60
+ },
+ "cosmetics": {
+  "total": 22,
+  "byCat": {
+   "aura": 6,
+   "hue": 6,
+   "decor": 6,
+   "title": 4
+  }
+ },
+ "buildings": 29
+}

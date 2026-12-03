@@ -62,3 +62,24 @@ As reported by you; verified physical-device results, not filled in or estimated
 | Offline | Offline gameplay worked |
 | Visual defects | Build Mode showed outdated models of the Hatchery, Berry Farm and habitats (fixed in Phase 23B) |
 
+
+### Session 02 (Phase 23B testing build, reported at the start of Phase 24)
+
+As reported by you; verified physical-device results, not filled in or estimated by Claude. The build was not named
+in the report: the testing address served `6777d7701f3e` (Phase 23B) until about 03:00 UTC on 3 December 2026 and
+`7d0f813d9d9f` (23B closeout) after that.
+
+| | |
+|---|---|
+| iPhone model | iPhone 14 |
+| Graphics quality | High |
+| Session length | 10 minutes |
+| Camera performance | Smoother than the previous build |
+| Building models | All tested models correct |
+| Building dragging | Smooth |
+| Temperature | Normal |
+| Battery at start / end | 36% / 33%: three percentage points over ten minutes. No battery life is worked out from this |
+| Offline | Offline gameplay working |
+| Installed app update | Successful |
+| Existing save | Preserved |
+| Other issues | None reported |

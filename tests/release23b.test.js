@@ -30,7 +30,7 @@ ok(byPath.has('src/3d/modelslots.js') && byPath.has('src/model-slots.js') && byP
 
 // a normal update: same schema and version as 23A, so an installed 23A copy updates in place and keeps its save
 const bi = (() => { const s = rd('build-info.js'); return JSON.parse(s.slice(s.indexOf('=') + 1, s.indexOf(';\n'))); })();
-ok(bi.schema === 6 && bi.version === '0.7.0-dev' && bi.channel === 'test' && bi.dev === false, 'save schema 6 and version 0.7.0-dev, as in Phase 23A; channel test; not a developer build');
+ok(bi.schema === 6 && bi.version === '1.0.0-dev' && bi.channel === 'test' && bi.dev === false, 'save schema 6 as in Phase 23A; version 1.0.0-dev (Phase 24: the development identifier of 1.0.0, was 0.7.0-dev); channel test; not a developer build');
 const c2 = load(), S = c2.A.State; const s = S.newGame(); s.phase = 'play'; s.starter = 'lumifern'; c2.A.Rules.addAmina(s, 'lumifern', 12); s.struct.hollow = true; s.buildings.hollow.state = 'built'; s.res.gold = 5000;
 const W = c2.A.World, sp = W.findSpot(s, 'starter', 'farm', 1), bn = W.buildNew(s, 'starter', 'farm', sp[0], sp[1], 1), id = bn.id || (bn.building && bn.building.id);
 S.state = s; S.save(); const before = JSON.parse(c2.localStorage.getItem(c2.A.Data.SAVE_KEY)).buildings[id]; const lr = S.load();

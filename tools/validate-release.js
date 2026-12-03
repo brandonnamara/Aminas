@@ -27,7 +27,7 @@ ok(info && info.id === inv.build && info.files === coreN && info.schema === inv.
 // Phase 22B: packs. Every model is in exactly one quality pack, nothing else is, and the packs match build-info
 ok(inv.assets.every((a) => (/^assets\/models\/.*\.glb$/.test(a.path) ? a.pack !== 'core' : a.pack === 'core')), 'only building models belong to quality packs');
 ok(['full', 'lite', 'saver'].every((k) => inv.packs[k] && info.packs[k] && info.packs[k].files === inv.packs[k].files && info.packs[k].bytes === inv.packs[k].bytes), 'the full, lite and saver packs exist and match build-info.js');
-ok(/^\d+\.\d+\.\d+(-[a-z]+)?$/.test(inv.version || ''), 'a version string (' + inv.version + ')');
+ok(/^\d+\.\d+\.\d+(-[a-z]+(\.\d+)?)?$/.test(inv.version || ''), 'a version string (' + inv.version + ')');
 
 // 2. page references and module imports
 const html = read('index.html').toString();
