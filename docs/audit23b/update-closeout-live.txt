@@ -1,0 +1,8 @@
+  ok  the installed final 23B deployment (6777d7701f3e) opens from its offline copy (6777d7701f3e, 965 ms to the title)
+  ok  it finds the 23B closeout update on the testing address and prepares it beside it in 3.3 s: 6 files downloaded, 198 copied
+  ok  Restart to update: now on the 23B closeout (7d0f813d9d9f) in 2.7 s, the save exactly as it was; footer "ice only · test build 7d0f813d"
+  ok  caches: the closeout and the kept final 23B: aminas-app-6777d7701f3e, aminas-app-7d0f813d9d9f, aminas-meta, aminas-pack-6777d7701f3e-lite, aminas-pack-7d0f813d9d9f-lite
+  ok  offline after the update: the closeout opens and draws the 3D island
+  ok  no page errors
+
+installed-app update on the testing address: 6 passed, 0 failed

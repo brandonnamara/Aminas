@@ -151,12 +151,43 @@ from tests:
 
 These are checklist section 32.
 
-## 6. Second physical iPhone session
+## 6. Regression and testing deployment
+
+**Full regression on `2e7c696`:**
+* 105 suites (the 103 of 23B plus `browser-moveres23b` and `browser-touch23b`), 3,744 passed, **1 failed**, about
+  118 minutes, with nothing else running.
+* Two earlier starts were cut off by workspace restarts and are not counted. Their partial logs were set aside.
+* Log: `docs/audit23b/regression-closeout.log`.
+
+**The failure:** `browser-polish16b`, "closing fades a copy for 150 ms with no ids or actions, then removes it". It is
+a timing check:
+* The faded copy of a closed panel is removed by a 160 ms timer.
+* The test looks 300 ms later.
+* In software rendering, a long island frame can hold the timer past that.
+
+Run alone afterwards, it failed 1 time in 6 and passed 5. A debug run of the passing case showed the copy had no ids or
+actions and was gone on time. That code was not touched in this phase. It passed in both clean 23B runs (2 and 3). The
+check was **not** relaxed. It remains a known intermittent timing failure, and I have not shown whether this phase
+made it more frequent. Treat it as **unresolved**.
+
+**Deployed** to https://aminas-testing.vercel.app (same origin), build `7d0f813d9d9f` from `2e7c696`:
+* All 210 files match the inventory.
+* Developer paths return 404 and `noindex` is present.
+* Offline is ready (core and lite), and the 3D island draws offline.
+* No requests go to other sites and there are no errors (`docs/audit23b/live-check-closeout.json`).
+
+**Update check** (persistent phone profile in headless Chromium, not Safari):
+* The installed final 23B build (`6777d7701f3e`) updated with 6 files downloaded and 198 copied.
+* The save was exactly as it was across Restart to update.
+* The previous build was kept, and the closeout opens offline.
+* Result: 6/6 (`docs/audit23b/update-closeout-live.txt`).
+
+## 7. Second physical iPhone session
 
 **Awaiting your results.** When you send them, they will be recorded exactly as given in `docs/IPHONE-FEEDBACK.md`
 (session 02), kept separate from automated results, and any reproducible release-blocking defect will be fixed. The
 form is `docs/IPHONE-FEEDBACK.md`, and the steps are checklist section 32 (updated for this closeout).
 
-## 7. Phase 24 plan
+## 8. Phase 24 plan
 
 `docs/PHASE24-PLAN.md`: plan only. Nothing in it has been implemented or deployed.
