@@ -2,7 +2,7 @@
 
 **Live: https://aminas-light-and-shadow.vercel.app** — Vercel project `aminas-light-and-shadow` (account
 `brandonnamara-5237`), created 3 December 2026 with the project owner's approval. First production deployment
-`dpl_C7H85wkg1ZNQc7cJCcjxmfEZGxuD`, 11:31 UTC: v1.0.0, build `6e2f80f05471`, from tag `v1.0.0` (commit `b6c5169`),
+`dpl_C7H85wkg1ZNQc7cJCcjxmfEZGxuD`, 11:31 UTC: v1.0.0, build `6e2f80f05471`, from commit `b6c5169` (branch `release/v1.0.0`),
 deployed with **`vercel.noindex.json`** (noindex kept for the initial release period, as the owner decided). Public, no
 sign-in protection. Not connected to Git: pushing never deploys.
 
@@ -11,11 +11,11 @@ The testing project (`aminas-testing`, https://aminas-testing.vercel.app) is sep
 
 ## Recovery artefacts
 
-* Tag `v1.0.0-rc.1` (commit `e1bd899`) rebuilds the validated candidate `a3248c65c720` with
+* Branch `release/v1.0.0-rc.1` (commit `e1bd899`) rebuilds the validated candidate `a3248c65c720` with
   `node tools/build-release.js --channel rc --approved --rc 1`; the same build is live on the testing project.
-* Tag `v1.0.0` (commit `b6c5169`) rebuilds `6e2f80f05471` byte for byte with
+* Branch `release/v1.0.0` (commit `b6c5169`) rebuilds `6e2f80f05471` byte for byte with
   `node tools/build-release.js --channel prod --approved` (checked: identical output).
-* Tag `main-pre-1.0.0` and branch `backup/main-0fc9e368` keep the old `main`.
+* Branch `backup/main-0fc9e368` keeps the old `main`. (Matching tags exist in the workspace clone; tag pushes were refused there.)
 
 ## Files
 
@@ -63,7 +63,7 @@ HTTPS and HSTS are Vercel's defaults. The service worker is served from the root
 ## Rollback
 
 There is no earlier production deployment yet. For v1.0.0 itself, the fallback is the release candidate: build it from
-`v1.0.0-rc.1` and deploy it to this project. It has the same save schema (6), so it opens every v1.0.0 save. For any
+`release/v1.0.0-rc.1` and deploy it to this project. It has the same save schema (6), so it opens every v1.0.0 save. For any
 later release, roll back to the previous production deployment as below.
 
 * **Hosting:** in Vercel → the production project → Deployments, "Promote to Production" on the previous good

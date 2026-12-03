@@ -7,11 +7,11 @@
 | **Production address** | **https://aminas-light-and-shadow.vercel.app** (public, no sign-in, `noindex, nofollow`) |
 | Version | **v1.0.0** (title screen: "v1.0.0 · saves on this device only"), save schema **6** (unchanged) |
 | Build ID | **`6e2f80f05471`**: channel `prod`, developer tools off, 210 files, 15.34 MB (9.58 MB gzip), unminified |
-| Source | Commit **`b6c5169`**, tag **`v1.0.0`**, branch `p24-release-candidate` |
+| Source | Commit **`b6c5169`**: branch **`release/v1.0.0`** on GitHub; tag `v1.0.0` made locally (see §6) |
 | Built with | `node tools/build-release.js --channel prod --approved` from a clean checkout of `b6c5169` (rebuilt: identical output) |
 | Vercel | Project `aminas-light-and-shadow`, deployment `dpl_C7H85wkg1ZNQc7cJCcjxmfEZGxuD` (11:31 UTC), static upload, `vercel.noindex.json` |
-| Release candidate kept | Tag **`v1.0.0-rc.1`** → commit `e1bd899` → build `a3248c65c720`, still live on https://aminas-testing.vercel.app |
-| Old `main` kept | Tag `main-pre-1.0.0` and branch `backup/main-0fc9e368` |
+| Release candidate kept | Branch **`release/v1.0.0-rc.1`** (tag `v1.0.0-rc.1` locally) → commit `e1bd899` → build `a3248c65c720`, still live on https://aminas-testing.vercel.app |
+| Old `main` kept | Branch **`backup/main-0fc9e368`** on GitHub (tag `main-pre-1.0.0` locally) |
 
 **Not verified: anything on a physical iPhone or in Safari for the production build.** Everything below was checked
 on a computer: Node, and headless Chromium emulating an iPhone (touch, landscape, iPhone user agent). The owner's two
@@ -19,8 +19,8 @@ iPhone 14 sessions were on the testing builds (sessions 01 and 02, `docs/IPHONE-
 
 ## 1. Release candidate preserved
 
-* The 3,787-check regression ran on commit **`e1bd899`** (06:31–08:32 UTC, `docs/audit24/regression-final.log`). Tag
-  `v1.0.0-rc.1` points there, and its build `a3248c65c720` is unchanged on the testing address.
+* The 3,787-check regression ran on commit **`e1bd899`** (06:31–08:32 UTC, `docs/audit24/regression-final.log`).
+  Branch `release/v1.0.0-rc.1` (and the local tag) points there, and its build `a3248c65c720` is unchanged on the testing address.
 * Between the candidate and v1.0.0 only **tests and documents** were added (`b6c5169`: two test files and the suite
   list). No game file changed. The production build differs from the candidate's in exactly four files: `src/data.js`
   (`D.VERSION` stamped `1.0.0` instead of `1.0.0-rc.1`), `build-info.js`, `asset-inventory.json` and `sw.js` (which
@@ -105,9 +105,15 @@ There were no failures and no reruns of failed suites. Nothing changed between r
 
 ## 6. Repository
 
-* Old `main` (`0fc9e368`, the "Aminas v0.5 Dev" page) is preserved as tag `main-pre-1.0.0` and branch
-  `backup/main-0fc9e368`.
-* Tags: `v1.0.0-rc.1` → `e1bd899`; **`v1.0.0` → `b6c5169`**, the exact source of build `6e2f80f05471`.
+* Old `main` (`0fc9e368`, the "Aminas v0.5 Dev" page) is preserved on GitHub as branch `backup/main-0fc9e368`.
+* Permanent references on GitHub: branch **`release/v1.0.0` → `b6c5169`** (the exact source of build `6e2f80f05471`)
+  and branch **`release/v1.0.0-rc.1` → `e1bd899`**.
+* **Git tags were created but could not be pushed.** This workspace's GitHub access accepts branch pushes but refuses
+  tag pushes (HTTP 403, a policy refusal; not retried or worked around). The annotated tags `v1.0.0` (→ `b6c5169`),
+  `v1.0.0-rc.1` (→ `e1bd899`) and `main-pre-1.0.0` (→ `0fc9e368`) exist in the workspace clone only. To create them on
+  GitHub: Releases → *Draft a new release* → *Choose a tag* → type `v1.0.0` → target branch `release/v1.0.0` →
+  publish (and the same for `v1.0.0-rc.1` with `release/v1.0.0-rc.1`, ticking *pre-release*). Or, from any clone:
+  `git tag -a v1.0.0 b6c5169 -m "v1.0.0" && git push origin v1.0.0`.
 * **Merge into `main`: held, at the owner's choice.** The repository is public and GitHub Pages publishes `main` at
   brandonnamara.github.io/Aminas. After a merge, that address would serve the source copy (developer tools on, no
   noindex). The owner chose to turn Pages off first. The merge follows when they confirm. It brings `main` to the
@@ -201,7 +207,7 @@ Player steps: `docs/PLAYER-GUIDE.md` → *Moving your save from the testing app 
 
 ## 11. Rollback and recovery (`deploy/production/README.md`)
 
-* **v1.0.0 has no earlier production deployment.** Its fallback is the candidate: build it from `v1.0.0-rc.1`
+* **v1.0.0 has no earlier production deployment.** Its fallback is the candidate: build it from `release/v1.0.0-rc.1`
   (`--channel rc --approved --rc 1`) and deploy it to the production project. It has the same schema 6, so every
   v1.0.0 save opens in it.
 * **Later releases:** Vercel → `aminas-light-and-shadow` → Deployments → "Promote to Production" on the previous one
@@ -224,7 +230,7 @@ Player steps: `docs/PLAYER-GUIDE.md` → *Moving your save from the testing app 
 * Safari and the Home Screen app, and different addresses, have separate saves; moving one needs Export and Import.
 * Short pauses are possible the first time a building model loads or a battle starts.
 * Search engines are excluded (`noindex`) during the initial period, by choice.
-* `main` is not yet merged (waiting for GitHub Pages to be turned off).
+* `main` is not yet merged (waiting for GitHub Pages to be turned off), and the Git tags are not on GitHub yet (§6).
 
 No Critical or High defect is open.
 
