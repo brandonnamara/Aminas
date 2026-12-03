@@ -25,7 +25,7 @@ ok(B.channel === 'test' && BD.channel === 'dev' && B.dev === false && BD.dev ===
 ok(B.schema === 6 && /^\d+\.\d+\.\d+(-[a-z0-9.]+)?$/.test(B.version) && B.packs && B.packs.lite && B.packs.full && B.packs.saver, 'build-info carries the save schema (' + B.schema + '), the version (' + B.version + ') and the packs');
 const rc = run(['--out', path.join(TMP, 'rc'), '--channel', 'rc']), prod = run(['--out', path.join(TMP, 'prod'), '--channel', 'prod']), bad = run(['--out', path.join(TMP, 'x'), '--channel', 'beta']);
 ok(rc.status === 2 && prod.status === 2 && bad.status !== 0, 'a release candidate or production build is refused without --approved; an unknown channel is refused');
-const rcA = run(['--out', path.join(TMP, 'rcA'), '--channel', 'rc', '--approved']);
+const rcA = run(['--out', path.join(TMP, 'rcA'), '--channel', 'rc', '--approved', '--rc', '1']); // Phase 24: an rc build also names its number
 ok(rcA.status === 0 && bi(path.join(TMP, 'rcA')).channel === 'rc' && bi(path.join(TMP, 'rcA')).id !== B.id, 'with --approved a release candidate is built, with its own build id');
 const s1 = run(['--out', path.join(TMP, 's1'), '--salt', 'x']);
 ok(s1.status === 0 && bi(path.join(TMP, 's1')).id !== B.id, '--salt makes a second build of the same code (for update tests) with a new id');
