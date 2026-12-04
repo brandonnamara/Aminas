@@ -1,7 +1,7 @@
 // Production verification of https://aminas-light-and-shadow.vercel.app — computer-based only (Node fetch + headless
 // Chromium emulating an iPhone in landscape through the workspace proxy). NOT Safari, NOT an iPhone.
 // Run: node prod-check.js [url]
-const crypto = require('crypto'); const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const crypto = require('crypto'); const { chromium } = require('playwright');
 const U = process.argv[2] || 'https://aminas-light-and-shadow.vercel.app/', ID = process.env.BUILD || '6e2f80f05471';
 let pass = 0, fail = 0; const ok = (c, m) => { (c ? pass++ : fail++); console.log((c ? '  ok  ' : 'FAIL  ') + m); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,7 +31,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /* ---------- browser ---------- */
   console.log('\n# A new player in headless Chromium as an iPhone (landscape, touch, iPhone user agent; not Safari)');
-  const b = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY }, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const b = await chromium.launch({ ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const ctx = await b.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   const page = await ctx.newPage(); page.setDefaultTimeout(180000); const errs = [], ext = [];
   page.on('pageerror', (e) => errs.push(e.message)); page.on('request', (r) => { if (!r.url().startsWith(U) && !/^(data|blob):/.test(r.url())) ext.push(r.url()); });
@@ -65,7 +65,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.waitForFunction(() => A.VoxIsland && A.VoxIsland.ready(), null, { timeout: 120000 }); await sleep(3000);
   const isl = await ev(() => { const s = A.VoxIsland.stats(); return { calls: s.calls, tris: s.triangles || s.tris }; });
   ok(isl.calls > 20 && isl.tris > 10000, 'island rendering: the 3D voxel island draws (' + isl.calls + ' draw calls, ' + isl.tris + ' triangles)');
-  await page.screenshot({ path: '/home/claude/p24/prod-island.jpg', type: 'jpeg', quality: 80 });
+  await page.screenshot({ path: require('path').join(process.env.OUT_DIR || require('os').tmpdir(), 'prod-island.jpg'), type: 'jpeg', quality: 80 });
   // save creation and loading
   const saved = await ev(() => { A.UI.closeAll(); A.State.save(); const raw = localStorage.getItem(A.Data.SAVE_KEY); return { has: !!raw, len: raw ? raw.length : 0 }; });
   await page.reload(); await title();
@@ -90,7 +90,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const bat = await ev(() => { const B = A.UI.B, d = B && B.stage && B.stage.debug ? B.stage.debug() : null; return { on: !!(B && B.stage), is3d: !!(B && B.stage && B.stage.is3d), p: d && d.profiles && d.profiles.p, e: d && d.profiles && d.profiles.e, clips: d ? d.clips.p.length + d.clips.e.length : 0, arena: d && d.arena ? (d.arena.id || d.arena.kind || d.arena.name || 'yes') : null, moves: document.querySelectorAll('.abtn').length }; });
   ok(locked, 'on day one the first dungeon asks for the Sunlit Hollow to be restored first (the opening task)');
   ok(bat.on && bat.is3d && bat.p && bat.e && bat.clips > 0 && bat.arena && bat.moves >= 2, 'battle rendering: the first dungeon battle ("' + entered + '") draws in 3D: both creatures loaded (' + JSON.stringify(bat.p).slice(0, 40) + ' vs ' + JSON.stringify(bat.e).slice(0, 40) + ', ' + bat.clips + ' animation clips), arena ' + JSON.stringify(bat.arena).slice(0, 40) + ', ' + bat.moves + ' move buttons');
-  await page.screenshot({ path: '/home/claude/p24/prod-battle.jpg', type: 'jpeg', quality: 80 });
+  await page.screenshot({ path: require('path').join(process.env.OUT_DIR || require('os').tmpdir(), 'prod-battle.jpg'), type: 'jpeg', quality: 80 });
   await ev(() => { try { A.UI.leaveBattle(() => {}); } catch (e) {} A.UI.closeAll(); A.UI.showIsland(); }); await page.waitForFunction(() => A.UI.screen === 'island' && A.VoxIsland && A.VoxIsland.ready());
   // building-model consistency: catalogue picture, Build Mode ghost and island model come from one model per building
   const cons = await ev(async () => {
@@ -113,7 +113,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.waitForFunction(() => A.VoxIsland.stats().calls > 0, null, { timeout: 20000 }).catch(() => {}); // the first counted frame
   const offS = await ev(() => ({ online: navigator.onLine, controlled: !!navigator.serviceWorker.controller, name: A.State.state.avatar.name, calls: A.VoxIsland.stats().calls }));
   ok(offOk && !offS.online && offS.controlled && offId === B.id && offS.name === 'Rowan' && offS.calls > 20, 'offline startup: with the network off the game opens (' + offId + ', controlled by the service worker), continues the save and draws the 3D island (' + offS.calls + ' draw calls)');
-  await page.screenshot({ path: '/home/claude/p24/prod-offline-island.jpg', type: 'jpeg', quality: 80 }); await ctx.setOffline(false);
+  await page.screenshot({ path: require('path').join(process.env.OUT_DIR || require('os').tmpdir(), 'prod-offline-island.jpg'), type: 'jpeg', quality: 80 }); await ctx.setOffline(false);
   ok(ext.length === 0, 'no request to any other site' + (ext.length ? ': ' + ext.slice(0, 3).join(', ') : ''));
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await b.close();

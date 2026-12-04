@@ -4,13 +4,13 @@
 // 2. The production app has its own separate storage, and already a game of its own (so the "do not overwrite" path is real).
 // 3. The production player exports a backup, then imports the testing file: it previews, changes nothing until confirmed,
 //    then matches the testing save part for part; Undo last import brings back the production game; the testing save is untouched.
-const fs = require('fs'); const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const fs = require('fs'); const { chromium } = require('playwright');
 const T = 'https://aminas-testing.vercel.app/', P = process.argv[2] || 'https://aminas-light-and-shadow.vercel.app/';
-const FILE = fs.readFileSync('/home/claude/p24/endgame-save.json', 'utf8');
+const FILE = fs.readFileSync(require('path').join(process.env.OUT_DIR || require('os').tmpdir(), 'endgame-save.json'), 'utf8');
 let pass = 0, fail = 0; const ok = (c, m) => { (c ? pass++ : fail++); console.log((c ? '  ok  ' : 'FAIL  ') + m); };
 const parts = (st) => ({ aminas: st.aminas.map((a) => ({ uid: a.uid, sp: a.sp, lv: a.lv, xp: a.xp, gear: a.gear, m21: a.m21, cos: a.cos, moves: a.moves })), owned: st.owned, items: st.items, buildings: st.buildings, res: st.res, rank: st.rank, m21: st.m21, e21: st.e21, campaign: st.campaign, c20: st.c20, ach: st.ach, o19: st.o19, islands: st.islands, avatar: st.avatar, struct: st.struct });
 (async () => {
-  const b = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY }, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const b = await chromium.launch({ ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const ctx = await b.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   const errs = []; const open = async (u) => { const p = await ctx.newPage(); p.setDefaultTimeout(180000); p.on('pageerror', (e) => errs.push(u + ': ' + e.message)); await p.goto(u); await p.waitForFunction(() => window.A && A.UI && A.UI.screen === 'title'); await p.evaluate(() => { A.Perf.reportSlow = () => {}; }); return p; };
   const fn = '(' + parts.toString() + ')';

@@ -1,7 +1,9 @@
 // Phase 24 final check: the deployed v1.0.0-rc.1 release (6e2f80f05471) updated to the generated v1.0.0 production release (6e2f80f05471), in Chromium as a
 // phone on localhost (one origin, the server switched from one build to the other). Not Safari, not an iPhone.
-const { chromium } = require('/opt/npm-tools/node_modules/playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
-const B22 = '/home/claude/deploy/proj/site', B23 = '/home/claude/rel100/dist';
+const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
+// the two release folders to compare: OLD_DIST (installed first) and NEW_DIST (the update), e.g. builds of
+// release/v1.0.0-rc.1 and release/v1.0.0 made with tools/build-release.js --out <dir>
+const B22 = process.env.OLD_DIST, B23 = process.env.NEW_DIST;
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
 let root = B22, served = 0, log = [];
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(root, p); log.push(p);
