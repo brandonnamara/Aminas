@@ -22,7 +22,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   const up = async (id) => { fingers.delete(id); await send(fingers.size ? 'touchEnd' : 'touchEnd'); };
   const tapEl = async (sel, id) => { const r = await ev((s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, sel); await down(id || 9, r[0], r[1]); await up(id || 9); };
   const frames = (n) => ev((n) => new Promise((res) => { const v = A.UI.HSR.view, f0 = v.stats.frames; const t = setInterval(() => { if (!A.UI.HSR || !A.UI.HSR.view || A.UI.HSR.view.stats.frames >= f0 + n) { clearInterval(t); res(); } }, 30); }), n || 2);
-  const settle = () => until(() => { const c = A.UI.HSR.view.camera(); return Math.abs(c.yaw - c.targetYaw) < 1e-3 && Math.abs(c.pitch - c.targetPitch) < 1e-3; });
+  // wait until the rendered camera has reached its target as exactly as the checks below require (1e-6 rad). The game
+  // eases each frame and snaps onto the target once within 1e-4 rad, so this always arrives; waiting only to 1e-3 could
+  // sample the view mid-ease (Stage 10A)
+  const settle = () => until(() => { const c = A.UI.HSR.view.camera(); return Math.abs(c.yaw - c.targetYaw) < 1e-6 && Math.abs(c.pitch - c.targetPitch) < 1e-6; });
   const camNow = () => ev(() => A.UI.HSR.view.camera());
   // wait until the player's disguise has stopped settling (it leans and hops for a moment after it is moved)
   const still = async () => { let a = await ev(() => A.UI.HSR.view.disguiseMatrix('you')); for (let i = 0; i < 60; i++) { await frames(3); const b = await ev(() => A.UI.HSR.view.disguiseMatrix('you')); if (a && b && a.every((x, k) => Math.abs(x - b[k]) < 1e-9)) return b; a = b; } return a; };

@@ -62,12 +62,13 @@ ok(I.packs && ['lite', 'saver', 'full'].every((k) => I.packs[k] && I.packs[k].fi
 (async () => {
   const { chromium } = require('playwright');
   const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
-  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(RC, p); if (!f.startsWith(RC) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
-  await new Promise((res) => srv.listen(0, res));
+  const { resolveRequest, refuse, listenLoopback } = require('./safe-path'); // 127.0.0.1 only; 400/404 for unsafe requests (Stage 10B)
+  const srv = http.createServer((q, r) => { const x = resolveRequest(RC, q.url); if (refuse(r, x)) return; r.writeHead(200, { 'content-type': T[path.extname(x.file)] || 'application/octet-stream' }); r.end(fs.readFileSync(x.file)); });
+  const url = await listenLoopback(srv);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const errors = [];
   const page = await (await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage(); page.setDefaultTimeout(120000);
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('http://localhost:' + srv.address().port + '/'); await page.waitForFunction(() => window.A && A.UI && A.UI.screen === 'title' && document.querySelector('.title-foot')).then((h) => h.dispose());
+  await page.goto(url); await page.waitForFunction(() => window.A && A.UI && A.UI.screen === 'title' && document.querySelector('.title-foot')).then((h) => h.dispose());
   const t = await page.evaluate(() => ({ foot: document.querySelector('.title-foot').textContent, dev: !!(A.Data.DEV_TOOLS), scen: !!A.UI.devScenarios, v: A.Data.VERSION, proto: !!(A.Proto15 && A.Proto15.on && A.Proto15.on()) }));
   ok(t.foot === 'v1.0.0-rc.1 · saves on this device only' && t.v === '1.0.0-rc.1', 'title screen: "' + t.foot + '" (no provisional or build label)');
   ok(!t.dev && !t.scen && !t.proto, 'no developer tools, developer shortcuts or Phase 15 prototypes in the running candidate');

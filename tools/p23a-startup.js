@@ -12,9 +12,10 @@ const ROOT = path.join(__dirname, '..'); const OUTI = process.argv.indexOf('--ou
 const BUILDS = process.argv.slice(2).filter((a, i, all) => a.includes('=') && all[i - 1] !== '--out').map((a) => a.split('='));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const N = 5;
-function server() { const S = { root: null }; const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(S.root, p);
-  if (!f.startsWith(S.root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': /^\/(sw\.js|index\.html|build-info\.js)$/.test(p) ? 'no-cache' : 'max-age=3600' }); r.end(fs.readFileSync(f)); });
-  return new Promise((res) => s.listen(0, () => { S.url = 'http://localhost:' + s.address().port + '/'; S.close = () => s.close(); res(S); })); }
+const { requestPath, resolveFile, refuse, listenLoopback } = require('../tests/safe-path'); // 127.0.0.1 only; 400/404 for unsafe requests (Stage 10B)
+function server() { const S = { root: null }; const s = http.createServer((q, r) => { const p = requestPath(q.url); if (p === null) { refuse(r, { status: 400 }); return; } const x = resolveFile(S.root, p), f = x.file;
+  if (x.status !== 200) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': /^\/(sw\.js|index\.html|build-info\.js)$/.test(p) ? 'no-cache' : 'max-age=3600' }); r.end(fs.readFileSync(f)); });
+  return listenLoopback(s).then((url) => { S.url = url; S.close = () => s.close(); return S; }); }
 const med = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const out = { note: 'Chromium + SwiftShader on localhost as a phone (touch, 844x390). Medians of ' + N + ' runs. Not an iPhone, and no network delay: compare the builds, do not read these as real loading times.', builds: {} };

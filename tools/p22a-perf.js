@@ -11,10 +11,11 @@ const { chromium } = require('playwright'); const http = require('http'); const 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const W21 = path.resolve(process.argv[2] || '/tmp/w21c'), ROOT = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'p22perf-'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
-function serve(root) { let bytes = 0; const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(root, p);
-  if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } const b = fs.readFileSync(f); bytes += b.length;
+const { requestPath, resolveFile, refuse, listenLoopback } = require('../tests/safe-path'); // 127.0.0.1 only; 400/404 for unsafe requests (Stage 10B)
+function serve(root) { let bytes = 0; const s = http.createServer((q, r) => { const p = requestPath(q.url); if (p === null) { refuse(r, { status: 400 }); return; } const x = resolveFile(root, p), f = x.file;
+  if (x.status !== 200) { r.writeHead(404); return r.end(); } const b = fs.readFileSync(f); bytes += b.length;
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': p === '/sw.js' ? 'no-cache' : 'max-age=3600' }); r.end(b); });
-  return new Promise((res) => s.listen(0, () => res({ url: 'http://localhost:' + s.address().port + '/', bytes: () => bytes, reset: () => (bytes = 0), close: () => s.close() }))); }
+  return listenLoopback(s).then((url) => ({ url, bytes: () => bytes, reset: () => (bytes = 0), close: () => s.close() })); }
 (async () => {
   cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/build-release.js'), '--out', path.join(TMP, 'rel')], { stdio: 'ignore' });
   const builds = [['21C (c88399f, dev build, three.js from the CDN)', W21, false], ['22A release (three.js local, offline copy)', path.join(TMP, 'rel'), true]];

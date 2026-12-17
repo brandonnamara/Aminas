@@ -11,13 +11,13 @@
 // Run: node tests/browser-offlineplay22b.test.js    Env: ONLY=1234
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path'); const cp = require('child_process'); const os = require('os');
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('FAIL  ' + m); } };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)) >= 0;
+const { requestPath, resolveFile, refuse, listenLoopback } = require('./safe-path'); const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)) >= 0;
 const ROOT = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'aminas22bp-'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.md': 'text/plain' };
 const build = (args) => { const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/build-release.js')].concat(args), { encoding: 'utf8' }); if (r.status) throw new Error(r.stdout + r.stderr); return JSON.parse(fs.readFileSync(path.join(args[args.indexOf('--out') + 1], 'asset-inventory.json'))); };
-function server(root) { const S = { root, log: [] }; const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; S.log.push(p); const f = path.join(S.root, p);
-  if (!f.startsWith(S.root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': /sw\.js|index\.html|build-info/.test(p) ? 'no-cache' : 'max-age=60' }); r.end(fs.readFileSync(f)); });
-  return new Promise((res) => s.listen(0, () => { S.url = 'http://localhost:' + s.address().port + '/'; S.close = () => s.close(); res(S); })); }
+function server(root) { const S = { root, log: [] }; const s = http.createServer((q, r) => { const p = requestPath(q.url); if (p === null) { refuse(r, { status: 400 }); return; } S.log.push(p); const x = resolveFile(S.root, p), f = x.file;
+  if (x.status !== 200) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': /sw\.js|index\.html|build-info/.test(p) ? 'no-cache' : 'max-age=60' }); r.end(fs.readFileSync(f)); });
+  return listenLoopback(s).then((url) => { S.url = url; S.close = () => s.close(); return S; }); } // 127.0.0.1 only; safe-path.js (Stage 10B)
 (async () => {
   const DV = path.join(TMP, 'dev'), DV2 = path.join(TMP, 'dev2'); build(['--dev', '--out', DV]); build(['--dev', '--out', DV2, '--salt', 'reconnect-update']);
   const srv = await server(DV); const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-precise-memory-info'] });

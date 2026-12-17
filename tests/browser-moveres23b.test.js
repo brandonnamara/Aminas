@@ -64,16 +64,21 @@ const waitFn = (page, fn, arg, timeout) => page.waitForFunction(fn, arg, { timeo
   await ev(() => A.UI.exitBuild()); await rest();
 
   // 4. touch coordinates: identical at the moving and the full resolution, camera unchanged (the drag held still)
+  // the notifications and overlays must be the same for both probes, so a toast fading out between them cannot change
+  // which element a point reaches: clear them first, and hold new toasts back until both probes are done (then shown;
+  // Stage 10A). Each probe records the toasts, dialogues, open sheets and dialogue queue, which must match.
+  await ev(() => { A.UI.queue.length = 0; A.UI.busy = false; A.UI.closeAll(); document.querySelectorAll('#toast-root > *, .dlg, .toast').forEach((e) => e.remove()); window.__toast23 = A.UI.toast; window.__held23 = []; A.UI.toast = function () { window.__held23.push([].slice.call(arguments)); }; });
   await pan(60000, 'm.low'); await ev(() => { A.UI.dragging = true; }); // a finger held still: stays at the moving resolution
   await waitFn(page, () => A.UI.panning === 0, null, 30000); await page.waitForTimeout(800); // the camera's glide has finished
   // a 7 x 4 grid of screen points: the island cell each maps to, the element a tap there reaches, and whether the 3D
   // model covers it (the occlusion lookup the tap code uses)
-  const probe = () => ev(() => { const out = { pr: A.VoxIsland.moveRes().pr, w: document.querySelector('canvas.vox3d').width, pts: [] };
+  const probe = () => ev(() => { const out = { pr: A.VoxIsland.moveRes().pr, w: document.querySelector('canvas.vox3d').width, pts: [], overlay: JSON.stringify({ toasts: document.querySelectorAll('#toast-root > *, .toast').length, dlg: document.querySelectorAll('.dlg').length, overlays: document.querySelectorAll('.overlay').length, queue: A.UI.queue.length }) };
     for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) { const x = Math.round(innerWidth * (i + 0.5) / 7), y = Math.round(innerHeight * (j + 0.5) / 4), e = document.elementFromPoint(x, y), b = e && e.closest ? e.closest('[data-bid],[data-hit],[data-oid],[data-act]') : null;
       out.pts.push({ x, y, world: A.UI.toWorld(x, y).map((n) => +n.toFixed(4)).join(','), target: b ? (b.dataset.bid || b.dataset.hit || b.dataset.oid || b.dataset.act) : (e ? e.tagName : null), occ: A.VoxIsland.occludedAt(x, y) }); }
     return out; });
   const lo = await probe(); await ev(() => { A.UI.dragging = false; }); await rest(); const hi = await probe();
-  ok(lo.pr === 1.4 && hi.pr === 2 && lo.w === LOW && hi.w === FULL, 'probed at 1.4x (' + lo.w + ' wide) and at 2x (' + hi.w + ' wide) with the camera unchanged');
+  const held = await ev(() => { A.UI.toast = window.__toast23; const n = window.__held23.length; window.__held23.forEach((a) => A.UI.toast.apply(A.UI, a)); return n; }); // toasts held back are shown now
+  ok(lo.pr === 1.4 && hi.pr === 2 && lo.w === LOW && hi.w === FULL && lo.overlay === hi.overlay, 'probed at 1.4x (' + lo.w + ' wide) and at 2x (' + hi.w + ' wide) with the camera unchanged and the same notifications and overlays (' + lo.overlay + (lo.overlay === hi.overlay ? '' : ' vs ' + hi.overlay) + '; ' + held + ' toast(s) held until after)');
   const sameWorld = lo.pts.every((p, k) => p.world === hi.pts[k].world), sameTarget = lo.pts.filter((p, k) => p.target !== hi.pts[k].target), occDiff = lo.pts.filter((p, k) => p.occ !== hi.pts[k].occ);
   ok(sameWorld && sameTarget.length === 0, 'touch coordinates: all 28 screen points map to the same island position and reach the same control or building at both resolutions (' + lo.pts.filter((p) => p.target).length + ' on a target)');
   // the cover mask is drawn at the current resolution, so a model's outline can move by up to one moving-resolution

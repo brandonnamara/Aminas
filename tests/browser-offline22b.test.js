@@ -1,4 +1,4 @@
-// Phase 22B, real-browser checks (Chromium + Playwright on http://localhost, a secure origin; NOT Safari, NOT an
+// Phase 22B, real-browser checks (Chromium + Playwright on http://127.0.0.1, a secure origin; NOT Safari, NOT an
 // iPhone). Builds are made into a temporary folder and served by a small server that can swap builds, fail, corrupt,
 // delay or drop files. Sections (ONLY=…):
 //  1. quality packs: a phone prepares the core game and Standard detail only; a computer the core and High detail;
@@ -19,26 +19,28 @@
 // Run: node tests/browser-offline22b.test.js        Env: ONLY=12345
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path'); const cp = require('child_process'); const os = require('os');
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('FAIL  ' + m); } };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)) >= 0;
+const { requestPath, resolveFile, refuse, listenLoopback } = require('./safe-path'); const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)) >= 0;
 // files an update build really changes (unchanged files are copied from the working version, never downloaded)
 const TOUCHED = ['src/ui.js', 'src/rules.js', 'src/world.js', 'src/ui2.js'];
 const ROOT = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'aminas22b-'));
 const build = (args) => { const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/build-release.js')].concat(args), { encoding: 'utf8' }); if (r.status) throw new Error(r.stdout + r.stderr); return JSON.parse(fs.readFileSync(path.join(args[args.indexOf('--out') + 1], 'asset-inventory.json'))); };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.md': 'text/plain' };
 function server() {
-  const S = { root: null, log: [], fault: {}, delay: 0, served: 0 };
+  const S = { root: null, log: [], fault: {}, delay: 0, served: 0, held: [], onHold: null };
   const srv = http.createServer(async (q, r) => {
-    let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; S.log.push(p);
+    const p = requestPath(q.url); if (p === null) { refuse(r, { status: 400 }); return; } S.log.push(p); // Stage 10B: safe-path.js
     if (S.delay) await sleep(typeof S.delay === 'function' ? S.delay(p) : S.delay);
-    const f = path.join(S.root, p), rel = p.slice(1), ft = S.fault[rel] || (S.fault['*glb'] && /\.glb$/.test(rel) ? S.fault['*glb'] : null);
+    const x = resolveFile(S.root, p), f = x.file, rel = p.slice(1), ft = S.fault[rel] || (S.fault['*glb'] && /\.glb$/.test(rel) ? S.fault['*glb'] : null);
     if (ft === 'drop') { q.socket.destroy(); return; }
+    // 'hold': keep this request outstanding (no response) until the test cuts the connection (Stage 10A)
+    if (ft === 'hold') { const h = { path: rel, socket: q.socket, res: r, answered: false }; r.on('finish', () => (h.answered = true)); S.held.push(h); if (S.onHold) { const f = S.onHold; S.onHold = null; f(h); } return; }
     if (ft === 500) { r.writeHead(500); return r.end('server error'); }
-    if (ft === 404 || !f.startsWith(S.root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+    if (ft === 404 || x.status !== 200) { r.writeHead(404); return r.end(); }
     let body = fs.readFileSync(f); if (ft === 'corrupt') { body = Buffer.from(body); body[body.length - 1] ^= 0xff; }
     S.served += body.length;
     r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': /^(sw\.js|index\.html|build-info\.js)$/.test(rel) ? 'no-cache' : 'max-age=60' }); r.end(body);
   });
-  return new Promise((res) => srv.listen(0, () => { S.url = 'http://localhost:' + srv.address().port + '/'; S.close = () => srv.close(); res(S); }));
+  return listenLoopback(srv).then((url) => { S.url = url; S.close = () => srv.close(); return S; }); // 127.0.0.1 only (Stage 10B)
 }
 (async () => {
   const V1 = path.join(TMP, 'v1'), V2 = path.join(TMP, 'v2'), V3 = path.join(TMP, 'v3'), DV = path.join(TMP, 'dev');
@@ -181,11 +183,22 @@ function server() {
       ok(f && !ci.some((n) => n.indexOf(inv2.build) >= 0) && /could not be prepared/.test(await c.ev(() => A.Offline.updateText()[0])), label + ' during an update: it fails, nothing of it is kept, "Update could not be prepared"');
       srv.fault = {}; await stillWorks(c, label); await c.ctx.close();
     }
-    { const c = await prep(); srv.root = V2; srv.delay = 40; await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {}));
-      await c.page.waitForFunction(() => A.Offline.update && A.Offline.update.done > 10, null, { timeout: 60000 }).catch(() => {});
-      await c.ctx.setOffline(true); await waitUpd(c.page, ['failed'], 60000); await settled(c.page); await sleep(600);
-      ok(!Object.keys(await cacheInfo(c.ev)).some((n) => n.indexOf(inv2.build) >= 0), 'connection lost mid-update: nothing of the new version is kept');
-      await c.ctx.setOffline(false); srv.delay = 0; srv.root = V1; await stillWorks(c, 'connection lost'); await c.ctx.close(); }
+    // connection lost: one file the update must download (a changed file, never copied from the working version) is held
+    // outstanding by the server; with it still pending, the connection goes: offline, and that request's socket is cut.
+    // The check requires that interruption to have happened (the update not yet ready, the held file never answered,
+    // the update reported failed) before it looks at what was kept (Stage 10A: an update now downloads only its few
+    // changed files and could finish before a timed cut)
+    { const c = await prep(); const need = TOUCHED[0]; srv.held = []; const held = new Promise((r) => (srv.onHold = r)); srv.root = V2; srv.fault = { [need]: 'hold' };
+      await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {}));
+      const h = await Promise.race([held, sleep(60000).then(() => null)]); const stateAtCut = await c.ev(() => A.Offline.update && A.Offline.update.state);
+      srv.fault = { [need]: 'drop' }; await c.ctx.setOffline(true); srv.held.forEach((x) => x.socket.destroy()); // the connection is lost; a retry would fail too
+      const failed = await waitUpd(c.page, ['failed'], 60000); const why = failed ? await c.ev(() => A.Offline.update.why || '') : ''; await settled(c.page); await sleep(600);
+      // the failure must be the cut download itself (a network error), not a server reply, a size/hash check or storage
+      const netFail = !!why && !/^(HTTP |size |hash |missing |storage full)/.test(why);
+      const cut = !!h && h.path === need && stateAtCut !== 'ready' && srv.held.every((x) => !x.answered) && netFail, kept = Object.keys(await cacheInfo(c.ev)).filter((n) => n.indexOf(inv2.build) >= 0);
+      console.log('  info  interruption: ' + (h ? need + ' outstanding when the connection went (update ' + stateAtCut + '), never answered: ' + srv.held.every((x) => !x.answered) : 'the held download never started') + '; update ' + (failed ? 'failed (' + why + ')' : 'did NOT fail: ' + JSON.stringify(await c.ev(() => A.Offline.update))) + '; new-version caches kept: ' + (kept.join(', ') || 'none'));
+      ok(cut && failed && kept.length === 0, 'connection lost mid-update: nothing of the new version is kept');
+      await c.ctx.setOffline(false); srv.fault = {}; srv.held = []; srv.delay = 0; srv.root = V1; await stillWorks(c, 'connection lost'); await c.ctx.close(); }
     // storage full (Chromium's quota for the site set just above what one version needs)
     { const c = await prep(); const cdp = await c.ctx.newCDPSession(c.page); const used = await c.ev(async () => (await navigator.storage.estimate()).usage);
       await cdp.send('Storage.overrideQuotaForOrigin', { origin: srv.url.replace(/\/$/, ''), quotaSize: used + 400000 }).catch(() => null);

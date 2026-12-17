@@ -34,8 +34,9 @@ function analyse(snap) {
   return { detachedRoots: detached.length, paths: [...paths.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12) };
 }
 (async () => {
-  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(BUILD, p); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
-  await new Promise((r) => srv.listen(0, r)); const url = 'http://localhost:' + srv.address().port + '/';
+  const { resolveRequest, refuse, listenLoopback } = require('../tests/safe-path'); // 127.0.0.1 only; 400/404 for unsafe requests (Stage 10B)
+  const srv = http.createServer((q, r) => { const x = resolveRequest(BUILD, q.url); if (refuse(r, x)) return; r.writeHead(200, { 'content-type': TYPES[path.extname(x.file)] || 'application/octet-stream' }); r.end(fs.readFileSync(x.file)); });
+  const url = await listenLoopback(srv);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' }); const page = await ctx.newPage(); page.setDefaultTimeout(150000);
   const cdp = await ctx.newCDPSession(page); const ev = (f, a) => page.evaluate(f, a);

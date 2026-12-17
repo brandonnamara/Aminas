@@ -12,10 +12,11 @@ const { chromium } = require('playwright'); const http = require('http'); const 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const W22A = path.resolve(process.argv[2] || '/tmp/w22a'), ROOT = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'p22bperf-'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
-function serve() { const S = { root: null, bytes: 0 }; const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(S.root, p);
-  if (!f.startsWith(S.root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } const b = fs.readFileSync(f); S.bytes += b.length;
+const { requestPath, resolveFile, refuse, listenLoopback } = require('../tests/safe-path'); // 127.0.0.1 only; 400/404 for unsafe requests (Stage 10B)
+function serve() { const S = { root: null, bytes: 0 }; const s = http.createServer((q, r) => { const p = requestPath(q.url); if (p === null) { refuse(r, { status: 400 }); return; } const x = resolveFile(S.root, p), f = x.file;
+  if (x.status !== 200) { r.writeHead(404); return r.end(); } const b = fs.readFileSync(f); S.bytes += b.length;
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': /^\/(sw\.js|index\.html|build-info\.js)$/.test(p) ? 'no-cache' : 'max-age=3600' }); r.end(b); });
-  return new Promise((res) => s.listen(0, () => { S.url = 'http://localhost:' + s.address().port + '/'; S.close = () => s.close(); res(S); })); }
+  return listenLoopback(s).then((url) => { S.url = url; S.close = () => s.close(); return S; }); }
 const build = (tool, out, args) => { const r = cp.spawnSync(process.execPath, [tool, '--out', out].concat(args || []), { encoding: 'utf8' }); if (r.status) throw new Error(r.stdout + r.stderr); return JSON.parse(fs.readFileSync(path.join(out, 'asset-inventory.json'))); };
 const sizes = (dir, inv) => { let raw = 0, gz = 0; const by = { core: [0, 0], lite: [0, 0], full: [0, 0], saver: [0, 0] };
   for (const a of inv.assets) { const b = fs.readFileSync(path.join(dir, a.path)), g = zlib.gzipSync(b, { level: 9 }).length; raw += b.length; gz += g; const k = a.pack || (/-lite\.glb$/.test(a.path) ? 'lite' : /-saver\.glb$/.test(a.path) ? 'saver' : /\.glb$/.test(a.path) ? 'full' : 'core'); by[k][0] += b.length; by[k][1] += g; }

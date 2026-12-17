@@ -1,4 +1,6 @@
-const http = require('http'), fs = require('fs'), path = require('path');
+const http = require('http'), fs = require('fs'), path = require('path'); const { resolveRequest, refuse, listenLoopback } = require('./safe-path');
 const ROOT = path.join(__dirname, '..');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary' };
-module.exports = () => new Promise((res) => { const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); s.listen(0, () => res({ url: 'http://localhost:' + s.address().port + '/', close: () => s.close() })); });
+// serves the repository (or `root`) on 127.0.0.1 at an ephemeral port; malformed URLs get 400, and paths outside the folder
+// ("..", similarly named siblings, symbolic links leading out), directories and missing files 404 (Stage 10B: safe-path.js)
+module.exports = (root) => new Promise((res) => { const base = root || ROOT; const s = http.createServer((q, r) => { const x = resolveRequest(base, q.url); if (refuse(r, x)) return; r.writeHead(200, { 'content-type': types[path.extname(x.file)] || 'application/octet-stream' }); fs.createReadStream(x.file).pipe(r); }); listenLoopback(s).then((url) => res({ url, close: () => s.close() })); });

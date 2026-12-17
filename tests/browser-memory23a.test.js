@@ -22,8 +22,9 @@ const ROOT = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdi
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
 (async () => {
   const DV = path.join(TMP, 'dev'); { const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/build-release.js'), '--dev', '--out', DV], { encoding: 'utf8' }); if (r.status) throw new Error(r.stdout + r.stderr); }
-  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(DV, p); if (!f.startsWith(DV) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
-  await new Promise((r) => srv.listen(0, r)); const url = 'http://localhost:' + srv.address().port + '/';
+  const { resolveRequest, refuse, listenLoopback } = require('./safe-path'); // 127.0.0.1 only; 400/404 for unsafe requests (Stage 10B)
+  const srv = http.createServer((q, r) => { const x = resolveRequest(DV, q.url); if (refuse(r, x)) return; r.writeHead(200, { 'content-type': TYPES[path.extname(x.file)] || 'application/octet-stream' }); r.end(fs.readFileSync(x.file)); });
+  const url = await listenLoopback(srv);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-precise-memory-info'] });
   const errors = [], warnings = [];
   async function open() {

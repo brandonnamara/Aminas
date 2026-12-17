@@ -35,9 +35,9 @@ const diff = (a, b, n) => { const rows = []; const keys = new Set([...a.by.keys(
   return rows.sort((p, q) => Math.abs(q.dKB) - Math.abs(p.dKB)).slice(0, n); };
 
 (async () => {
-  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(BUILD, p);
-    if (!f.startsWith(BUILD) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
-  await new Promise((r) => srv.listen(0, r)); const url = 'http://localhost:' + srv.address().port + '/';
+  const { resolveRequest, refuse, listenLoopback } = require('../tests/safe-path'); // 127.0.0.1 only; 400/404 for unsafe requests (Stage 10B)
+  const srv = http.createServer((q, r) => { const x = resolveRequest(BUILD, q.url); if (refuse(r, x)) return; r.writeHead(200, { 'content-type': TYPES[path.extname(x.file)] || 'application/octet-stream' }); r.end(fs.readFileSync(x.file)); });
+  const url = await listenLoopback(srv);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-precise-memory-info'] });
   const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
   const page = await ctx.newPage(); page.setDefaultTimeout(150000); const errors = []; page.on('pageerror', (e) => errors.push(e.message));

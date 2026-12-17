@@ -1,5 +1,5 @@
 // Phase 22A, real-browser checks of the release build and the offline foundation (Chromium + Playwright on
-// http://localhost, which browsers treat as a secure origin; NOT Safari and NOT an iPhone):
+// http://127.0.0.1, which browsers treat as a secure origin; NOT Safari and NOT an iPhone):
 //  1. release build: no external requests (every non-local host refused), local three.js drives the 3D island and a
 //     3D battle, the manifest and icons, the page title and Apple tags, no developer tools or URL switches
 //  2. offline preparation: download → preparing → ready, only after every file is cached and verified; the Settings
@@ -16,7 +16,7 @@
 // Run: node tests/browser-offline22a.test.js     Env: ONLY=1234567  SHOTS22A=dir
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path'); const cp = require('child_process'); const os = require('os');
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('FAIL  ' + m); } };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)) >= 0;
+const { requestPath, resolveFile, refuse, listenLoopback } = require('./safe-path'); const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const ONLY = process.env.ONLY || '', on = (n) => !ONLY || ONLY.indexOf(String(n)) >= 0;
 const ROOT = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'aminas22a-'));
 const build = (args) => { const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/build-release.js')].concat(args), { encoding: 'utf8' }); if (r.status) throw new Error(r.stdout + r.stderr); return JSON.parse(fs.readFileSync(path.join(args[args.indexOf('--out') + 1], 'asset-inventory.json'))); };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.md': 'text/plain' };
@@ -24,15 +24,15 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 function server() {
   const S = { root: null, log: [], miss: [], fault: {}, delay: 0 };
   const srv = http.createServer(async (q, r) => {
-    let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; S.log.push(p);
+    const p = requestPath(q.url); if (p === null) { refuse(r, { status: 400 }); return; } S.log.push(p); // Stage 10B: safe-path.js
     if (S.delay) await sleep(S.delay);
-    const f = path.join(S.root, p), rel = p.slice(1), ft = S.fault[rel];
+    const x = resolveFile(S.root, p), f = x.file, rel = p.slice(1), ft = S.fault[rel];
     if (ft === 'drop') { q.socket.destroy(); return; }
-    if (ft === 404 || !f.startsWith(S.root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { S.miss.push(p); r.writeHead(404); return r.end(); }
+    if (ft === 404 || x.status !== 200) { S.miss.push(p); r.writeHead(404); return r.end(); }
     let body = fs.readFileSync(f); if (ft === 'corrupt') { body = Buffer.from(body); body[body.length - 1] ^= 0xff; }
     r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': rel === 'sw.js' ? 'no-cache' : 'max-age=60' }); r.end(body);
   });
-  return new Promise((res) => srv.listen(0, () => { S.url = 'http://localhost:' + srv.address().port + '/'; S.close = () => srv.close(); res(S); }));
+  return listenLoopback(srv).then((url) => { S.url = url; S.close = () => srv.close(); return S; }); // 127.0.0.1 only (Stage 10B)
 }
 (async () => {
   const REL = path.join(TMP, 'rel'), DEVB = path.join(TMP, 'dev'), REL2 = path.join(TMP, 'rel2');

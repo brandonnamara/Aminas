@@ -10,10 +10,10 @@ const args = process.argv.slice(2), IN = path.resolve(args[0]), OUT = path.resol
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const P = { id: opt('id', 'glbvox'), height: +opt('height', 48), colours: +opt('colours', 20), facing: opt('facing', '+z'), glow: opt('glow', ''), glowTol: +opt('glowTol', 0.18), cropBottom: +opt('cropBottom', 0), sat: +opt('sat', 1.08) };
 const srv = http.createServer((q, r) => { if (q.url === '/m.glb') { r.writeHead(200, { 'content-type': 'model/gltf-binary' }); return fs.createReadStream(IN).pipe(r); } r.writeHead(200, { 'content-type': 'text/html' }); r.end('<html><body></body></html>'); });
-srv.listen(0, async () => {
+srv.listen(0, '127.0.0.1', async () => { // IPv4 loopback only (Stage 10B)
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const page = await b.newPage(); page.setDefaultTimeout(1800000);
   page.on('console', (m) => console.log('[page]', m.text()));
-  await page.goto('http://localhost:' + srv.address().port + '/');
+  await page.goto('http://127.0.0.1:' + srv.address().port + '/');
   const res = await page.evaluate(async (P) => {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm');
     const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm');
