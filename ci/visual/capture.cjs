@@ -39,6 +39,13 @@ async function main() {
     await page.evaluate(()=>{ A.UI.queue.length=0; A.UI.closeAll(); });
     await page.mouse.move(2,2);
     await page.waitForFunction(()=>A.ModelSlots?.status('hatchery').state==='ready',null,{timeout:120000,polling:250});
+    // The companion card cycles on wall time. Use the same companion at both sizes.
+    await page.evaluate(() => {
+      const ui = A.UI;
+      ui.selPause(300000);
+      ui.selUid = ui.selOrder(A.State.state).find(a => a.sp === 'kairyu').uid;
+      ui.selRender();
+    });
     await page.waitForTimeout(1800);
     await shot('island');
     // Compare the modal independently of the animated world behind it.
