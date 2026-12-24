@@ -156,3 +156,38 @@
   // a hard dark line along the jaw, drawn on the side of the face from x0 to x1 (units) at height y (number or function)
   B.lip = (H, S, x0, x1, y, c) => S.sym((sd) => { for (let x = R(x0 * S.s); x <= R(x1 * S.s); x++) H.cell(x, R((typeof y === 'function' ? y(x / S.s) : y) * S.s), sd, c, 0); });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* birds: the body on its legs, and a head with a proper beak */
+(function (root) {
+  'use strict';
+  const V = root.A && root.A.Voxel, B = V && V.bestiary; if (!B || !B.util) return; const { R, max, min, lerp } = B.util;
+  /* P: body [[x,y,z,r]…] from rump to breast; col(x,y,z); leg [hip, knee, ankle] each [x,y,z,r] for the left side;
+     thigh, shank colours; foot [colours, k]; stance [L, R]; neck [[x,y,z,r]…] or none */
+  B.bird = (S, P) => {
+    const a = P.body[0], b = P.body[P.body.length - 1]; S.joint('hips', a, null); S.joint('chest', [lerp(a[0], b[0], 0.6), lerp(a[1], b[1], 0.6), 0], null); S.part('core', () => S.limb(P.body, P.col));
+    if (P.neck) { S.joint('neck', P.neck[0], null); S.part('neck', () => S.limb(P.neck, P.neckCol || P.col)); }
+    if (P.leg) S.sym((sd, side) => { const L = P.leg.map((p) => [p[0], p[1], p[2] * sd, p[3]]), dx = P.stance ? P.stance[sd > 0 ? 0 : 1] : 0; L[1][0] += dx * 0.5; L[2][0] += dx; S.joint('leg' + side, L[0], null); S.joint('shin' + side, L[1], 'leg' + side); S.joint('foot' + side, L[2], 'shin' + side);
+      S.part('leg' + side, () => S.limb([L[0], L[1]], P.thigh || P.col)); S.part('shin' + side, () => S.limb([L[1].slice(0, 3).concat(L[2][3] * 1.1), L[2]], P.shank)); S.part('foot' + side, () => (P.footFn ? P.footFn(S, L[2], sd) : B.feet.talon(S, L[2][0], L[2][2], P.foot[0], P.foot[1]))); });
+  };
+  /* o: k size; r [rx, ry, rz]; col; beak { x, len, w, y, up, low, hook, cols: [top, edge, tip, line] } all in units of k;
+     eye [px, py, rows, keys], lid; brow [x0, x1, y0, y1, colour fn]; name for a second head */
+  B.birdHead = (S, at, o) => {
+    const H = S.head(at, o.slope || 0), k = o.k, r = o.r || [4.2, 4, 3.8], b = o.beak, nm = o.name || '';
+    H.blob([0, 0, 0], r.map((v) => v * k), o.col, o.n || 2.4); if (o.dress) o.dress(H);
+    const x0 = b.x * k, x1 = (b.x + b.len) * k, y = b.y * k, hk = (b.hook || 0) * k;
+    S.joint('jaw' + nm, H.unit(x0 - 0.6 * k, y - 0.3 * k, 0), 'head' + nm);
+    S.part('jaw' + nm, () => H.wedge(x0 - 1.2 * k, x0 + b.len * (b.jaw || 0.74) * k, [b.w * 0.86 * k, b.w * 0.34 * k], [y - (b.low + 0.2) * k, y - b.low * 0.5 * k - 0.4], [y, y], (x, yy) => (yy > y - 0.5 / S.s ? b.cols[3] : b.cols[1]), 3));
+    H.wedge(x0 - 1.6 * k, x1, [b.w * k, b.w * 0.36 * k], [y, y - hk * 0.35], [y + b.up * k, y + b.up * 0.34 * k - hk * 0.2], (x, yy) => (x > x1 - b.len * 0.3 * k ? b.cols[2] : yy < y + b.up * 0.28 * k ? b.cols[1] : b.cols[0]), 3);
+    if (hk) H.wedge(x1 - 1.5 * k, x1 + 0.35 * k, [b.w * 0.42 * k, b.w * 0.26 * k], [y - hk, y - hk], [y + b.up * 0.5 * k, y + b.up * 0.1 * k], b.cols[2], 3);
+    if (o.nostril !== false) S.sym((sd) => H.cell(R((x0 + b.len * 0.18 * k) * S.s), R((y + b.up * 0.62 * k) * S.s), sd, b.cols[3], 0));
+    if (o.eye) H.eye(o.eye[0] * k, o.eye[1] * k, o.eye[2], o.eye[3], o.lid, 'lid' + nm, 'head' + nm); if (o.eyeF) H.eyeF(o.eyeF[0], o.eyeF[1] * k, o.eyeF[2], o.eyeF[3], o.lid, 'lid' + nm, 'head' + nm);
+    if (o.brow) H.brow(o.brow[0] * k, o.brow[1] * k, o.brow[2] * k, o.brow[3] * k, o.brow[4], null, o.brow[5] || 2);
+    S.joint('head' + nm, H.unit(-r[0] * 0.5 * k, -r[1] * 0.8 * k, 0), o.parent === undefined ? 'neck' : o.parent); S.joint('mouth' + nm, H.unit(b.x * k + b.len * k * 0.8, y, 0), 'head' + nm); S.joint('crest' + nm, H.unit(-0.4 * k, r[1] * k, 0), 'head' + nm);
+    return H;
+  };
+  // a ribbon through the air: width w0 -> w1, col(t, a); th blocks thick
+  B.ribbon = (S, pts, half, across, col, th) => { const c = S.curve(pts, max(8, R(pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2]), 0) * S.s * 1.6))); S.sheet(c, typeof across === 'function' ? across : () => across, typeof half === 'function' ? half : () => half, th || 1, col); return c; };
+  // a ring of blocks. c centre; r radius; axis 'x' (faces forward), 'y' (lies flat); col(t); gap(t) true to leave out
+  B.ring = (S, c, r, axis, col, w, gap) => { const n = Math.ceil(r * S.s * 7); for (let i = 0; i < n; i++) { const t = i / n, a = t * Math.PI * 2; if (gap && gap(t)) continue; const u = Math.cos(a) * r, v = Math.sin(a) * r, p = axis === 'y' ? [c[0] + u, c[1], c[2] + v] : [c[0], c[1] + v, c[2] + u]; const q = S.w(p), k = col(t); S.put(q[0], q[1], q[2], k); if (w > 1) { const g = axis === 'y' ? [c[0] + u * (1 + 0.8 / r / S.s), c[1], c[2] + v * (1 + 0.8 / r / S.s)] : [c[0], c[1] + v * (1 + 0.8 / r / S.s), c[2] + u * (1 + 0.8 / r / S.s)], e = S.w(g); S.put(e[0], e[1], e[2], k); } } };
+  // a cut gem floating or set: two pyramids nose to nose
+  B.gem = (S, c, h, r, cols) => { S.limb([[c[0], c[1] - h * 0.55, c[2], 0.3], [c[0], c[1], c[2], r]], cols[0]); S.limb([[c[0], c[1], c[2], r], [c[0], c[1] + h * 0.55, c[2], 0.3]], (x, y, z, t) => cols[t > 0.55 ? 2 : 1]); };
+})(typeof window !== 'undefined' ? window : globalThis);
