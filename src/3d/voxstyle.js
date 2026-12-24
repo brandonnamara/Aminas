@@ -48,7 +48,7 @@ export const PAL = {
 // element colours for habitats and banners (mirrors data.js ELEMENTS)
 export const EL = {
   nature: ['#5fbf5a', '#3f8a3c'], water: ['#4aa8f0', '#2a72b8'], earth: ['#c49a68', '#7a5632'], fire: ['#ff7a48', '#c4401c'],
-  light: ['#ffd86b', '#c9951f'], dark: ['#9a78e6', '#4b3590'], wind: ['#8fe6d6', '#3d9c8c'], resonance: ['#ff86d6', '#a8338a'], metal: ['#b8c4d4', '#6a7888'],
+  light: ['#ffd86b', '#c9951f'], dark: ['#9a78e6', '#4b3590'], wind: ['#8fe6d6', '#3d9c8c'], resonance: ['#ff86d6', '#a8338a'], metal: ['#b8c4d4', '#6a7888'], electric: ['#eef04e', '#7f8014'],
 };
 
 // Phase 1.2: one family of magical lights, shared by glowing blocks, motes and 2D glows, so every enchanted place reads

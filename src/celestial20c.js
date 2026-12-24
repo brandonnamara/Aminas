@@ -253,7 +253,7 @@
 
   /* ---------- quests: the Celestial Crown campaign (main, after Heart of the Forge) and its side tasks ---------- */
   const o = (type, props) => Object.assign({ id: 'o1', type }, props || {});
-  const nonLegendary = Object.keys(D.SPECIES).filter((k) => !D.SPECIES[k].legendary);
+  const nonLegendary = Object.keys(D.SPECIES).filter((k) => !D.SPECIES[k].legendary && !D.SPECIES[k].added); // the first 21 lines: the breeding roster does not make this longer
   D.C20.nonLegendary = nonLegendary;
   const aimzaLine = Object.keys(D.SPECIES).filter((k) => D.SPECIES[k].line === D.SPECIES.aimza.line);
   D.QUESTS.push(
@@ -262,9 +262,9 @@
     { id: 'm_c2', title: 'Four Points', desc: 'Clear Starfall Terrace.', after: ['m_c1'],
       objectives: [o('dungeon_clear', { dungeon: 'c_starfall', count: 1, hint: 'Starfall burns: guard it, or heal to clear the burn. Dark beats Light.' })], reward: { gold: 1700, food: 200 } },
     { id: 'm_c3', title: 'The Bent Arm', desc: 'Clear the Orrery Wheel.', after: ['m_c2'],
-      objectives: [o('dungeon_clear', { dungeon: 'c_orrery', count: 1, hint: 'Its guardian shifts between Metal and Earth. Water answers both.' })], reward: { gold: 1800, gems: 5 } },
+      objectives: [o('dungeon_clear', { dungeon: 'c_orrery', count: 1, hint: 'Its guardian shifts between Metal and Ground. Water answers both.' })], reward: { gold: 1800, gems: 5 } },
     { id: 'm_c4', title: 'Three Islands, One Cup', desc: 'Clear Cloud Sea Cistern.', after: ['m_c3'],
-      objectives: [o('dungeon_clear', { dungeon: 'c_cistern', count: 1, hint: 'The mist slows both sides every few turns. Nature and Earth beat Water.' })], reward: { gold: 1900, food: 220 } },
+      objectives: [o('dungeon_clear', { dungeon: 'c_cistern', count: 1, hint: 'The mist slows both sides every few turns. Grass and Ground beat Water.' })], reward: { gold: 1900, food: 220 } },
     { id: 'm_c5', title: 'The Empty Mount', desc: 'Clear the Lens Gallery.', after: ['m_c4'],
       objectives: [o('dungeon_clear', { dungeon: 'c_lens', count: 1, hint: 'Guard Focal Ray and the lenses stay quiet. Metal and Dark resist Light.' })], reward: { gold: 2000, gems: 5 } },
     { id: 'm_c6', title: 'Two Cups', desc: 'Clear the Hall of Two Doors.', after: ['m_c5'],
@@ -272,7 +272,7 @@
     { id: 'm_c7', title: 'The Torn Page', desc: 'Clear the Chart Room.', after: ['m_c6'],
       objectives: [o('dungeon_clear', { dungeon: 'c_chart', count: 1, hint: 'Specials crack its barrier. Hour Seal silences: keep a strong basic move.' })], reward: { gold: 2200, food: 240 } },
     { id: 'm_c8', title: 'The Great Sound', desc: 'Clear the Bell Loft.', after: ['m_c7'],
-      objectives: [o('dungeon_clear', { dungeon: 'c_bellloft', count: 1, hint: 'Resonance is never resisted: guard Bell Toll, and the crack stays quiet.' })], reward: { gold: 2300, gems: 6 } },
+      objectives: [o('dungeon_clear', { dungeon: 'c_bellloft', count: 1, hint: 'Iridescent is never resisted: guard Bell Toll, and the crack stays quiet.' })], reward: { gold: 2300, gems: 6 } },
     { id: 'm_c9', title: 'The Bare Plaster', desc: 'Clear the Shadowed Dome.', after: ['m_c8'],
       objectives: [o('dungeon_clear', { dungeon: 'c_dome', count: 1, hint: 'Umbral Hush lowers attack: guard it or heal. Light beats Dark.' })], reward: { gold: 2400, gems: 6 } },
     { id: 'm_c10', title: 'The Keepers’ Door', desc: 'Defeat The Two Keys at the Threshold, the Island Boss of the Celestial Crown.', after: ['m_c9'],
@@ -280,7 +280,7 @@
     { id: 's_c_lv55', title: 'Nearer the Stars', side: true, desc: 'Raise any Amina to level 55.', after: ['m_c1'], objectives: [o('creature_level', { count: 55, hint: 'Win battles, feed snacks, or replay a dungeon. Levels rise to the cap of 60.' })], reward: { gold: 3000, gems: 6 } },
     { id: 's_c_lv60', title: 'As High as It Goes', side: true, desc: 'Raise any Amina to level 60.', after: ['s_c_lv55'], objectives: [o('creature_level', { count: 60, hint: 'Level 60 is the highest any Amina can reach.' })], reward: { gold: 5000, gems: 10 } },
     { id: 's_c_stair', title: 'Every Step', side: true, desc: 'Clear three sections of Cloudstair Landing.', after: ['m_o10'], objectives: [o('dungeon_stage', { dungeon: 'c_cloudstair', count: 3, hint: 'Each section of Cloudstair Landing is three battles; the guardian is the fourth.' })], reward: { gold: 900, food: 140 } },
-    { id: 's_c_starwell', title: 'A Well of Stars', side: true, desc: 'Build a Starwell Habitat, so your Resonance Aminas have a home.', after: ['m_c8'], objectives: [o('build', { building: 'hab_resonance', count: 1, hint: 'It opens with the Bell Loft. Build it on any island.' })], reward: { gold: 3000, gems: 4 } },
+    { id: 's_c_starwell', title: 'A Well of Stars', side: true, desc: 'Build a Starwell Habitat, so your Iridescent Aminas have a home.', after: ['m_c8'], objectives: [o('build', { building: 'hab_resonance', count: 1, hint: 'It opens with the Bell Loft. Build it on any island.' })], reward: { gold: 3000, gems: 4 } },
     { id: 's_c_starwell3', title: 'Deeper Starlight', side: true, desc: 'Upgrade a Starwell Habitat to level 3.', after: ['s_c_starwell'], objectives: [o('upgrade', { building: 'hab_resonance', level: 3, hint: 'Tap the Starwell Habitat and choose Upgrade.' })], reward: { gold: 4000, gems: 6 } },
     { id: 's_c_clear', title: 'Clear Skies', side: true, desc: 'Clear ten obstacles on the Celestial Crown.', after: ['m_c1'], objectives: [o('remove_obstacle', { island: 'celestial', count: 10, hint: 'Tap a drifting stone, star shard or moonbloom on the Celestial Crown and clear it.' })], reward: { gold: 5000, gems: 8 } },
     { id: 's_c_farm', title: 'Berries in the Clouds', side: true, desc: 'Build a Berry Farm on the Celestial Crown.', after: ['m_c1'], objectives: [o('build', { building: 'farm', island: 'celestial', count: 1, hint: 'Open Build while on the Celestial Crown and place a Berry Farm.' })], reward: { gold: 3000, gems: 5 } },

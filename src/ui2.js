@@ -106,10 +106,10 @@
       const lvHtml = lva ? '<div class="pp-syn pp-adv17 pp-lv20">' + I('compass') + ' <span>' + esc(lva.t) + '</span></div>' : '';
       const chs = d && R.Challenge && R.Challenge.open(s, o.dungeon) && o.from === 0 ? R.Challenge.status(s, o.dungeon) : null;
       const chLine = chs && !chs.all ? '<div class="pp-syn pp-ch17">' + I('star') + ' <span class="muted">Optional challenges:</span> ' + chs.list.map((x) => '<span class="' + (x.done ? 'good' : x.k === 'kindred' && R.Challenge.kindred(s, sel) ? 'good' : 'muted') + '">' + (x.done ? '✓ ' : '') + esc(x.name) + (!x.done && x.k === 'kindred' ? (R.Challenge.kindred(s, sel) ? ' (this party qualifies)' : ' (needs three of one element)') : '') + '</span>').join(' · ') + '</div>' : '';
-      const synHtml = o.size <= 3 ? '<div class="pp-syn">' + (syn.length ? syn.map((k) => '<div>' + UI.synChips([k]) + ' <span class="muted">' + esc(D.SYNERGIES[k].desc) + '</span></div>').join('') : '<span class="muted">No team synergy yet. Pair two of one element (Kindred), bring Light with Dark (Twilight Pact), or Fire, Water and Nature together (Elemental Triangle).</span>') + '</div>' : '';
+      const synHtml = o.size <= 3 ? '<div class="pp-syn">' + (syn.length ? syn.map((k) => '<div>' + UI.synChips([k]) + ' <span class="muted">' + esc(D.SYNERGIES[k].desc) + '</span></div>').join('') : '<span class="muted">No team synergy yet. Pair two of one element (Kindred), bring Light with Dark (Twilight Pact), or Fire, Water and Grass together (Elemental Triangle).</span>') + '</div>' : '';
       ov.innerHTML = UI.sheet(esc(o.title),
         '<div class="party-row' + (o.size > 3 ? ' many' : '') + '">' + slots + '<div class="muted" style="font-size:.8rem;align-self:center">Pick ' + (o.exact ? 'exactly ' : 'up to ') + o.size + '. ' + (o.size <= 3 ? 'The first one fights first. ' : 'They fight in this order. ') + info + '</div></div>' + (o.extra ? o.extra(sel) : '') + advHtml + lvHtml + bossHtml + chLine + synHtml + // Phase 21B: o.extra(sel), a trial's requirements '<div class="grid">' +
-        list.map((a) => { const sp = D.SPECIES[a.sp], on = sel.indexOf(a.uid); return '<div class="card ' + (on >= 0 ? 'sel' : '') + '" data-pp="' + a.uid + '">' + artBox(a.sp) + (on >= 0 ? '<span class="cnt">#' + (on + 1) + '</span>' : '') + '<div class="nm">' + esc(sp.name) + '</div><div>' + chip(sp.el) + '</div><div class="lvl">Lv ' + a.lv + '</div></div>'; }).join('') + '</div>',
+        list.map((a) => { const sp = D.SPECIES[a.sp], on = sel.indexOf(a.uid); return '<div class="card ' + (on >= 0 ? 'sel' : '') + '" data-pp="' + a.uid + '">' + artBox(a.sp) + (on >= 0 ? '<span class="cnt">#' + (on + 1) + '</span>' : '') + '<div class="nm">' + esc(sp.name) + '</div><div>' + UI.chips(sp) + '</div><div class="lvl">Lv ' + a.lv + '</div></div>'; }).join('') + '</div>',
         '<button class="btn ghost" data-act="close">Back</button><button class="btn gold ' + (sel.length >= need ? '' : 'off') + '" id="pp-go">' + esc(o.go) + '</button>', 'wide');
       ov.querySelectorAll('[data-pp]').forEach((c) => (c.onclick = () => { Au.play('tap'); const u = +c.dataset.pp, i = sel.indexOf(u); if (i >= 0) sel.splice(i, 1); else if (sel.length < o.size) sel.push(u); draw(); }));
       const go = $('#pp-go', ov); if (go) go.onclick = () => { if (sel.length < need) { Au.play('no'); UI.toast(o.exact ? 'Choose ' + o.size + ' Aminas.' : 'Choose at least one Amina.', 't'); return; } if (o.onGo(sel.slice()) !== false && ov.parentNode && o.keepOpen !== true) UI.close(ov); };
@@ -703,7 +703,7 @@
     const prog = '<div class="pips big dim">' + dn.battles.map((x, i) => '<i class="' + (i < out.battle ? 'on' : i === out.battle ? 'here' : '') + (x.boss ? ' b' : '') + '"></i>').join('') + '</div>';
     const body = '<div class="vcard defeat"><div class="v-banner"><span class="v-crest">' + I('el_dark') + '</span><small class="v-kick">' + esc(dn.name.replace(/^The /, '')) + ' · battle ' + (out.battle + 1) + '</small><h1>Your party was overwhelmed</h1></div>' + prog +
       '<div class="v-kept"><div>' + I('check') + ' Progress kept: next time you start at <b>battle ' + (out.battle + 1) + '</b></div><div>' + I('check') + ' Every level your Aminas earned stays</div><div class="v-kept-rw">' + I('food') + ' +' + out.food + ' food for the trouble</div></div>' +
-      '<p class="v-tip">' + I('info') + '<span>Feed your Aminas, bring three, and use elements: Fire beats Nature. When a guardian starts charging, guard or switch. Barriers crack faster under special abilities.</span></p></div>';
+      '<p class="v-tip">' + I('info') + '<span>Feed your Aminas, bring three, and use elements: Fire beats Grass. When a guardian starts charging, guard or switch. Barriers crack faster under special abilities.</span></p></div>';
     const ov = UI.modal(UI.sheet('Defeated', body, '<button class="btn ghost" id="v-home">Return to the sanctuary</button><button class="btn gold" id="v-retry">Try again</button>', 'narrow res-sheet r-defeat'), { dismiss: false });
     $('.x', ov).remove(); $('#v-home', ov).onclick = () => { UI.close(ov); UI.leaveBattle(); };
     $('#v-retry', ov).onclick = () => { UI.close(ov); UI.leaveBattle(() => { UI.showIsland(); setTimeout(() => UI.acts.enterDungeon({ dataset: { id: out.dungeon }, closest: () => null }), 200); }); };
@@ -758,7 +758,7 @@
       if (a.lv < D.BREED_MIN_LEVEL) why = 'Lv ' + D.BREED_MIN_LEVEL + ' needed';
       else if (other && other.uid === a.uid) why = 'Already chosen';
       else if (other) { const r = R.recipeFor(sp.el, D.SPECIES[other.sp].el); if (!r) why = 'No match'; else if (r.locked && !s.flags.r2) why = 'Locked pairing'; }
-      return '<div class="card ' + (why ? 'dis' : '') + '" data-act="hSet" data-i="' + i + '" data-uid="' + a.uid + '">' + artBox(a.sp) + '<div class="nm">' + esc(sp.name) + '</div><div>' + chip(sp.el) + '</div><div class="lvl">' + (why || 'Lv ' + a.lv) + '</div></div>';
+      return '<div class="card ' + (why ? 'dis' : '') + '" data-act="hSet" data-i="' + i + '" data-uid="' + a.uid + '">' + artBox(a.sp) + '<div class="nm">' + esc(sp.name) + '</div><div>' + UI.chips(sp) + '</div><div class="lvl">' + (why || 'Lv ' + a.lv) + '</div></div>';
     }).join('') + '</div>', '<button class="btn ghost" data-act="close">Cancel</button>', 'wide'));
     ov._parent = parentOv;
   });
@@ -774,7 +774,7 @@
   });
   UI.act('hBook', () => {
     const s = st(), keys = Object.keys(s.recipes || {});
-    const total = Object.keys(D.BREED).length + 1, nm = (k) => k.split('+').map((e) => D.ELEMENTS[e].name).join(' + ');
-    UI.modal(UI.sheet('Recipe book · ' + keys.length + ' / ' + total, keys.length ? keys.map((k) => '<div class="inst"><div class="art">' + Art.portrait(s.recipes[k]) + '</div><div class="grow"><b>' + nm(k) + '</b><br><span class="muted">→ ' + esc(D.SPECIES[s.recipes[k]].name) + '</span></div></div>').join('') + '<p class="muted" style="font-size:.8rem">Some pairings stay hidden until the Dormant Spire wakes. Resonance Aminas pair with anything.</p>' : '<p class="muted">No recipes discovered yet. Hatch an egg to record its recipe.</p>', '<button class="btn gold" data-act="close">Close</button>', 'narrow'));
+    const total = Object.keys(D.BREED).length + 1, nm = (k) => k.split('/')[0].split('+').map((e) => D.ELEMENTS[e].name).join(' + ');
+    UI.modal(UI.sheet('Recipe book · ' + keys.length + ' / ' + total, keys.length ? keys.map((k) => '<div class="inst"><div class="art">' + Art.portrait(s.recipes[k]) + '</div><div class="grow"><b>' + nm(k) + '</b><br><span class="muted">→ ' + esc(D.SPECIES[s.recipes[k]].name) + '</span></div></div>').join('') + '<p class="muted" style="font-size:.8rem">Some pairings stay hidden until the Dormant Spire wakes. Iridescent Aminas pair with anything.</p>' : '<p class="muted">No recipes discovered yet. Hatch an egg to record its recipe.</p>', '<button class="btn gold" data-act="close">Close</button>', 'narrow'));
   });
 })(typeof window !== 'undefined' ? window : globalThis);

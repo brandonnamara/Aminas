@@ -177,7 +177,9 @@
     if (!R.areaUnlocked(st, id)) return { ok: false, reason: 'locked' };
     if (st.pendingFind) return { ok: true, type: 'pending', find: st.pendingFind };
     const n = st.stats.explores[id] || 0;
-    const step = a.steps[n];
+    let step = a.steps[n];
+    // a family added to an area later is still found by a save that had already explored past it
+    if (!step) step = a.steps.find((s) => s[0] === 'find' && D.SPECIES[s[1]].added && !st.owned[s[1]]);
     st.stats.explores[id] = n + 1;
     if (step && step[0] === 'find') {
       if (st.owned[step[1]]) { // already have it (e.g. hatched): small bonus instead
@@ -243,6 +245,11 @@
     if ((elA === 'resonance') !== (elB === 'resonance')) return { key, sp: D.RESONANCE_CHILD, locked: true };
     return null;
   };
+  // Every family a pair of elements can lay, the original recipe first. Unlisted pairs cannot breed.
+  R.recipesFor = function (elA, elB) {
+    const main = R.recipeFor(elA, elB); if (!main) return [];
+    return [main].concat((D.BREED_ALSO[main.key] || []).map((id) => ({ key: main.key + '/' + id, sp: id, locked: !!main.locked })));
+  };
   // v0.7: the hatchery has one breeding slot per level (each upgrade adds exactly one). Slots run independently.
   R.hatcheryLevel = (st) => { const h = st.buildings && st.buildings.hatchery; return st.struct.hatchery && h ? Math.max(1, h.level | 0) : 0; };
   R.eggSlots = (st) => Math.min(D.MAX_EGG_SLOTS, R.hatcheryLevel(st));
@@ -250,7 +257,8 @@
   R.eggIn = (st, slot) => R.eggs(st).find((e) => e && e.slot === slot) || null;
   R.freeSlot = function (st) { for (let i = 0; i < R.eggSlots(st); i++) if (!R.eggIn(st, i)) return i; return -1; };
   // parents incubating in another slot can still breed (they are not consumed); the same pair just can't be used twice at once
-  R.breedCheck = function (st, uidA, uidB, slot) {
+  // pick: the family wanted, for a pair that has several (none picked = the first one, the original recipe).
+  R.breedCheck = function (st, uidA, uidB, slot, pick) {
     const a = R.inst(st, uidA), b = R.inst(st, uidB);
     if (!st.struct.hatchery) return { ok: false, reason: 'noHatchery' };
     if (slot == null) slot = R.freeSlot(st);
@@ -259,14 +267,14 @@
     if (!a || !b) return { ok: false, reason: 'pick' };
     if (a.uid === b.uid) return { ok: false, reason: 'same' };
     if (a.lv < D.BREED_MIN_LEVEL || b.lv < D.BREED_MIN_LEVEL) return { ok: false, reason: 'level' };
-    const r = R.recipeFor(sp(a.sp).el, sp(b.sp).el);
+    const all = R.recipesFor(sp(a.sp).el, sp(b.sp).el), r = pick ? all.find((x) => x.sp === pick) : all[0];
     if (!r) return { ok: false, reason: 'incompat' };
     if (r.locked && !st.flags.r2) return { ok: false, reason: 'locked' };
     if (!R.canAfford(st, D.BREED_COST)) return { ok: false, reason: 'cost' };
     return { ok: true, sp: r.sp, key: r.key, slot };
   };
-  R.startBreed = function (st, uidA, uidB, slot) {
-    const c = R.breedCheck(st, uidA, uidB, slot);
+  R.startBreed = function (st, uidA, uidB, slot, pick) {
+    const c = R.breedCheck(st, uidA, uidB, slot, pick);
     if (!c.ok) return c;
     const a = R.inst(st, uidA), b = R.inst(st, uidB);
     if (!A.Economy.spend(st, D.BREED_COST).ok) return { ok: false, reason: 'cost' };
@@ -369,6 +377,8 @@
     if (D.STRONG[def] && D.STRONG[def].indexOf(att) >= 0) return 1 / 1.5;
     return 1;
   };
+  // the multiplier a move gets against a fighter (or species): see D.TYPING.defence
+  R.typeMult = (att, def) => (D.TYPING.defence === 'all' && def.els && def.els[0] === def.el ? def.els : [def.el]).reduce((m, e) => m * R.elMult(att, e), 1);
   R.effLabel = (m) => (m > 1.01 ? 'super' : m < 0.99 ? 'weak' : 'normal');
 
   const B = (R.Battle = {});
@@ -377,7 +387,7 @@
     const s = sp(spId), st = R.statsAt(spId, lv), g = opts.gear || { hp: 0, atk: 0, def: 0, spd: 0 };
     ['hp', 'atk', 'def', 'spd'].forEach((k) => (st[k] = Math.round(st[k] * (1 + (g[k] || 0)))));  // equipment, applied once here
     const hpMax = Math.round(st.hp * (opts.hpMult || 1));
-    const f = { sp: spId, uid: opts.uid || null, name: opts.name || s.name, lv, el: s.el, hpMax,
+    const f = { sp: spId, uid: opts.uid || null, name: opts.name || s.name, lv, el: s.el, els: s.els || [s.el], hpMax,
       hp: opts.hp != null ? Math.max(0, Math.min(hpMax, Math.round(opts.hp))) : hpMax,
       atk: st.atk, def: st.def, spd: st.spd, abil: s.abil.slice(), cd: {}, weak: 0, guard: false, st: {}, boost: 1, gear: !!opts.gear, mvl: opts.mvl || {},
       role: (D.LINES && s.line && D.LINES[s.line] && D.LINES[s.line].role) || null };
@@ -410,9 +420,9 @@
   B.cur = (b) => b.party[b.pi];
   B.damage = function (att, def, ab, rng) {
     const C = D.COMBAT17 || {};
-    let eff = ab.neutral ? 1 : R.elMult(ab.el, def.el);
-    if (C.tailwind && ab.el === 'wind' && eff < 1) eff = 1;                 // Phase 17B: Wind is never resisted
-    const stab = ab.el === att.el ? 1.2 : 1;
+    let eff = ab.neutral ? 1 : R.typeMult(ab.el, def);
+    if (C.tailwind && ab.el === 'wind' && eff < 1) eff = 1;                 // Phase 17B: Air is never resisted
+    const stab = ab.el === att.el || (D.TYPING.sameType === 'any' && att.els && att.els[0] === att.el && att.els.indexOf(ab.el) > 0) ? 1.2 : 1; // a guardian that changes element is only that element
     // Phase 17B: a counter after a guard that took a hit, and a swift Amina's edge when it acts first
     const edge = (att.counter && C.counter ? 1 + (att.role === 'tank' && C.tankCounter ? C.tankCounter : C.counter) : 1) * (att.swiftEdge && att.first && C.swift ? 1 + C.swift : 1);
     const A_ = att.atk * (att.boost || 1) * edge * (1 - 0.2 * Math.min(3, att.weak));

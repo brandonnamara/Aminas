@@ -62,8 +62,8 @@
     // the Island Boss rematches: their campaign battles, unchanged
     rematch: [
       { key: 'heartwood', d: 'heartwood', island: 'starter', sl: 20, tip: 'Its element shifts every three turns, and Prismfall cannot be resisted: guard it, soak it or stun it while it charges. Bring more than one element.' },
-      { key: 'v_elderroot', d: 'v_elderroot', island: 'verdant', sl: 30, tip: 'Two barriers, at two-thirds and one-third health: specials crack them twice as fast. Crown of Thorns is Nature: guard it, soak it, or switch in a Fire, Wind or Metal Amina.' },
-      { key: 'o_forge', d: 'o_forge', island: 'obsidian', sl: 40, tip: 'Two barriers again, and Heart of the Forge is Earth: guard, soak or stun it, or switch in a Nature or Wind Amina before it lands.' },
+      { key: 'v_elderroot', d: 'v_elderroot', island: 'verdant', sl: 30, tip: 'Two barriers, at two-thirds and one-third health: specials crack them twice as fast. Crown of Thorns is Grass: guard it, soak it, or switch in a Fire, Air or Metal Amina.' },
+      { key: 'o_forge', d: 'o_forge', island: 'obsidian', sl: 40, tip: 'Two barriers again, and Heart of the Forge is Ground: guard, soak or stun it, or switch in a Grass or Air Amina before it lands.' },
       { key: 'c_threshold', d: 'c_threshold', island: 'celestial', sl: 60, tip: 'One battle, two Keys: your health carries from the Light Key to the Shadow Key, which enters already charging Closing Door (it cannot be resisted). A defeat starts the whole encounter again.' },
     ],
     // award titles (not sold; shown in the profile like the 21A titles)

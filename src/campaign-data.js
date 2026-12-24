@@ -45,9 +45,9 @@
     /* Phase 20C: the Celestial Crown guardians' charged moves (approved in Phase 20A). Existing effects only: burn, soak
        (chilled), silence, lowered attack, never resisted. Telegraphed a turn ahead; a guard blocks three-quarters and always
        goes up first (Phase 18D); a stun while charging staggers; a soaked guardian holds its charge a turn. */
-    updraft:      { name: 'Updraft', el: 'wind', type: 'weaken', power: 74, cd: 0, boss: true, tell: 'The wind gathers under its wings. Updraft is coming!', desc: 'A rising gust that lowers your attack. Guard it; a heal clears it. Fire and Earth hit the Warden hard.' },
+    updraft:      { name: 'Updraft', el: 'wind', type: 'weaken', power: 74, cd: 0, boss: true, tell: 'The wind gathers under its wings. Updraft is coming!', desc: 'A rising gust that lowers your attack. Guard it; a heal clears it. Fire and Ground hit the Warden hard.' },
     starfall:     { name: 'Starfall', el: 'light', type: 'dmg', power: 80, cd: 0, boss: true, tell: 'Shards brighten overhead. Starfall is coming!', desc: 'Star shards fall like hail. Burns the target. Guard it; a heal clears the burn. Dark answers Light.', fx: { k: 'burn', p: 1, n: 2 } },
-    orreryturn:   { name: 'Orrery Turn', el: 'metal', type: 'dmg', power: 84, cd: 0, boss: true, tell: 'The great wheel lines up. Orrery Turn is coming!', desc: 'The whole orrery swings round at once. Guard it. Its body shifts between Metal and Earth: Fire and Water answer Metal, Nature and Water answer Earth.' },
+    orreryturn:   { name: 'Orrery Turn', el: 'metal', type: 'dmg', power: 84, cd: 0, boss: true, tell: 'The great wheel lines up. Orrery Turn is coming!', desc: 'The whole orrery swings round at once. Guard it. Its body shifts between Metal and Ground: Fire and Water answer Metal, Grass and Water answer Ground.' },
     cloudburst:   { name: 'Cloudburst', el: 'water', type: 'dmg', power: 78, cd: 0, boss: true, tell: 'The mist thickens to rain. Cloudburst is coming!', desc: 'A drenching downpour. Chilled: slower for two turns. Guard it; a heal warms you up.', fx: { k: 'soak', p: 1, n: 2 } },
     focalray:     { name: 'Focal Ray', el: 'light', type: 'dmg', power: 82, cd: 0, boss: true, tell: 'Every lens turns to the same point. Focal Ray is coming!', desc: 'Light gathered into one beam. If it lands unguarded, the lenses bend it back as Refraction. Metal and Dark resist it.' },
     refraction:   { name: 'Refraction', el: 'light', type: 'dmg', power: 74, cd: 0, boss: true, tell: 'Focal Ray hit unguarded, and the lenses bend it back. Refraction is coming!', desc: 'Focal Ray, bent back by the lenses at a little less power. Guard Focal Ray and the lenses stay quiet; or guard this, or stun the guardian.' },
@@ -59,7 +59,7 @@
     // The Two Keys (the Island Boss): the door's defence, in the Keepers' two shapes
     keepersdawn:  { name: 'Keeper’s Dawn', el: 'light', type: 'dmg', power: 84, cd: 0, boss: true, tell: 'The Light Key lifts its light. Keeper’s Dawn is coming!', desc: 'A blinding dawn that burns. Guard it; a heal clears the burn. Dark answers Light.', fx: { k: 'burn', p: 1, n: 2 } },
     closingdoor:  { name: 'The Closing Door', el: 'resonance', type: 'dmg', power: 90, cd: 0, boss: true, neutral: true, tell: 'The door begins to swing. The Closing Door is coming!', desc: 'The door itself, closing on you. Never resisted. Guard it, or soak the Shadow Key to make it hesitate.' },
-    heartofforge:   { name: 'Heart of the Forge', el: 'earth', type: 'dmg', power: 92, cd: 0, boss: true, tell: 'The core flares white. Heart of the Forge is coming!', desc: 'The whole forge, at once. Guard it, or soak the core to make it sputter. Water answers Earth.' },
+    heartofforge:   { name: 'Heart of the Forge', el: 'earth', type: 'dmg', power: 92, cd: 0, boss: true, tell: 'The core flares white. Heart of the Forge is coming!', desc: 'The whole forge, at once. Guard it, or soak the core to make it sputter. Water answers Ground.' },
   });
 
   /* ---------- boss mechanics (read by the battle engine) ----------

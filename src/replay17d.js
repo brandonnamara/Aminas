@@ -112,7 +112,7 @@
     if (sp.stage > 1) { const base = D.ROSTER.find((x) => x.line === sp.line && x.stage === 1); return !!base && R.obtainable(base.id); }
     return (sp.src || []).some((s) => s.t === 'starter' || s.t === 'gift' || s.t === 'breed' || (s.t === 'area' && D.AREAS[s.area]) || (s.t === 'dungeon'));
   };
-  const pool = () => D.ROSTER.filter((x) => R.obtainable(x.id));
+  const pool = () => D.ROSTER.filter((x) => !x.added && R.obtainable(x.id)); // milestones count the first 21 lines, so progress never goes backwards when families are added
   const owned = (st) => pool().filter((x) => st.owned && st.owned[x.id]);
   const lines = () => { const L = {}; pool().forEach((x) => (L[x.line] = L[x.line] || []).push(x.id)); return L; };
   const CX = (R.Codex = {});

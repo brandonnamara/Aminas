@@ -23,7 +23,7 @@
     pink: ['#ffe2f4', '#ff9ee0', '#c8509e'], red: ['#ffc6b6', '#ff6a50', '#b02a2a'], green: ['#dcffc6', '#6fd36f', '#2f8a3c'],
     blue: ['#d8eeff', '#52b8ff', '#1f72b8'], stone: ['#ece4d8', '#b8a890', '#7a6a58'], white: ['#ffffff', '#ece8ff', '#aaa2d4'],
     orange: ['#ffe2a6', '#ff9a3c', '#c4561c'], earth: ['#f2d4ae', '#c49a68', '#7a5632'], teal: ['#e2fff8', '#8fe6d6', '#3d9c8c'],
-    rose: ['#ffe2f6', '#ff86d6', '#a8338a'], dusk: ['#ddd0ff', '#9a78e6', '#4b3590'], metal: ['#eef6ff', '#9fc3e8', '#4f6f96'],
+    rose: ['#ffe2f6', '#ff86d6', '#a8338a'], dusk: ['#ddd0ff', '#9a78e6', '#4b3590'], metal: ['#eef6ff', '#9fc3e8', '#4f6f96'], volt: ['#ffffc8', '#eef04e', '#8f8f1a'],
     leaf: ['#c8f5a0', '#5ab84a', '#2a6a24'], ember: ['#fff0a0', '#ffb43a', '#e0542e'], ink: ['#5a4a8a', '#3a2c66', '#241848'],
     egg: ['#fffaf0', '#f6e8d0', '#c8b490'], shell: ['#ffffff', '#dff4ff', '#9ac4e8'],
   };
@@ -804,6 +804,21 @@
     '....VVVCCC....',
     '.....VVCC.....',
     '......VC......'], { P: 'rose', V: 'violet', C: 'cyan' }];
+  I.el_electric = [[
+    '..............',
+    '.......VVVV...',
+    '......VVVV....',
+    '.....VVVV.....',
+    '....VVwV......',
+    '...VVVV.......',
+    '..VVVVVVVV....',
+    '..VVVVVVVV....',
+    '......VVV.....',
+    '.....VVV......',
+    '....VVV.......',
+    '....VV........',
+    '...VV.........',
+    '..............'], { V: 'volt' }];
   I.el_metal = [[
     '..............',
     '....MMMMMM....',

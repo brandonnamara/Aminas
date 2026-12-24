@@ -74,7 +74,7 @@
   UI.c20HomeLine = function (s, spId) {
     const sp = D.SPECIES[spId], h = D.BUILDINGS.hab_resonance; if (!sp || !h || sp.el !== 'resonance') return '';
     const open = R.reqMet(s, h.req);
-    return '<p class="c20-home small-t">' + I('home') + ' Home: the ' + esc(h.name) + ' (Resonance residents earn 50% more).' + (open ? '' : ' ' + esc('Opens with the Bell Loft on the Celestial Crown.')) + '</p>';
+    return '<p class="c20-home small-t">' + I('home') + ' Home: the ' + esc(h.name) + ' (Iridescent residents earn 50% more).' + (open ? '' : ' ' + esc('Opens with the Bell Loft on the Celestial Crown.')) + '</p>';
   };
   const detail0 = UI.detail;
   if (detail0) UI.detail = function (spId) {

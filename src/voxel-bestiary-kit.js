@@ -137,7 +137,7 @@
   B.hand = (S, w, sd, c, k, curl) => { k = k || 1; const g = curl == null ? 0.5 : curl; S.blob([w[0] + 0.3 * k, w[1] - 1.2 * k, w[2]], [1.3 * k, 1.5 * k, 1.25 * k], c[0], 3); for (let i = 0; i < 3; i++) S.limb([[w[0] + (i - 1) * 0.95 * k + 0.4 * k, w[1] - 2.2 * k, w[2], 0.58 * k], [w[0] + (i - 1) * 0.95 * k + (0.4 + g) * k, w[1] - 3.9 * k, w[2] - sd * 0.5 * k, 0.5 * k]], c[1] || c[0]); S.limb([[w[0] + 1.2 * k, w[1] - 1 * k, w[2] - sd * 0.4 * k, 0.55 * k], [w[0] + 2.1 * k, w[1] - 2.3 * k, w[2] - sd * 1 * k, 0.45 * k]], c[1] || c[0]); };
 
   // registering a line at the standard: three statures, soft occlusion between blocks
-  B.line = (id, fn, stature) => { B.LINES[id] = fn; V.register(id, (st) => { const m = fn(st); m.ao = true; m.stature = (stature || [0.96, 1.05, 1.18])[st - 1]; return m; }); };
+  B.line = (id, fn, stature) => { B.LINES[id] = fn; V.register(id, (st) => { const m = fn(st); m.ao = true; m.stature = Math.max(0.95, Math.min(1.2, (stature || [0.96, 1.05, 1.18])[st - 1])); return m; }); };
 })(typeof window !== 'undefined' ? window : globalThis);
 /* the finishing touches shared by several species files */
 (function (root) {

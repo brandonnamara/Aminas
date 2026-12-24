@@ -13,7 +13,7 @@ const poses = (poseArg || 'idle@0').split(',').map((s) => { const [c, t] = s.spl
   await page.goto(srv.url); await page.waitForFunction(() => window.A && A.UI && A.C3D);
   const res = await page.evaluate(async ([ids, yaws, poses, CELL, ABS, P15, COLS]) => {
     const C = await import('/src/3d/creature3d.js'), SC = await import('/src/3d/showcase.js'); await import('/src/3d/roster.js');
-    try { await import('/src/3d/bestiary.js'); await import('/src/3d/bestiary-forms.js'); } catch (e) { console.error('bestiary: ' + e.message); }
+    try { await import('/src/3d/bestiary.js'); await import('/src/3d/bestiary-forms.js'); await import('/src/3d/uncommon.js'); } catch (e) { console.error('bestiary: ' + e.message); }
     const THREE = C.THREE, D = A.Data, R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(CELL, CELL); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping;
     const scene = new THREE.Scene(); C.studioLights(scene, 'studio'); const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
     const n = yaws.length * poses.length, cv = document.createElement('canvas'); cv.width = CELL * (ids.length > 1 && n === 1 ? Math.min(COLS, ids.length) : n); const cols = cv.width / CELL; cv.height = CELL * Math.ceil(ids.length * n / cols); const g = cv.getContext('2d'); let q = 0; const info = [];

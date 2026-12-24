@@ -21,6 +21,7 @@ export const ELFX = {
   earth:     { c: ['#f2d6a8', '#c4965a', '#8a6236', '#5a3e22'], path: 'lob', speed: 0.85, trail: 'dust', size: 1.35 },
   wind:      { c: ['#f2fffb', '#b8f4e8', '#7fe0cf', '#3fae9c'], path: 'spiral', speed: 1.2, trail: 'swirl', size: 0.85 },
   resonance: { c: ['#ffd2f0', '#c8b4ff', '#9fe8ff', '#fff0a8'], path: 'curve', speed: 1, trail: 'prism', size: 1, prism: true },
+  electric:  { c: ['#ffffff', '#fbffa8', '#eef04e', '#b8a81c'], path: 'beam', speed: 1.7, trail: 'shard', size: 0.85 },
   metal:     { c: ['#ffffff', '#dfe8f6', '#a8bcd8', '#6a80a0'], path: 'beam', speed: 1.4, trail: 'shard', size: 0.9 },
 };
 const fxOf = (el) => ELFX[el] || ELFX.light;

@@ -309,6 +309,8 @@
   W.residentOf = (st, b) => W.residents(st, b)[0] || null;
   /* Dev 8: a habitat can make basic gold or its own element's essence ("ess_<element>"). Other producers make
      one thing. b.prod holds the choice; a missing or unknown value means the building's default (gold). */
+  // does this home suit the species? (any of its elements, or only the first: D.TYPING.habitat)
+  W.fits = (d, spId) => { const s = D.SPECIES[spId], els = D.TYPING.habitat === 'any' ? s.els || [s.el] : [s.el]; return (d.affinity || []).some((e) => els.indexOf(e) >= 0); };
   W.prodOptions = (b) => { const d = W.def(b); if (!d.produces) return []; return d.cat === 'habitat' && d.el && D.ELEMENTS[d.el] ? [d.produces, 'ess_' + d.el] : [d.produces]; };
   W.prodKind = (b) => { const o = W.prodOptions(b); return o.indexOf(b.prod) >= 0 ? b.prod : o[0] || null; };
   W.isEss = (k) => typeof k === 'string' && k.indexOf('ess_') === 0;
@@ -318,7 +320,7 @@
     const d = W.def(b); if (!d.produces || !W.isActive(b)) return 0;
     const ld = W.levelData(b), k = W.isEss(W.prodKind(b)) ? W.essRate() : 1;
     if (!d.perResident) return ld.rate * k;
-    return k * W.residents(st, b).reduce((s, a) => s + ld.rate * (1 + a.lv * 0.08) * ((d.affinity || []).indexOf(D.SPECIES[a.sp].el) >= 0 ? 1.5 : 1), 0);
+    return k * W.residents(st, b).reduce((s, a) => s + ld.rate * (1 + a.lv * 0.08) * (W.fits(d, a.sp) ? 1.5 : 1), 0);
   };
   W.capOf = (st, b) => { const ld = b.level >= 1 ? W.levelData(b) : null; return ld && ld.capMin ? W.perMin(st, b) * ld.capMin : 0; };
   const TICK_MS = 60000;

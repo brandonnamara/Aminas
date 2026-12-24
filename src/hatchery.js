@@ -36,13 +36,15 @@
   };
 
   // Everything the breeding panel shows for a chosen pair, without changing anything. `ok` equals R.breedCheck's.
-  H.pair = function (st, uidA, uidB, slot) {
-    const a = R.inst(st, uidA), b = R.inst(st, uidB), chk = R.breedCheck(st, uidA, uidB, slot == null ? undefined : slot);
-    const both = !!(a && b), diff = both && a.uid !== b.uid, rec = diff ? R.recipeFor(sp(a.sp).el, sp(b.sp).el) : null;
+  // pick: the family chosen for a pair that has several.
+  H.pair = function (st, uidA, uidB, slot, pick) {
+    const a = R.inst(st, uidA), b = R.inst(st, uidB), known1 = (r) => !!((st.recipes && st.recipes[r.key]) || st.owned[r.sp]);
+    const both = !!(a && b), diff = both && a.uid !== b.uid, all = diff ? R.recipesFor(sp(a.sp).el, sp(b.sp).el) : [], rec = all.find((r) => r.sp === pick) || all[0] || null;
+    const chk = R.breedCheck(st, uidA, uidB, slot == null ? undefined : slot, rec ? rec.sp : undefined);
     const locked = !!(rec && rec.locked && !st.flags.r2), cost = D.BREED_COST;
     const short = { gold: Math.max(0, (cost.gold || 0) - st.res.gold), food: Math.max(0, (cost.food || 0) - st.res.food) };
     const freeSlot = slot != null && slot >= 0 && slot < R.eggSlots(st) && !R.eggIn(st, slot) ? slot : R.freeSlot(st);
-    const known = !!(rec && ((st.recipes && st.recipes[rec.key]) || st.owned[rec.sp]));
+    const known = !!(rec && known1(rec));
     return {
       ok: chk.ok, reason: chk.ok ? null : chk.reason, slot: chk.ok ? chk.slot : freeSlot,
       a: a || null, b: b || null,
@@ -55,6 +57,8 @@
       ],
       cost, short, have: { gold: st.res.gold, food: st.res.food },
       outcome: rec && !locked ? { sp: rec.sp, key: rec.key, known, name: known ? sp(rec.sp).name : null, el: known ? sp(rec.sp).el : null, owned: st.aminas.filter((x) => x.sp === rec.sp).length } : null,
+      // every family this pair can lay; undiscovered ones show only their elements
+      choices: locked ? [] : all.map((r) => ({ sp: r.sp, key: r.key, known: known1(r), name: known1(r) ? sp(r.sp).name : null, els: sp(r.sp).els.slice(), picked: r === rec })),
       secs: H.incubationSecs(st),
     };
   };
@@ -67,13 +71,13 @@
     if (!r) return { ok: false, why: 'No match' };
     if (r.locked && !st.flags.r2) return { ok: false, why: 'Locked pairing' };
     const known = (st.recipes && st.recipes[r.key]) || st.owned[r.sp];
-    return { ok: true, why: '', sp: r.sp, known: !!known };
+    return { ok: true, why: '', sp: r.sp, known: !!known, more: R.recipesFor(sp(inst.sp).el, sp(other.sp).el).length - 1 };
   };
 
   // The recipe book: discovered pairings in full; the rest only as a count (their results stay hidden, as before).
   H.book = function (st) {
-    const total = Object.keys(D.BREED).length + 1, keys = Object.keys(st.recipes || {}).filter((k) => sp(st.recipes[k]));
-    return { total, known: keys.map((k) => ({ key: k, els: k.split('+'), sp: st.recipes[k], name: sp(st.recipes[k]).name })), hidden: Math.max(0, total - keys.length) };
+    const total = Object.keys(D.BREED).length + 1 + Object.keys(D.BREED_ALSO).reduce((n, k) => n + D.BREED_ALSO[k].length, 0), keys = Object.keys(st.recipes || {}).filter((k) => sp(st.recipes[k]));
+    return { total, known: keys.map((k) => ({ key: k, els: k.split('/')[0].split('+'), sp: st.recipes[k], name: sp(st.recipes[k]).name })), hidden: Math.max(0, total - keys.length) };
   };
 
   // Load-time repair (called from state validation): an egg can never be further from hatching than the longest

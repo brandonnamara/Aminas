@@ -11,6 +11,7 @@ import * as SC from './showcase.js';   // Phase 8: bespoke clips (registered on 
 import './roster.js';                  // Phase 8B: the rest of the roster (clips, living details, moves) registered on import
 import './bestiary.js';                // Pixel Bestiary: the starter lines' own movement (planted feet, wings, ears, tails)
 import './bestiary-forms.js';          // …and every other family's, from one engine that reads the body plan
+import './uncommon.js';                // the breeding roster: Pentric and the 84 Uncommon families
 import { hitAccent } from './proto15.js'; // Phase 15 prototypes (developer switch only): clips, moves, hit accents
 import * as C15 from './combat15c.js';   // Phase 15C (developer switch only): signature sequences, camera, impact feedback
 const THREE = C.THREE;

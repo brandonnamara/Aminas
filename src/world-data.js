@@ -79,7 +79,7 @@
       levels: [L(200, 30, { rate: 6, capMin: 60 }), L(700, 180, { rate: 12, capMin: 90 }), L(2000, 720, { rate: 22, capMin: 120 }), L(5500, 1800, { rate: 38, capMin: 150 }), L(14000, 3600, { rate: 60, capMin: 180 })] },
   };
   // ---------- habitats: one per element; residents earn gold, matching element earns +50% ----------
-  const HAB = [['nature', 'Grove Habitat', 2], ['water', 'Tidepool Habitat', 2], ['earth', 'Burrow Habitat', 2], ['fire', 'Ember Habitat', 3], ['light', 'Sunbeam Habitat', 3], ['dark', 'Moonlit Habitat', 3], ['wind', 'Aerie Habitat', 4]];
+  const HAB = [['nature', 'Grove Habitat', 2], ['water', 'Tidepool Habitat', 2], ['earth', 'Burrow Habitat', 2], ['fire', 'Ember Habitat', 3], ['light', 'Sunbeam Habitat', 3], ['dark', 'Moonlit Habitat', 3], ['wind', 'Aerie Habitat', 4], ['electric', 'Dynamo Habitat', 4]];
   HAB.forEach(([el, name, rank]) => {
     D.BUILDINGS['hab_' + el] = { name, cat: 'habitat', el, w: 3, h: 3, canMove: true, canStore: true, req: { struct: 'hollow', rank }, maxCount: 6,
       produces: 'gold', perResident: true, affinity: [el], art: 'habitat',
@@ -100,7 +100,7 @@
   // which does not exist yet, so no normal save can build one in this build.
   D.BUILDINGS.hab_resonance = { name: 'Starwell Habitat', cat: 'habitat', el: 'resonance', w: 3, h: 3, canMove: true, canStore: true, req: { struct: 'hollow', c20: 'c_bellloft', hab20: true }, maxCount: 4,
     produces: 'gold', perResident: true, affinity: ['resonance'], art: 'habitat',
-    desc: 'A moonstone basin under three slow star shards. Residents earn gold; Resonance residents earn 50% more.',
+    desc: 'A moonstone basin under three slow star shards. Residents earn gold; Iridescent residents earn 50% more.',
     levels: [L(3000, 300, { rate: 4, capMin: 60, capacity: 2 }), L(6500, 900, { rate: 6, capMin: 90, capacity: 2 }), L(12000, 1800, { rate: 9, capMin: 120, capacity: 3 }), L(20000, 3600, { rate: 13, capMin: 150, capacity: 3 }), L(36000, 7200, { rate: 18, capMin: 180, capacity: 4 })] };
   // ---------- decorations: single level, cheap, freely movable/storable ----------
   const DEC = [['lantern', 'Glow Lantern', 1, 1, 25, 'A lantern that hums softly at night.'], ['flowerbed', 'Flower Bed', 1, 1, 15, 'Wildflowers in a stone ring.'],
@@ -113,7 +113,7 @@
   Object.keys(D.BUILDINGS).forEach((k) => { const b = D.BUILDINGS[k]; b.id = k; b.canRotate = b.w !== b.h || b.cat === 'decor'; });
   D.STORY_BUILDINGS = ['hollow', 'tidegate', 'moonshrine', 'hatchery', 'reliquarygate', 'forge'];
   D.STRUCT_ORDER = ['hollow', 'tidegate', 'reliquarygate', 'hatchery', 'moonshrine'];
-  D.CATALOG = ['farm', 'mine', 'hab_nature', 'hab_water', 'hab_earth', 'hab_fire', 'hab_light', 'hab_dark', 'hab_wind', 'hab_metal', 'hab_resonance', 'lantern', 'flowerbed', 'bench', 'statue', 'fountain'];
+  D.CATALOG = ['farm', 'mine', 'hab_nature', 'hab_water', 'hab_earth', 'hab_fire', 'hab_light', 'hab_dark', 'hab_wind', 'hab_metal', 'hab_resonance', 'hab_electric', 'lantern', 'flowerbed', 'bench', 'statue', 'fountain'];
   D.CATALOG_CATS = [['production', 'Production'], ['habitat', 'Habitats'], ['decor', 'Decor']];
   // Legacy view used by story text and old helpers: restorable structures with their level-1 cost.
   D.STRUCTURES = {};
@@ -229,7 +229,7 @@
     { id: 'm_v2', title: 'Plumbing', desc: 'Follow the aqueduct and clear the Drowned Aqueduct.', after: ['m_v1'],
       objectives: [o('dungeon_clear', { dungeon: 'v_aqueduct', count: 1, hint: 'The entrance is where the two channels meet, under the arches.' })], reward: { gold: 450, food: 60 } },
     { id: 'm_v3', title: 'Gold Dust', desc: 'Clear Spore Hollow in the western glade.', after: ['m_v2'],
-      objectives: [o('dungeon_clear', { dungeon: 'v_spore', count: 1, hint: 'Fire and Wind do well against the glade’s Nature foes.' })], reward: { gold: 500, gems: 2 } },
+      objectives: [o('dungeon_clear', { dungeon: 'v_spore', count: 1, hint: 'Fire and Air do well against the glade’s Grass foes.' })], reward: { gold: 500, gems: 2 } },
     { id: 'm_v4', title: 'Filed Under Ivy', desc: 'Clear the vaults of the Ivy Archive.', after: ['m_v3'],
       objectives: [o('dungeon_clear', { dungeon: 'v_archive', count: 1, hint: 'The Archive is on the north shore. Archive Seal silences: keep a basic attacker ready.' })], reward: { gold: 550, gems: 3 } },
     { id: 'm_v5', title: 'Two Kinds of Lantern', desc: 'Clear the Glowworm Terraces.', after: ['m_v4'],
@@ -237,11 +237,11 @@
     { id: 'm_v6', title: 'The Broken Panel', desc: 'Clear the halls under the Twin Shrine.', after: ['m_v5'],
       objectives: [o('dungeon_clear', { dungeon: 'v_twinshrine', count: 1, hint: 'Its guardian shifts between Light and Dark. Bring more than one element.' })], reward: { gold: 650, gems: 3 } },
     { id: 'm_v7', title: 'Two Clocks', desc: 'Cross the Canopy Walk in the northern treetops.', after: ['m_v6'],
-      objectives: [o('dungeon_clear', { dungeon: 'v_canopy', count: 1, hint: 'Fire and Earth beat Wind. Swift Aminas of your own help here.' })], reward: { gold: 700, gems: 3 } },
+      objectives: [o('dungeon_clear', { dungeon: 'v_canopy', count: 1, hint: 'Fire and Ground beat Air. Swift Aminas of your own help here.' })], reward: { gold: 700, gems: 3 } },
     { id: 'm_v8', title: 'The Wrong Sky', desc: 'Clear the Moonwell under the western lake.', after: ['m_v7'],
-      objectives: [o('dungeon_clear', { dungeon: 'v_moonwell', count: 1, hint: 'Nature for the Water foes, Light for the Dark ones.' })], reward: { gold: 750, food: 100 } },
+      objectives: [o('dungeon_clear', { dungeon: 'v_moonwell', count: 1, hint: 'Grass for the Water foes, Light for the Dark ones.' })], reward: { gold: 750, food: 100 } },
     { id: 'm_v9', title: 'Don’t Answer It', desc: 'Clear the Choir of Roots.', after: ['m_v8'],
-      objectives: [o('dungeon_clear', { dungeon: 'v_choir', count: 1, hint: 'Resonance is never resisted: guards and heals matter more than types.' })], reward: { gold: 800, gems: 4 } },
+      objectives: [o('dungeon_clear', { dungeon: 'v_choir', count: 1, hint: 'Iridescent is never resisted: guards and heals matter more than types.' })], reward: { gold: 800, gems: 4 } },
     { id: 'm_v10', title: 'Shut from the Inside', desc: 'Defeat the Forest Crown inside the Elder Root, the Island Boss of the Verdant Wilds.', after: ['m_v9'],
       objectives: [o('dungeon_clear', { dungeon: 'v_elderroot', count: 1, hint: 'Break its barrier with special moves and guard Crown of Thorns.' })], reward: { gold: 1500, gems: 6 }, finale: true },
     { id: 's_v_lv30', title: 'Older Than the Moss', side: true, desc: 'Raise any Amina to level 30.', after: ['m_v1'], objectives: [o('creature_level', { count: 30 })], reward: { gold: 600, gems: 3 } },
@@ -253,19 +253,19 @@
     { id: 'm_o2', title: 'The Kiln Yard', desc: 'Clear the Glasswick Kilns behind the kilnworkers’ square.', after: ['m_o1'],
       objectives: [o('dungeon_clear', { dungeon: 'o_kilns', count: 1, hint: 'Molten Glaze lowers attack: guard it, or heal to clear it.' })], reward: { gold: 900, food: 120 } },
     { id: 'm_o3', title: 'Glass Thread', desc: 'Climb the Basalt Rookery on the west ridge.', after: ['m_o2'],
-      objectives: [o('dungeon_clear', { dungeon: 'o_rookery', count: 1, hint: 'Swift foes here. Water and Earth beat Fire; guard the Cinder Dive.' })], reward: { gold: 1000, gems: 3 } },
+      objectives: [o('dungeon_clear', { dungeon: 'o_rookery', count: 1, hint: 'Swift foes here. Water and Ground beat Fire; guard the Cinder Dive.' })], reward: { gold: 1000, gems: 3 } },
     { id: 'm_o4', title: 'It Cooled Wrong', desc: 'Clear the Quench Pools.', after: ['m_o3'],
-      objectives: [o('dungeon_clear', { dungeon: 'o_quench', count: 1, hint: 'Nature and Earth beat Water. Guard Cold Quench; a heal warms a chilled Amina.' })], reward: { gold: 1100, food: 140 } },
+      objectives: [o('dungeon_clear', { dungeon: 'o_quench', count: 1, hint: 'Grass and Ground beat Water. Guard Cold Quench; a heal warms a chilled Amina.' })], reward: { gold: 1100, food: 140 } },
     { id: 'm_o5', title: 'Pale Ore, Dark Ore', desc: 'Clear the Deep Seams under the central ridge.', after: ['m_o4'],
       objectives: [o('dungeon_clear', { dungeon: 'o_seams', count: 1, hint: 'Blackout silences specials: keep a strong basic move. Light beats Dark.' })], reward: { gold: 1200, gems: 4 } },
     { id: 'm_o6', title: 'The Mould', desc: 'Clear the Mirror Gallery.', after: ['m_o5'],
       objectives: [o('dungeon_clear', { dungeon: 'o_gallery', count: 1, hint: 'Its guardian shifts between Dark and Light. Bring both, and guard Night Glass.' })], reward: { gold: 1300, gems: 4 } },
     { id: 'm_o7', title: 'What the Crystals Kept', desc: 'Clear the Magenta Hollows under the north cliffs.', after: ['m_o6'],
-      objectives: [o('dungeon_clear', { dungeon: 'o_hollows', count: 1, hint: 'Resonance is never resisted: guards and heals matter more than types. Dark resists Shatterlight.' })], reward: { gold: 1400, food: 160 } },
+      objectives: [o('dungeon_clear', { dungeon: 'o_hollows', count: 1, hint: 'Iridescent is never resisted: guards and heals matter more than types. Dark resists Shatterlight.' })], reward: { gold: 1400, food: 160 } },
     { id: 'm_o8', title: 'Planted from Both Ends', desc: 'Clear the Charred Orchard on the west plain.', after: ['m_o7'],
-      objectives: [o('dungeon_clear', { dungeon: 'o_orchard', count: 1, hint: 'Fire and Wind beat Nature. Ashbloom lowers attack: guard or heal.' })], reward: { gold: 1500, gems: 5 } },
+      objectives: [o('dungeon_clear', { dungeon: 'o_orchard', count: 1, hint: 'Fire and Air beat Grass. Ashbloom lowers attack: guard or heal.' })], reward: { gold: 1500, gems: 5 } },
     { id: 'm_o9', title: 'The Ledger', desc: 'Clear the Great Bellows on the east ridge.', after: ['m_o8'],
-      objectives: [o('dungeon_clear', { dungeon: 'o_bellows', count: 1, hint: 'Earth and Fire beat Wind. Furnace Draught burns: a heal clears it.' })], reward: { gold: 1600, gems: 5 } },
+      objectives: [o('dungeon_clear', { dungeon: 'o_bellows', count: 1, hint: 'Ground and Fire beat Air. Furnace Draught burns: a heal clears it.' })], reward: { gold: 1600, gems: 5 } },
     { id: 'm_o10', title: 'Heart of the Forge', desc: 'Defeat the Forge Heart in the Great Forge, the Island Boss of Obsidian Reach.', after: ['m_o9'],
       objectives: [o('dungeon_clear', { dungeon: 'o_forge', count: 1, hint: 'Break its barrier with special moves, guard Heart of the Forge, and bring Water.' })], reward: { gold: 3000, gems: 10 }, finale: true },
     { id: 's_o_lv45', title: 'Warmer Than the Stone', side: true, desc: 'Raise any Amina to level 45.', after: ['m_o1'], objectives: [o('creature_level', { count: 45 })], reward: { gold: 1500, gems: 4 } },
@@ -282,7 +282,7 @@
     { id: 's_o_metalworks', title: 'Metalworks', side: true, desc: 'Befriend every Zeep form: Zeep, Zeep II and Zeep III. Glasswick would have put all three to work.', after: ['m_o1'],
       objectives: [o('befriend', { species: ['zeep', 'zeep2', 'zeep3'], label: 'Befriend Zeep, Zeep II and Zeep III', hint: 'Zeep turns up in the Dusk Grove and Zeep II on Glass Beach, and each evolves. Glass Beach sometimes shows a Zeep III to the day’s first explorer.' })], reward: { gold: 3000, gems: 6 } },
     { id: 's_o_twofurnaces', title: 'Two Furnaces', side: true, desc: 'Befriend both starters’ third forms, Aurelith and Eclipsar: one fired pale, one fired dark, like the kilns.', after: ['m_o2'],
-      objectives: [o('befriend', { species: ['aurelith', 'eclipsar'], label: 'Befriend Aurelith and Eclipsar', hint: 'Raise Lumifern and Umbrit to their third forms. The starter you did not choose hatches from a pairing: Light + Nature for Lumifern, Dark + Fire for Umbrit.' })], reward: { gold: 4000, gems: 8 } },
+      objectives: [o('befriend', { species: ['aurelith', 'eclipsar'], label: 'Befriend Aurelith and Eclipsar', hint: 'Raise Lumifern and Umbrit to their third forms. The starter you did not choose hatches from a pairing: Light + Grass for Lumifern, Dark + Fire for Umbrit.' })], reward: { gold: 4000, gems: 8 } },
 
     // ---------- Sanctuary tasks (side) ----------
     { id: 's_collect8', title: 'Naturalist I', side: true, desc: 'Befriend eight different Aminas.', after: ['m_hollow'], objectives: [o('species', { count: 8 })], reward: { gold: 80, food: 30 } },

@@ -78,7 +78,7 @@
   const whyText = (p) => p.reason === 'cost' ? 'Not enough ' + ['gold', 'food'].filter((k) => p.short[k]).map((k) => k + ' (' + p.short[k] + ' short)').join(' and ') + '.' : WHY[p.reason] || '';
   function parentBtn(s, i) {
     const a = R.inst(s, UI.hSel[i]);
-    return '<button class="hx-parent' + (a ? ' set' : '') + '" data-act="hPick" data-i="' + i + '" aria-label="Choose parent ' + (i + 1) + '">' + (a ? artBox(a.sp) + '<b>' + esc(D.SPECIES[a.sp].name) + '</b><small>' + chip(D.SPECIES[a.sp].el) + ' Lv ' + a.lv + '</small>' : I('plus') + '<span class="muted">Parent ' + (i + 1) + '</span>') + '</button>';
+    return '<button class="hx-parent' + (a ? ' set' : '') + '" data-act="hPick" data-i="' + i + '" aria-label="Choose parent ' + (i + 1) + '">' + (a ? artBox(a.sp) + '<b>' + esc(D.SPECIES[a.sp].name) + '</b><small>' + UI.chips(D.SPECIES[a.sp]) + ' Lv ' + a.lv + '</small>' : I('plus') + '<span class="muted">Parent ' + (i + 1) + '</span>') + '</button>';
   }
   function outcomeBox(s, p) {
     if (!p.a || !p.b || p.a.uid === p.b.uid) return '<div class="hx-out none"><div class="hx-q">?</div><small class="muted">Egg</small></div>';
@@ -86,12 +86,17 @@
     const o = p.outcome;
     return '<div class="hx-out ok">' + (o.known ? artBox(o.sp) : silBox(o.sp)) + '<small><b>' + (o.known ? esc(o.name) : 'Mystery egg') + '</b></small></div>';
   }
+  // A pair of elements can hold several families: the player picks the egg. No odds, no parent order.
+  function choicesHtml(p) {
+    if (!p.choices || p.choices.length < 2) return '';
+    return '<div class="hx-choices" role="radiogroup" aria-label="Choose the egg">' + p.choices.map((c) => '<button class="hx-choice' + (c.picked ? ' on' : '') + '" role="radio" aria-checked="' + !!c.picked + '" data-act="hWant" data-sp="' + c.sp + '">' + (c.known ? '<b>' + esc(c.name) + '</b>' : '<b class="muted">?</b>') + '<span class="hx-els">' + c.els.map((e) => (Art.elIcon ? Art.elIcon(e) : '')).join('') + '<small>' + c.els.map((e) => esc(D.ELEMENTS[e].name)).join(' / ') + '</small></span></button>').join('') + '</div>';
+  }
   function breedHtml(s) {
-    const x = H.status(s), p = H.pair(s, UI.hSel[0], UI.hSel[1], UI.hSlot >= 0 ? UI.hSlot : null), picked = p.a && p.b;
+    const x = H.status(s), p = H.pair(s, UI.hSel[0], UI.hSel[1], UI.hSlot >= 0 ? UI.hSlot : null, UI.hWant), picked = p.a && p.b;
     const need = (n) => '<li class="' + (n.ok ? 'ok' : picked || n.k === 'slot' || n.k === 'cost' ? 'no' : 'wait') + '">' + I(n.ok ? 'check' : 'lock') + '<span>' + esc(n.text) + (n.k === 'cost' && (n.short.gold || n.short.food) ? ' <span class="bad">(' + ['gold', 'food'].filter((k) => n.short[k]).map((k) => n.short[k] + ' ' + k + ' short').join(', ') + ')</span>' : '') + '</span></li>';
-    const outNote = !picked ? 'The egg is decided by the two parents’ elements.' : p.outcome ? (p.outcome.known ? 'These two always lay ' + esc(p.outcome.name) + ' eggs (hatches at Lv 1).' : 'A pairing you have not tried: the egg is a mystery until it hatches.') : whyText(p);
+    const outNote = !picked ? 'The egg is decided by the two parents’ elements.' : p.outcome ? (p.choices.length > 1 ? 'These two can lay ' + p.choices.length + ' kinds of egg. Choose one: what you choose is what hatches (Lv 1).' : p.outcome.known ? 'These two always lay ' + esc(p.outcome.name) + ' eggs (hatches at Lv 1).' : 'A pairing you have not tried: the egg is a mystery until it hatches.') : whyText(p);
     return '<div class="hx-breed"><div class="hx-cap">Breed' + (x.free ? ' <span class="muted">· into Slot ' + ((p.slot >= 0 ? p.slot : 0) + 1) + '</span>' : '') + '</div>' +
-      '<div class="hx-pair">' + parentBtn(s, 0) + '<span class="hx-op">+</span>' + parentBtn(s, 1) + '<span class="hx-op">' + I('arrow') + '</span>' + outcomeBox(s, p) + '</div>' +
+      '<div class="hx-pair">' + parentBtn(s, 0) + '<span class="hx-op">+</span>' + parentBtn(s, 1) + '<span class="hx-op">' + I('arrow') + '</span>' + outcomeBox(s, p) + '</div>' + choicesHtml(p) +
       '<small class="hx-note ' + (picked && !p.outcome ? 'bad' : 'muted') + '">' + outNote + '</small>' +
       '<ul class="hx-needs">' + p.needs.map(need).join('') + '</ul>' +
       '<div class="hx-go"><span class="hx-cost">' + I('gold') + ' ' + p.cost.gold + ' ' + I('food') + ' ' + p.cost.food + ' <span class="muted">· hatches in ' + fmtT(p.secs) + ' · parents are kept</span></span>' +
@@ -129,6 +134,7 @@
   };
   const hatchOv = () => [...$('#modal-root').children].reverse().find((x) => x._hatchery) || null;
   UI.act('hSlot', (el) => { UI.hSlot = +el.dataset.i; UI.hatchery(el.closest('.overlay')); });
+  UI.act('hWant', (el) => { UI.hWant = el.dataset.sp; Au.play('tap'); UI.hatchery(el.closest('.overlay')); });
   UI.act('hUpgrade', () => { UI.closeAll(); UI.buildingPanel('hatchery'); });
 
   // choosing a parent: valid partners first, each with what the pair would lay; the rest say why not
@@ -137,8 +143,8 @@
     const list = s.aminas.map((a) => ({ a, c: H.candidate(s, a, other) })).sort((x, y) => (y.c.ok - x.c.ok) || y.a.lv - x.a.lv);
     const nOk = list.filter((x) => x.c.ok).length;
     const cards = list.map(({ a, c }) => {
-      const sp = D.SPECIES[a.sp], sub = c.ok ? (c.sp ? '<span class="hx-lays">' + I('egg') + (c.known ? esc(D.SPECIES[c.sp].name) : 'Mystery egg') + '</span>' : '') : '<span class="hx-why">' + esc(c.why) + '</span>';
-      return '<div class="card hx-cand ' + (c.ok ? '' : 'dis') + (UI.hSel[i] === a.uid ? ' cur' : '') + '"' + (c.ok ? ' data-act="hSet" data-i="' + i + '" data-uid="' + a.uid + '"' : ' aria-disabled="true"') + '>' + artBox(a.sp) + '<div class="nm">' + esc(sp.name) + '</div><div>' + chip(sp.el) + '</div><div class="lvl">Lv ' + a.lv + '</div>' + sub + '</div>';
+      const sp = D.SPECIES[a.sp], sub = c.ok ? (c.sp ? '<span class="hx-lays">' + I('egg') + (c.more ? (c.more + 1) + ' kinds of egg' : c.known ? esc(D.SPECIES[c.sp].name) : 'Mystery egg') + '</span>' : '') : '<span class="hx-why">' + esc(c.why) + '</span>';
+      return '<div class="card hx-cand ' + (c.ok ? '' : 'dis') + (UI.hSel[i] === a.uid ? ' cur' : '') + '"' + (c.ok ? ' data-act="hSet" data-i="' + i + '" data-uid="' + a.uid + '"' : ' aria-disabled="true"') + '>' + artBox(a.sp) + '<div class="nm">' + esc(sp.name) + '</div><div>' + UI.chips(sp) + '</div><div class="lvl">Lv ' + a.lv + '</div>' + sub + '</div>';
     }).join('');
     const ov = UI.modal(UI.sheet('Choose parent ' + (i + 1) + ' <span class="muted small-t">· ' + nOk + ' can breed' + (other ? ' with ' + esc(D.SPECIES[other.sp].name) : '') + '</span>', '<div class="grid hx-cands">' + cards + '</div>',
       '<span class="muted small-t" style="margin-right:auto">Parents must be level ' + D.BREED_MIN_LEVEL + '+. They are not used up, and can stay in battle teams and homes.</span>' + (UI.hSel[i] != null ? '<button class="btn small ghost" data-act="hClear" data-i="' + i + '">Clear</button>' : '') + '<button class="btn ghost" data-act="close">Cancel</button>', 'wide'));
@@ -149,7 +155,7 @@
 
   // Breed: a confirmation with the pair, the egg, the slot, the time and what will be left. It applies once.
   UI.act('hStart', (el) => {
-    const s = st(), ov = el.closest('.overlay'), p = H.pair(s, UI.hSel[0], UI.hSel[1], UI.hSlot >= 0 ? UI.hSlot : null);
+    const s = st(), ov = el.closest('.overlay'), p = H.pair(s, UI.hSel[0], UI.hSel[1], UI.hSlot >= 0 ? UI.hSlot : null, UI.hWant);
     if (!p.ok) { Au.play('no'); P.note = whyText(p); const line = $('.hx-status', ov); if (line) { line.textContent = P.note; line.className = 'hx-status bad said'; } return; }
     const a = p.a, b = p.b, o = p.outcome, ids = [a.uid, b.uid], slot = p.slot;
     const html = '<div class="hx-conf"><div class="hx-pair">' + '<div class="hx-parent set">' + artBox(a.sp) + '<b>' + esc(D.SPECIES[a.sp].name) + '</b><small>Lv ' + a.lv + '</small></div><span class="hx-op">+</span><div class="hx-parent set">' + artBox(b.sp) + '<b>' + esc(D.SPECIES[b.sp].name) + '</b><small>Lv ' + b.lv + '</small></div><span class="hx-op">' + I('arrow') + '</span>' +
@@ -159,9 +165,9 @@
     const cf = UI.modal(UI.sheet('Breed these two?', html, '<button class="btn ghost" data-act="close">Cancel</button><button class="btn gold" data-act="hbConfirm">' + I('egg') + ' Breed</button>', 'narrow hx-confirm'));
     cf._run = (btn) => {
       if (cf._done) return; cf._done = true; btn.disabled = true;
-      const r = R.startBreed(st(), ids[0], ids[1], slot); UI.close(cf);
-      if (!r.ok) { Au.play('no'); P.note = whyText(H.pair(st(), ids[0], ids[1], slot)) || 'That did not work. Nothing was spent.'; }
-      else { UI.hSel = [null, null]; UI.hSlot = null; P.note = 'Egg laid in Slot ' + (r.slot + 1) + '. Ready to hatch in ' + fmtT(p.secs) + '.'; S.save(); UI.flush(); UI.renderHud(); }
+      const r = R.startBreed(st(), ids[0], ids[1], slot, o.sp); UI.close(cf);
+      if (!r.ok) { Au.play('no'); P.note = whyText(H.pair(st(), ids[0], ids[1], slot, o.sp)) || 'That did not work. Nothing was spent.'; }
+      else { UI.hSel = [null, null]; UI.hWant = null; UI.hSlot = null; P.note = 'Egg laid in Slot ' + (r.slot + 1) + '. Ready to hatch in ' + fmtT(p.secs) + '.'; S.save(); UI.flush(); UI.renderHud(); }
       const h = ov && ov.parentNode ? ov : hatchOv(); if (h) { UI.hatchery(h); if (r.ok) { const row = $('.hx-slot[data-slot="' + r.slot + '"]', h); if (row && !quiet()) row.classList.add('laid'); const line = $('.hx-status', h); if (line) line.className = 'hx-status good said'; } else { const line = $('.hx-status', h); if (line) line.className = 'hx-status bad said'; } }
     };
   });
@@ -181,7 +187,7 @@
     const rows = b.known.map((k) => '<div class="inst hx-rec"><div class="art">' + Art.portrait(k.sp) + '</div><div class="grow"><b>' + nm(k.els) + '</b><br><span class="muted">' + I('arrow') + ' ' + esc(k.name) + '</span></div>' + (s.owned[k.sp] ? '<span class="chip good">Owned</span>' : '') + '</div>').join('');
     UI.modal(UI.sheet(I('scroll') + ' Recipe book · ' + b.known.length + ' / ' + b.total, (rows || '<p class="muted">No recipes discovered yet. Breed two Aminas to record their pairing.</p>') +
       (b.hidden ? '<div class="inst hx-rec hidden-rec"><div class="art hx-q">?</div><div class="grow"><b>' + b.hidden + ' pairing' + (b.hidden === 1 ? '' : 's') + ' still to discover</b><br><span class="muted">A pairing is recorded the first time you breed it.</span></div></div>' : '') +
-      '<p class="muted small-t">The egg is decided by the two parents’ elements. Some pairings stay locked until the Dormant Spire wakes. Resonance Aminas pair with anything.</p>', '<button class="btn gold" data-act="close">Close</button>', 'narrow'));
+      '<p class="muted small-t">The egg is decided by the two parents’ elements. Some pairings stay locked until the Dormant Spire wakes. Iridescent Aminas pair with anything.</p>', '<button class="btn gold" data-act="close">Close</button>', 'narrow'));
   });
 
   /* ---------------- hatching ---------------- */
@@ -192,7 +198,7 @@
     const isNew = !!o.isNew, count = s.aminas.filter((a) => a.sp === d.sp).length, owned = R.ownedCount(s), total = Object.keys(D.SPECIES).length, stats = R.statsWithGear(s, inst), line = D.LINES[sp.line];
     const rec = parents.length === 2 && D.SPECIES[parents[0]] && D.SPECIES[parents[1]] ? R.recipeFor(D.SPECIES[parents[0]].el, D.SPECIES[parents[1]].el) : null;
     const info = '<div class="hf-info" hidden>' + (sp.legendary ? '<div class="rar-tag">Legendary</div>' : '') + '<h2>' + esc(sp.name) + '</h2><div class="hf-title muted">' + esc(sp.title || '') + '</div>' +
-      '<div class="hf-chips">' + chip(sp.el) + '<span class="chip">' + (ROLE_NAME[line.role] || 'Amina') + '</span><span class="chip">Stage ' + sp.stage + ' of ' + line.ids.length + '</span><span class="chip">Lv ' + inst.lv + '</span></div>' +
+      '<div class="hf-chips">' + UI.chips(sp) + '<span class="chip">' + (ROLE_NAME[line.role] || 'Amina') + '</span><span class="chip">Stage ' + sp.stage + ' of ' + line.ids.length + '</span><span class="chip">Lv ' + inst.lv + '</span></div>' +
       '<div class="pg-evostats hf-stats">' + R.Prog.STATS.map(([k, name]) => '<div class="pg-es"><small>' + name + '</small><b>' + stats[k] + '</b></div>').join('') + '</div>' +
       '<div class="hf-line ' + (isNew ? 'new' : '') + '">' + (isNew ? I('spark') + ' New to your collection: ' + owned + ' of ' + total + ' forms found.' : 'You now have ' + count + ' ' + esc(sp.name) + '.') + (rec ? ' <span class="muted">Recipe: ' + rec.key.split('+').map((e) => D.ELEMENTS[e].name).join(' + ') + '.</span>' : '') + '</div>' +
       '<div class="hf-btns"><button class="btn ghost small" data-act="hfDetail">' + I('info') + 'Details</button><button class="btn gold" data-act="close">Welcome, Kind Soul</button></div></div>';

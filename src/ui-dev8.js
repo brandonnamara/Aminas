@@ -191,7 +191,7 @@
     const xp = '<div class="bar xp"><i style="width:' + (max ? 100 : pct(a.xp, need)) + '%"></i></div><div class="xpl"><span>Lv ' + a.lv + '</span><span>' + (max ? (R.levelCap(s) < D.MAX_LEVEL ? 'Cap ' + R.levelCap(s) : 'MAX') : a.xp + ' / ' + need + ' xp') + '</span></div>';
     let h = '<div class="comp panel sel7 sel8' + (picked ? ' picked' : '') + '" id="comp" data-uid="' + a.uid + '">' +
       '<div class="art" data-act="' + (picked ? 'selDetail' : 'selPick') + '" data-uid="' + a.uid + '" role="button" aria-label="' + (picked ? 'Details for ' : 'Pick ') + esc(sp.name) + '"' + (picked ? '' : ' data-hl="feed"') + '>' + Art.portrait(a.sp) + (evo ? '<span class="evo-badge" title="Ready to evolve">' + I('spark') + '</span>' : '') + '</div>' +
-      '<div class="nm"><span class="nmt">' + esc(sp.name) + '</span> ' + chip(sp.el) + (a.uid === s.active ? '<span class="chip light comp-tag">Companion</span>' : '') + '</div>' + xp;
+      '<div class="nm"><span class="nmt">' + esc(sp.name) + '</span> ' + UI.chips(sp) + (a.uid === s.active ? '<span class="chip light comp-tag">Companion</span>' : '') + '</div>' + xp;
     if (picked) {
       const short = (k) => s.res.food < D.SNACKS[k].food;
       h += '<div class="feedfor">' + (max ? 'Level 30: no more food needed.' : 'Feeding <b>' + esc(sp.name) + '</b> · you have ' + I('food') + fmt(s.res.food)) + '</div>' +

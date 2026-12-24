@@ -17,15 +17,16 @@
   D.MAX_INSTANCES = 60;
 
   /* ---------- Elements ---------- */
+  // The ids are what saves, essences and habitats use and never change; `name` is what the player reads.
   D.ELEMENTS = {
     light:     { name: 'Light',     color: '#ffd86b', dark: '#c9951f' },
     dark:      { name: 'Dark',      color: '#9a78e6', dark: '#4b3590' },
-    nature:    { name: 'Nature',    color: '#6fd36f', dark: '#2f8a3c' },
+    nature:    { name: 'Grass',     color: '#6fd36f', dark: '#2f8a3c' },
     fire:      { name: 'Fire',      color: '#ff8050', dark: '#c4401c' },
     water:     { name: 'Water',     color: '#52b8ff', dark: '#1f72b8' },
-    earth:     { name: 'Earth',     color: '#c49a68', dark: '#7a5632' },
-    wind:      { name: 'Wind',      color: '#8fe6d6', dark: '#3d9c8c' },
-    resonance: { name: 'Resonance', color: '#ff86d6', dark: '#a8338a' },
+    earth:     { name: 'Ground',    color: '#c49a68', dark: '#7a5632' },
+    wind:      { name: 'Air',       color: '#8fe6d6', dark: '#3d9c8c' },
+    resonance: { name: 'Iridescent', color: '#ff86d6', dark: '#a8338a' },
   };
   // attacker -> defenders it is strong against (x1.5). Reverse is x0.67.
   D.STRONG = {
@@ -58,7 +59,7 @@
     hum:         { name: 'Hum',            el: 'resonance', type: 'heal', power: 0, cd: 3, desc: 'A low note that mends you for 30%, then a little more for 3 turns.', fx: { k: 'regen', p: 1, n: 3, self: true } }, // Phase 17C: 25% / 2 turns before
     // Guardian moves: never in a species list. A guardian spends a turn charging (telegraphed), then unleashes.
     // A guard raised against a guardian move blocks three quarters of it (instead of half).
-    rootcrush:   { name: 'Root Crush',     el: 'earth',  type: 'dmg',    power: 95, cd: 0, boss: true, tell: 'Stone and root tear up through the flagstones. Root Crush is coming!', desc: 'The Sentinel drives stone and root up through the floor. Nature and Water Aminas resist it.' },
+    rootcrush:   { name: 'Root Crush',     el: 'earth',  type: 'dmg',    power: 95, cd: 0, boss: true, tell: 'Stone and root tear up through the flagstones. Root Crush is coming!', desc: 'The Sentinel drives stone and root up through the floor. Grass and Water Aminas resist it.' },
     unsaidverdict: { name: 'Unsaid Verdict', el: 'dark', type: 'dmg',  power: 65, cd: 0, boss: true, tell: 'The Keeper draws in every word nobody spoke. Unsaid Verdict is coming!', desc: 'A judgement that silences: no special abilities next turn.', fx: { k: 'silence', p: 1, n: 2 } },
     resonantcollapse: { name: 'Resonant Collapse', el: 'resonance', type: 'dmg', power: 75, cd: 0, boss: true, neutral: true, after: 'guard', tell: 'The air folds inward. Resonant Collapse is coming!', desc: 'Never resisted. The Echo shields itself afterwards.' },
   };
@@ -85,7 +86,7 @@
     duskgrove: { name: 'Dusk Grove', blurb: 'A stand of lantern-trees that never quite gets dark, and never quite gets light.', unlock: { struct: 'moonshrine' },
                  steps: [['res', 18, 5], ['find', 'voltar'], ['res', 19, 5], ['find', 'zeep']] },
     windbluff: { name: 'Wind Bluff', blurb: 'Cliffs that used to be a hill. The wind is very new and very interested.', unlock: { flag: 'r2' },
-                 steps: [['res', 20, 6], ['find', 'zephyr'], ['res', 22, 6], ['find', 'pyrospark'], ['res', 24, 6], ['find', 'lumi']] },
+                 steps: [['res', 20, 6], ['find', 'zephyr'], ['res', 22, 6], ['find', 'pyrospark'], ['res', 24, 6], ['find', 'lumi'], ['res', 25, 6], ['find', 'pentric']] },
     driftisle: { name: 'Drift Isle', blurb: 'A small island hanging in the sky where no island should be.', unlock: { flag: 'r2' },
                  steps: [['res', 24, 6], ['find', 'aimza']] },
   };
@@ -113,7 +114,7 @@
     healBrace: 0.25,     // ...and the healed Amina takes this much less from the next hit (0 = off)
     soakSlows: true,     // a charging guardian that is soaked sputters and unleashes one turn later (once per charge)
     swift: 0.15,         // one of your swift Aminas acting before its foe deals this much more (0 = off)
-    tailwind: true,      // Wind moves are never resisted (Wind's weakness on defence stays)
+    tailwind: true,      // Air moves are never resisted (Air's weakness on defence stays)
     tankCounter: 0.5,    // Phase 17C: a tank's counter is stronger (replaces `counter` for the tank role; 0 = same)
     guardReflect: 0.25,  // Phase 17C: a guard turns this share of the blow back on the attacker (0 = off)
     smartAuto: true,     // the auto-battle uses guard, heal, soak and attack-lowering moves when they help
@@ -122,7 +123,7 @@
   D.SYNERGIES = {
     kindred:  { name: 'Kindred', desc: 'Two or more Aminas share an element: they deal 10% more damage.', atk: 1.1 },
     twilight: { name: 'Twilight Pact', desc: 'Light and Dark together: your active Amina recovers 3% health each turn.' },
-    triangle: { name: 'Elemental Triangle', desc: 'Fire, Water and Nature together: every Amina deals 8% more damage.', atk: 1.08 },
+    triangle: { name: 'Elemental Triangle', desc: 'Fire, Water and Grass together: every Amina deals 8% more damage.', atk: 1.08 },
   };
 
   D.START = { gold: 100, food: 40, gems: 0 };

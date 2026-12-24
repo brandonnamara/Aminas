@@ -11,7 +11,7 @@ const OUT = process.env.OUT || path.join(__dirname, '../assets/portraits');
   const arg = process.argv[2] || 'lumifern,solarbloom,aurelith,umbrit,duskmantle,eclipsar';
   const ids = arg === 'all' ? await page.evaluate(() => Object.keys(A.Data.SPECIES).filter((id) => A.Voxel.has(A.Data.SPECIES[id].art.vox))) : arg.split(',');
   await page.evaluate(async () => {
-    const C = await import('/src/3d/creature3d.js'), SC = await import('/src/3d/showcase.js'); await import('/src/3d/roster.js'); await import('/src/3d/bestiary.js'); await import('/src/3d/bestiary-forms.js');
+    const C = await import('/src/3d/creature3d.js'), SC = await import('/src/3d/showcase.js'); await import('/src/3d/roster.js'); await import('/src/3d/bestiary.js'); await import('/src/3d/bestiary-forms.js'); await import('/src/3d/uncommon.js');
     const THREE = C.THREE, N = 640, R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(N, N); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.setClearColor(0, 0);
     const scene = new THREE.Scene(); C.studioLights(scene, 'studio'); const cam = new THREE.PerspectiveCamera(20, 1, 0.1, 60);
     window.__bake = (id) => {
