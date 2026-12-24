@@ -9,10 +9,10 @@ import { CLIP_HOOKS } from './creature3d.js';
 import { kit, blinks, VIEW_YAW, LIVING } from './showcase.js';
 
 const sin = Math.sin, cos = Math.cos, PI = Math.PI, TAU = PI * 2, Z3 = [0, 0, 0], O3 = [1, 1, 1];
-const clamp = (v, a, b) => Math.max(a == null ? 0 : a, Math.min(b == null ? 1 : b, v));
-const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+export const clamp = (v, a, b) => Math.max(a == null ? 0 : a, Math.min(b == null ? 1 : b, v));
+export const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 // a value read from sparse keys [[t, v], …], eased between them; v may be a number or a list
-const at = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [a, x] = keys[i - 1], [b, y] = keys[i], k = ease((t - a) / (b - a || 1)); return Array.isArray(x) ? x.map((v, j) => v + (y[j] - v) * k) : x + (y - x) * k; } return keys[keys.length - 1][1]; };
+export const at = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [a, x] = keys[i - 1], [b, y] = keys[i], k = ease((t - a) / (b - a || 1)); return Array.isArray(x) ? x.map((v, j) => v + (y[j] - v) * k) : x + (y - x) * k; } return keys[keys.length - 1][1]; };
 
 /* ---------------------------------------------------------------- legs */
 // what each leg measures: joint, elbow or hock, and ankle
@@ -25,7 +25,7 @@ function legsOf(m) {
 }
 const wrap = (a) => { while (a > PI) a -= TAU; while (a < -PI) a += TAU; return a; };
 // joint turns that put the sole at (its rest place + step) while the body has moved by (bx, by)
-function reach(L, bx, by, step) {
+export function reach(L, bx, by, step) {
   const tx = L.F[0] - bx + step[0] - L.H[0], ty = L.F[1] - by + step[1] - L.H[1], d = clamp(Math.hypot(tx, ty), Math.abs(L.L1 - L.L2) + 0.6, L.L1 + L.L2 - 0.02), base = Math.atan2(ty, tx);
   const A = Math.acos(clamp((L.L1 * L.L1 + d * d - L.L2 * L.L2) / (2 * L.L1 * d), -1, 1)), u = base - L.side * A, kx = cos(u) * L.L1, ky = sin(u) * L.L1, ex = cos(base) * d, ey = sin(base) * d, w = Math.atan2(ey - ky, ex - kx);
   const r1 = wrap(u - L.a1), r2 = wrap(w - L.a2); return [r1, wrap(r2 - r1), -r2 * (1 - 0.6 * clamp(step[1] / (L.len * 0.25)))];   // the paw stays flat on the ground, and follows the leg once it is lifted
