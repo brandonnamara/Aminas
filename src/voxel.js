@@ -58,6 +58,9 @@
   };
   // hidden voxels: only the 3D view uses them (eyelids that close for a blink); never drawn in 2D or counted
   P.hide = function (part, x, y, z, c, g) { (this.hid = this.hid || new Map()).set(key(Math.round(x), Math.round(y), Math.round(z)), { c, g: g || 0, p: part }); };
+  // glass voxels (gauze wing panes): see-through in 3D and 2D; they never hide the blocks behind them
+  P.glass = function (x, y, z, c) { x = Math.round(x); y = Math.round(y); z = Math.round(z); if (this.has(x, y, z)) return; this.set(x, y, z, c, 0); this.v.get(key(x, y, z)).t = 1; };
+  P.solid = function (x, y, z) { const a = this.v.get(key(x, y, z)); return !!a && !a.t; };
   P.get = function (x, y, z) { return this.v.get(key(x, y, z)); };
   P.has = function (x, y, z) { return this.v.has(key(x, y, z)); };
   P.count = function () { return this.v.size; };
@@ -92,15 +95,15 @@
   // swap: optional part renames for the mirrored side (e.g. { earL: 'earR' })
   P.mirrorZ = function (swap) { const add = []; this.v.forEach((val, k) => { const p = k.split(',').map(Number); if (p[2] > 0) add.push([p[0], p[1], -p[2], val]); }); const was = this.part; add.forEach((p) => { this.part = p[3].p ? (swap && swap[p[3].p]) || p[3].p : undefined; this.set(p[0], p[1], p[2], p[3].c, p[3].g); }); this.part = was; return this; };
   // drop the model so its lowest voxel sits on y = 0 (part joints move with it)
-  P.ground = function () { const dy = -this.min[1]; if (!dy) return this; const old = this.v, was = this.part; this.v = new Map(); this.min = [1e9, 1e9, 1e9]; this.max = [-1e9, -1e9, -1e9]; old.forEach((val, k) => { const p = k.split(',').map(Number); this.part = val.p; this.set(p[0], p[1] + dy, p[2], val.c, val.g); }); this.part = was; if (this.pivots) Object.values(this.pivots).forEach((pv) => { pv.at[1] += dy; });
+  P.ground = function () { const dy = -this.min[1]; if (!dy) return this; const old = this.v, was = this.part; this.v = new Map(); this.min = [1e9, 1e9, 1e9]; this.max = [-1e9, -1e9, -1e9]; old.forEach((val, k) => { const p = k.split(',').map(Number); this.part = val.p; this.set(p[0], p[1] + dy, p[2], val.c, val.g); if (val.t) this.v.get(key(p[0], p[1] + dy, p[2])).t = 1; }); this.part = was; if (this.pivots) Object.values(this.pivots).forEach((pv) => { pv.at[1] += dy; });
     if (this.hid) { const h = this.hid; this.hid = new Map(); h.forEach((val, k) => { const p = k.split(',').map(Number); this.hid.set(key(p[0], p[1] + dy, p[2]), val); }); } return this; };
   // Voxels with at least one exposed face towards the viewer (top, +x, +z). Order is set per view when drawing.
   P.visible = function () {
     const out = [];
     this.v.forEach((val, k) => {
       const p = k.split(',').map(Number), x = p[0], y = p[1], z = p[2];
-      const top = !this.has(x, y + 1, z), right = !this.has(x + 1, y, z), front = !this.has(x, y, z + 1);
-      if (top || right || front) out.push({ x, y, z, c: val.c, g: val.g, top, right, front, ao: this.has(x - 1, y + 1, z) || this.has(x, y + 1, z - 1) });
+      const hid = val.t ? this.has : this.solid, top = !hid.call(this, x, y + 1, z), right = !hid.call(this, x + 1, y, z), front = !hid.call(this, x, y, z + 1);
+      if (top || right || front) out.push({ x, y, z, c: val.c, g: val.g, t: val.t, top, right, front, ao: this.has(x - 1, y + 1, z) || this.has(x, y + 1, z - 1) });
     });
     return out;
   };
@@ -141,9 +144,11 @@
       const x = v.x, y = v.y, z = v.z;
       const a = P2(x, y + 1, z), b = P2(x + 1, y + 1, z), c = P2(x + 1, y + 1, z + 1), d = P2(x, y + 1, z + 1);
       const e = P2(x + 1, y, z), f = P2(x + 1, y, z + 1), g = P2(x, y, z + 1);
+      if (v.t) ctx.globalAlpha = 0.42;
       if (v.top) face([a, b, c, d], V.shade(base, v.g ? 0.35 : v.ao ? 0.02 : 0.16));
       if (v.right) face([b, e, f, c], V.shade(base, v.g ? 0.1 : vw.iso ? -0.12 : -0.22));
       if (v.front) face([d, c, f, g], V.shade(base, v.g ? 0 : vw.iso ? -0.3 : -0.06));
+      if (v.t) ctx.globalAlpha = 1;
     }
     // glow: soft additive halo over glowing voxels (one pass)
     if (o.glowAlpha !== 0) {

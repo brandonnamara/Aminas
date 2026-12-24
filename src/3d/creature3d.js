@@ -492,11 +492,11 @@ export function buildAmina(spec, opts) {
   return { root, clips, info: summarise(root, clips) };
 }
 
-// Scale to a height of 1 (1.08 for "big" creatures), feet on y=0 (hover bodies sit 0.12 up), centred on x.
+// Scale to a height of 1 (1.08 for "big" creatures, or the model's own stature), feet on y=0 (hover bodies sit 0.12 up), centred on x.
 export function normalise(root, a) {
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
-  const target = (a && a.big ? 1.08 : 1) * (a && isHover(a) ? 0.9 : 1);
+  const target = (a && a.stature ? a.stature : a && a.big ? 1.08 : 1) * (a && isHover(a) ? 0.9 : 1);
   const k = target / Math.max(0.0001, size.y);
   root.scale.setScalar(k);
   root.updateMatrixWorld(true);
@@ -932,6 +932,9 @@ export { THREE };
 // other creature here, then normalised and animated with the shared clips (rig / body pivots).
 // Phase 8: part = only the voxels of that part (faces are culled against the same part only, so a joint stays closed
 // when the part turns); src = another voxel map (the hidden eyelid layer)
+// Pixel Bestiary: glowPass may also be 'glass' (see-through panes, their own mesh); a face darkens a step or two when
+// blocks crowd it (m.ao), which is what makes fur, sockets and folds read as separate blocks. Three steps only, so
+// neighbouring faces still merge.
 export function voxelGeometry(m, glowPass, part, src, bounds) {
   const pos = [], col = [], idx = [], c = new THREE.Color();
   const map = src || m.v, K = (x, y, z) => x + ',' + y + ',' + z;
@@ -940,7 +943,13 @@ export function voxelGeometry(m, glowPass, part, src, bounds) {
   else if (src) { lo = [1e9, 1e9, 1e9]; hi = [-1e9, -1e9, -1e9]; src.forEach((v, k) => { k.split(',').forEach((q, i) => { const n = +q; if (n < lo[i]) lo[i] = n; if (n > hi[i]) hi[i] = n; }); }); }
   const raw = (x, y, z) => map.get(K(x, y, z));
   const get = part === undefined ? raw : (x, y, z) => { const a = raw(x, y, z); return a && (a.p || 'core') === part ? a : null; };
+  const whole = m, shadeOn = !!m.ao && !src && glowPass === false && !/^(ear|wing)/.test(part || '');
   m = part === undefined && !src ? m : { has: (x, y, z) => !!get(x, y, z) };
+  // a joint face with other parts packed two blocks deep on both sides of it can never be seen, however the part turns
+  const deep = (x, y, z) => { for (let a = 0; a < 3; a++) for (let e = -2; e <= 2; e++) if (e && !raw(x + (a === 0 ? e : 0), y + (a === 1 ? e : 0), z + (a === 2 ? e : 0))) return false; return true; };
+  const buried = part !== undefined && !src && whole.ao ? (x, y, z, d, sgn) => { const n = [x, y, z]; n[d] += sgn; return !!raw(n[0], n[1], n[2]) && deep(x, y, z) && deep(n[0], n[1], n[2]); } : null;
+  const glassy = !!whole.hasGlass, pass = (a) => (a.t ? 'glass' : a.g > 0.5) === glowPass;
+  const covered = !glassy || glowPass === 'glass' ? (x, y, z) => m.has(x, y, z) : (x, y, z) => { const a = get(x, y, z); return !!a && !a.t; };
   for (let d = 0; d < 3; d++) {
     const u = (d + 1) % 3, v = (d + 2) % 3, du = hi[u] - lo[u] + 1, dv = hi[v] - lo[v] + 1;
     for (const sgn of [1, -1]) {
@@ -948,9 +957,10 @@ export function voxelGeometry(m, glowPass, part, src, bounds) {
         const mask = new Array(du * dv).fill(null), p = [0, 0, 0];
         for (let j = 0; j < dv; j++) for (let i = 0; i < du; i++) {
           p[d] = s; p[u] = lo[u] + i; p[v] = lo[v] + j;
-          const a = get(p[0], p[1], p[2]); if (!a || (a.g > 0.5) !== glowPass) continue;
-          p[d] = s + sgn; if (m.has(p[0], p[1], p[2])) continue;
-          mask[i + j * du] = a.c + (a.g ? '|' + a.g : '');
+          const a = get(p[0], p[1], p[2]); if (!a || !pass(a)) continue; if (buried && buried(p[0], p[1], p[2], d, sgn)) continue;
+          p[d] = s + sgn; if (covered(p[0], p[1], p[2])) continue;
+          let ao = ''; if (shadeOn) { let n = 0; for (let e = -1; e <= 1; e++) for (let f = -1; f <= 1; f++) { if (!e && !f) continue; p[u] = lo[u] + i + e; p[v] = lo[v] + j + f; if (covered(p[0], p[1], p[2])) n += e && f ? 1 : 1.5; } ao = n >= 5.5 ? '|2' : n >= 2.5 ? '|1' : ''; }
+          mask[i + j * du] = a.c + (a.g ? '|' + a.g : ao ? '|' + ao : '');
         }
         for (let j = 0; j < dv; j++) for (let i = 0; i < du; ) {
           const k = mask[i + j * du]; if (!k) { i++; continue; }
@@ -960,9 +970,9 @@ export function voxelGeometry(m, glowPass, part, src, bounds) {
           const plane = s + (sgn > 0 ? 1 : 0), base = pos.length / 3;
           const corner = (a2, b2) => { const q = [0, 0, 0]; q[d] = plane; q[u] = lo[u] + a2; q[v] = lo[v] + b2; pos.push(q[0], q[1], q[2]); };
           corner(i, j); corner(i + w, j); corner(i + w, j + h); corner(i, j + h);
-          const hex = k.split('|')[0]; c.set(hex); if (glowPass) c.multiplyScalar(1.9);
+          const kp = k.split('|'), hex = kp[0]; c.set(hex); if (glowPass === true) c.multiplyScalar(1.9);
           // a little baked light: tops brighter, undersides darker (reads well even under flat lighting)
-          const lift = d === 1 ? (sgn > 0 ? 1.12 : 0.62) : d === 0 ? 0.95 : 0.86; if (!glowPass) c.multiplyScalar(lift);
+          const lift = d === 1 ? (sgn > 0 ? 1.12 : 0.62) : d === 0 ? 0.95 : 0.86; if (glowPass !== true) c.multiplyScalar(lift * (kp[2] === '2' ? 0.6 : kp[2] === '1' ? 0.8 : 1));
           for (let n = 0; n < 4; n++) col.push(c.r, c.g, c.b);
           if (sgn > 0) idx.push(base, base + 1, base + 2, base, base + 2, base + 3); else idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
           i += w;
@@ -1003,6 +1013,32 @@ export function skinnedShell(mesh, s, mat) {
 export const CLIP_HOOKS = {};
 // Phase 15: prototype models (developer switch A.Proto15) and their clip builders (src/3d/proto15.js)
 export const PROTO_HOOKS = {};
+// Pixel Bestiary: the block material. Every block of a creature is drawn as its own little cube (its own shade, a lit
+// upper edge, a dark seam), worked out in the shader from the block grid, so it costs no triangles. It fades out where
+// a block is smaller than a few pixels, so distant creatures stay clean. A class, so cloned materials keep it.
+const BLOCK_V = 'varying vec3 vBp;\nvarying vec3 vBn;\n', BLOCK_F = BLOCK_V + `
+float blockHash(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+vec3 blockShade(vec3 c, float k) {
+  vec3 n = step(vec3(0.5), abs(vBn)) * sign(vBn), cell = floor(vBp - n * 0.5), f = fract(vBp), w = fwidth(vBp) * 1.2;
+  vec3 t = 1.0 - abs(n), a = vec3(0.075);                               // t: the two axes that lie in the face
+  vec3 dl = mix(vec3(1.0), smoothstep(a - w, a + w, f), t), dh = mix(vec3(1.0), smoothstep(a - w, a + w, 1.0 - f), t);
+  float px = max(max(w.x * t.x, w.y * t.y), w.z * t.z), fade = 1.0 - smoothstep(0.22, 0.55, px), h = blockHash(cell + 71.0) * 0.62 + blockHash(floor(cell * 0.5) + 9.0) * 0.38;
+  float seam = min(min(dl.x, min(dl.y, dl.z)), min(dh.x, min(dh.y, dh.z)));
+  vec3 b = vec3(0.2); float up = t.y * (1.0 - smoothstep(b.y - w.y, b.y + w.y, 1.0 - f.y)) + abs(n.y) * 0.35, lo = t.y * (1.0 - smoothstep(b.y - w.y, b.y + w.y, f.y));
+  float g = 1.0 + ((h - 0.5) * 0.42 + (up * 0.2 - lo * 0.14) * fade) * k;
+  return c * g * mix(1.0, mix(1.0 - 0.42 * k, 1.0, seam), fade);
+}
+`;
+class BlockMaterial extends THREE.MeshStandardMaterial {
+  onBeforeCompile(sh) {
+    const k = this.name === 'voxelGlow' ? '0.55' : this.name === 'voxelGlass' ? '0.7' : '1.0';
+    sh.vertexShader = BLOCK_V + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBp = position; vBn = normal;');
+    sh.fragmentShader = BLOCK_F + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = blockShade(diffuseColor.rgb, ' + k + ');');
+  }
+  customProgramCacheKey() { return 'block:' + this.name; }
+}
+const blockMat = (kind) => new BlockMaterial(Object.assign({ vertexColors: true, roughness: 0.85, metalness: 0, flatShading: true, name: 'voxel' },
+  kind === true ? { roughness: 0.6, emissive: '#000000', name: 'voxelGlow', toneMapped: false } : kind === 'glass' ? { name: 'voxelGlass', transparent: true, opacity: 0.4, depthWrite: false, roughness: 0.5 } : null));
 export function buildVoxel(spec, o) {
   const Vx = window.A && window.A.Voxel, art = spec.art, P15 = window.A && window.A.Proto15;
   const proto = o && o.proto != null ? !!o.proto : !!(P15 && P15.active(spec.id));
@@ -1012,12 +1048,9 @@ export function buildVoxel(spec, o) {
   const body = pivot('body'); rig.add(body);
   const holder = new THREE.Group(); holder.rotation.y = -Math.PI / 2; body.add(holder);
   const cx = (m.min[0] + m.max[0] + 1) / 2, cz = (m.min[2] + m.max[2] + 1) / 2;
-  const solidMat = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, flatShading: true, name: 'voxel' });
-  const glowMat = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0, flatShading: true, emissive: '#000000', name: 'voxelGlow', toneMapped: false });
+  if (m.hasGlass === undefined) { m.hasGlass = false; m.v.forEach((x) => { if (x.t) m.hasGlass = true; }); }
   if (!m.pivots) {
-    const solid = voxelGeometry(m, false), glow = voxelGeometry(m, true);
-    if (solid) { solid.translate(-cx, 0, -cz); const me = new THREE.Mesh(solid, solidMat()); me.name = 'body:voxel'; holder.add(me); }
-    if (glow) { glow.translate(-cx, 0, -cz); const me = new THREE.Mesh(glow, glowMat()); me.name = 'body:glow'; holder.add(me); }
+    [[false, 'body:voxel'], [true, 'body:glow'], ['glass', 'body:glass']].forEach(([kind, name]) => { const g = kind === 'glass' && !m.hasGlass ? null : voxelGeometry(m, kind); if (!g) return; const me = new THREE.Mesh(g, blockMat(kind)); me.position.set(-cx, 0, -cz); me.name = name; holder.add(me); });
   } else {
     // Phase 8 parts: one bone per part at its joint, nested as the model says. Each part's voxels are meshed on their
     // own (faces culled against the same part only, so a joint stays closed when the part turns) and skinned rigidly to
@@ -1033,9 +1066,9 @@ export function buildVoxel(spec, o) {
     const centers = new Float32Array(list.length * 3), counted = new Float32Array(list.length);
     // what each part holds (its box, and whether it has glow or eyelid blocks), so each scan covers only that part
     const stat = (map) => { const o = {}; map.forEach((v, k) => { const n = v.p || 'core', q = k.split(','), x = +q[0], y = +q[1], z = +q[2]; let e = o[n];
-      if (!e) e = o[n] = { lo: [x, y, z], hi: [x, y, z], solid: 0, glow: 0 }; if (x < e.lo[0]) e.lo[0] = x; if (y < e.lo[1]) e.lo[1] = y; if (z < e.lo[2]) e.lo[2] = z; if (x > e.hi[0]) e.hi[0] = x; if (y > e.hi[1]) e.hi[1] = y; if (z > e.hi[2]) e.hi[2] = z; if (v.g > 0.5) e.glow++; else e.solid++; }); return o; };
+      if (!e) e = o[n] = { lo: [x, y, z], hi: [x, y, z], solid: 0, glow: 0, glass: 0 }; if (x < e.lo[0]) e.lo[0] = x; if (y < e.lo[1]) e.lo[1] = y; if (z < e.lo[2]) e.lo[2] = z; if (x > e.hi[0]) e.hi[0] = x; if (y > e.hi[1]) e.hi[1] = y; if (z > e.hi[2]) e.hi[2] = z; if (v.t) e.glass++; else if (v.g > 0.5) e.glow++; else e.solid++; }); return o; };
     const SV = stat(m.v), SH = m.hid ? stat(m.hid) : {};
-    const geoOf = (n, glowPass, hid) => { const e = (hid ? SH : SV)[n]; if (!e || !(glowPass ? e.glow : e.solid)) return null; return voxelGeometry(m, glowPass, n, hid ? m.hid : undefined, [e.lo, e.hi]); };
+    const geoOf = (n, glowPass, hid) => { const e = (hid ? SH : SV)[n]; if (!e || !(glowPass === 'glass' ? e.glass : glowPass ? e.glow : e.solid)) return null; return voxelGeometry(m, glowPass, n, hid ? m.hid : undefined, [e.lo, e.hi]); };
     const build = (glowPass) => {
       const geos = [];
       list.forEach((b) => { const n = b.name;
@@ -1050,17 +1083,17 @@ export function buildVoxel(spec, o) {
       });
       return geos.length ? mergeGeometries(geos) : null;
     };
-    const solidG = build(false), glowG = build(true);
+    const solidG = build(false), glowG = build(true), glassG = m.hasGlass ? build('glass') : null;
     list.forEach((b, i) => { if (!counted[i]) { const pv = P[b.name], at = pv ? pv.at : [0, 0, 0]; centers[i * 3] = at[0]; centers[i * 3 + 1] = at[1]; centers[i * 3 + 2] = at[2]; } });
     const meshes = [];
-    [[solidG, false], [glowG, true]].forEach(([g, gl]) => { if (!g) return; g.userData.partCenters = centers; const me = new THREE.SkinnedMesh(g, gl ? glowMat() : solidMat()); me.name = 'parts' + (gl ? ':glow' : ':voxel'); me.frustumCulled = false; base.add(me); meshes.push(me); });
+    [[solidG, false], [glowG, true], [glassG, 'glass']].forEach(([g, gl]) => { if (!g) return; g.userData.partCenters = centers; const me = new THREE.SkinnedMesh(g, blockMat(gl)); me.name = 'parts' + (gl === 'glass' ? ':glass' : gl ? ':glow' : ':voxel'); me.frustumCulled = false; base.add(me); meshes.push(me); });
     root.updateMatrixWorld(true);
     const skel = new THREE.Skeleton(list);
     meshes.forEach((me) => me.bind(skel, me.matrixWorld));
     // eyelids (hidden voxels) rest closed to nothing; the blink opens them downwards over the eyes
-    names.forEach((n) => { if (P[n].lid) bones[n].scale.set(1, 0, 1); });
+    names.forEach((n) => { if (P[n].lid) bones[n].scale.set(m.ao ? 0.001 : 1, 0, m.ao ? 0.001 : 1); });
   }
-  normalise(root, { big: spec.stage === 3 });
+  normalise(root, { big: spec.stage === 3, stature: m.stature });
   const profile = motionProfile(spec, root);
   root.userData = { id: spec.id, hover: false, glow: null, version: VERSION, voxel: true, profile, parts: m.pivots ? Object.keys(m.pivots) : null, voxScale: root.scale.x, proto15: vox !== art.vox };
   const base = makeClips(root, { profile }), hook = (vox !== art.vox && PROTO_HOOKS[spec.id]) || CLIP_HOOKS[spec.id];

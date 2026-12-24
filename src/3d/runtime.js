@@ -9,6 +9,7 @@ import { buildArena, kit, motes, tracker, rnd } from './arenas.js';
 import { Fx, FocusMarks, ELFX } from './combatfx.js';
 import * as SC from './showcase.js';   // Phase 8: bespoke clips (registered on import), living details, move choreography
 import './roster.js';                  // Phase 8B: the rest of the roster (clips, living details, moves) registered on import
+import './bestiary.js';                // Pixel Bestiary: the starter lines' own movement (planted feet, wings, ears, tails)
 import { hitAccent } from './proto15.js'; // Phase 15 prototypes (developer switch only): clips, moves, hit accents
 import * as C15 from './combat15c.js';   // Phase 15C (developer switch only): signature sequences, camera, impact feedback
 const THREE = C.THREE;

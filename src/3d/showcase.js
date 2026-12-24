@@ -26,7 +26,7 @@ export function kit(root) {
   // scale multipliers
   const S = (name, keys) => { const o = n[name]; if (!o) return null; const v = []; keys.forEach(([, s]) => v.push(o.scale.x * s[0], o.scale.y * s[1], o.scale.z * s[2])); return new THREE.VectorKeyframeTrack(name + '.scale', times(keys), v); };
   // eyelids: 0 open … 1 closed (absolute; their rest scale is closed-to-nothing)
-  const L = (name, keys) => (n[name] ? new THREE.VectorKeyframeTrack(name + '.scale', times(keys), [].concat(...keys.map(([, c]) => [1, c <= 0.001 ? 0 : c, 1]))) : null);
+  const L = (name, keys) => (n[name] ? new THREE.VectorKeyframeTrack(name + '.scale', times(keys), [].concat(...keys.map(([, c]) => (c <= 0.001 ? [n[name].scale.x, 0, n[name].scale.z] : [1, c, 1])))) : null);
   const clip = (name, d, tracks) => new THREE.AnimationClip(name, d, tracks.flat().filter(Boolean));
   // a periodic curve sampled into keys (f(phase 0..1) must return to its start)
   const wave = (D, steps, f) => Array.from({ length: steps + 1 }, (_, i) => [D * i / steps, f(i / steps)]);
