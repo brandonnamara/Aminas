@@ -531,7 +531,9 @@ export async function createViewer(container, spId, o) {
   const view = {
     scene, camera, kind: 'viewer:' + spId,
     update(dt, t) { if (!drag) { yaw += vel * dt; vel *= Math.pow(0.04, dt); if (Math.abs(vel) < 0.02 && !calm()) yaw += dt * 0.15; } act.group.rotation.y = yaw; act.update(dt); if (vAura) vAura.update(t || performance.now() / 1000, dt);
-      camera.position.set(0, 0.98, 2.8); camera.lookAt(0, 0.52, 0); },
+      // a Pixel Bestiary form is fitted by its own height and wingspan (a third form stands taller and wider than the frame)
+      const ud = act.root.userData, k = ud.stature ? Math.max(1, ud.stature * 1.24 / 1.396, ud.reach * 1.06 / 1.396) : 1, ly = ud.stature ? 0.5 * Math.max(1, ud.stature) + 0.02 : 0.52;
+      camera.position.set(0, ly + 0.46 * k, 2.8 * k); camera.lookAt(0, ly, 0); },
     detach() { stop(); },
   };
   attach(view, container);

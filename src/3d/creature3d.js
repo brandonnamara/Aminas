@@ -1095,7 +1095,7 @@ export function buildVoxel(spec, o) {
   }
   normalise(root, { big: spec.stage === 3, stature: m.stature });
   const profile = motionProfile(spec, root);
-  root.userData = { id: spec.id, hover: false, glow: null, version: VERSION, voxel: true, profile, parts: m.pivots ? Object.keys(m.pivots) : null, voxScale: root.scale.x, proto15: vox !== art.vox };
+  root.userData = { id: spec.id, hover: false, glow: null, version: VERSION, voxel: true, profile, parts: m.pivots ? Object.keys(m.pivots) : null, voxScale: root.scale.x, stature: m.stature || 0, reach: m.stature ? Math.max(m.max[0] - m.min[0], m.max[2] - m.min[2]) * root.scale.x : 0, proto15: vox !== art.vox };
   const base = makeClips(root, { profile }), hook = (vox !== art.vox && PROTO_HOOKS[spec.id]) || CLIP_HOOKS[spec.id];
   const clips = hook ? hook(root, profile, base, m) : base;
   return { root, clips, info: summarise(root, clips) };
