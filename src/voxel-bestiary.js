@@ -78,6 +78,18 @@
         const cap = cells.map((c) => c[3]).sort((a, b) => a - b)[Math.floor(cells.length * 0.3)]; floor = max(floor, cap - 1);
         let top = -1e9, sx = 0; cells.forEach(([lx, ly, k, d]) => { const X = O[0] + lx, Y = O[1] + ly - dip(lx), f = min(floor, d); for (let q = d; q > f; q--) m.set(X, Y, O[2] + sd * q, null); S.put(X, Y, O[2] + sd * f, keys[k]); top = max(top, Y); sx += X; m.hide(lidPart + side, X, Y, O[2] + sd * (f + 1), lid); });
         if (cells.length) m.pivot(lidPart + side, [sx / cells.length, top + 1, O[2] + sd * (floor + 1)], parent || 'head', { lid: true }); });
+      /* the same for a face that looks straight ahead (apes, golems, masks): the front of the head at a height and a side */
+      H.front = (ly, lz) => { for (let lx = R(16 * s); lx >= -R(6 * s); lx--) if (m.has(O[0] + lx, O[1] + ly - dip(lx), O[2] + lz)) return lx; return null; };
+      H.cellF = (ly, lz, c, out) => { const lx = H.front(ly, lz); if (lx != null) S.put(O[0] + lx + (out || 0), O[1] + ly - dip(lx), O[2] + lz, c); };
+      // rows run from the outer corner to the nose; pz: blocks between the eye and the middle of the face
+      H.eyeF = (pz, py, rows, keys, lid, lidPart, parent) => S.sym((sd, side) => { const W = rows[0].length, y0 = R(py * s); let floor = 1e9; const cells = [];
+        rows.forEach((r, j) => { for (let i = 0; i < W; i++) { if (r[i] === '.') continue; const lz = sd * (pz + W - 1 - i), lx = H.front(y0 - j, lz); if (lx == null) continue; cells.push([lx, y0 - j, lz, r[i]]); floor = min(floor, lx); } });
+        const cap = cells.map((c) => c[0]).sort((a, b) => a - b)[Math.floor(cells.length * 0.35)]; floor = max(floor, cap - 1); let top = -1e9, sz = 0;
+        cells.forEach(([lx, ly, lz, k]) => { const f = min(floor, lx), Y = O[1] + ly - dip(lx), Z = O[2] + lz; for (let q = lx; q > f; q--) m.set(O[0] + q, Y, Z, null); S.put(O[0] + f, Y, Z, keys[k]); top = max(top, Y); sz += Z; m.hide(lidPart + side, O[0] + f + 1, Y, Z, lid); });
+        if (cells.length) m.pivot(lidPart + side, [O[0] + floor + 1, top + 1, sz / cells.length], parent === undefined ? 'head' : parent, { lid: true }); });
+      H.browF = (z0, z1, y0, y1, col, thick, out) => S.sym((sd) => { for (let lz = z0; lz <= z1; lz++) { const t = (lz - z0) / max(1, z1 - z0), y = R(lerp(y0, y1, t) * s); for (let q = 0; q < (thick || 2); q++) for (let o = 1; o <= (out || 1); o++) H.cellF(y + q, sd * lz, typeof col === 'function' ? col(t, q) : col, o === 1 ? 1 : 1); } });
+      // a line drawn across the front of the face: f(lz) -> height in units
+      H.lipF = (w, f, c) => { for (let lz = -w; lz <= w; lz++) H.cellF(R((typeof f === 'function' ? f(lz) : f) * s), lz, c, 0); };
       // the brow: a slab standing proud of the face from x0 to x1 (units), its height sloping from y0 to y1
       H.brow = (x0, x1, y0, y1, col, under, thick) => S.sym((sd) => { for (let lx = R(x0 * s); lx <= R(x1 * s); lx++) { const t = (lx - x0 * s) / ((x1 - x0) * s), y = R(lerp(y0, y1, t) * s); for (let q = 0; q < (thick || 2); q++) { H.cell(lx, y + q, sd, typeof col === 'function' ? col(t, q) : col, 1); } if (under) H.cell(lx, y - 1, sd, under, 0); } });
       // cheek fur: stepped rows of blocks swept back from the jaw, each its own length
