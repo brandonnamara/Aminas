@@ -57,3 +57,42 @@ family('dustdrift dustdrift2 dustdrift3', { tempo: 1.14, quirk: 'tilt', atk: 'di
 family('stormcrest stormcrest2 stormcrest3', { tempo: 0.92, quirk: 'charge', atk: 'talon', sp: 'storm', vic: 'howl', heavy: 0.45, view: -0.62 });
 family('aerowing aerowing2 aerowing3', { tempo: 1.3, quirk: 'scan', atk: 'dive', sp: 'beam', vic: 'loop', heavy: 0.05, hover: 0.04, beat: 0.2, beats: 9, view: -0.75 });
 family('riftail riftail2 riftail3', { tempo: 1.16, quirk: 'drift', atk: 'dive', sp: 'storm', vic: 'loop', heavy: 0.1, hover: 0.05, beat: 0.3, beats: 2, view: -0.75 });
+/* Metal */
+family('argentaur argentaur2 argentaur3', { tempo: 0.94, quirk: 'paw', atk: 'ram', sp: 'rear', vic: 'bound', heavy: 0.4, view: -0.8 });
+family('obsidrill obsidrill2 obsidrill3', { tempo: 0.96, quirk: 'claws', atk: 'stab', sp: 'quake', vic: 'drum', heavy: 0.6, view: -0.72 });
+family('maridion maridion2 maridion3', { tempo: 0.98, quirk: 'bounce', atk: 'ram', sp: 'beam', vic: 'howl', heavy: 0.55, view: -0.72 });
+family('verdigris verdigris2 verdigris3', { tempo: 0.62, quirk: 'yawn', atk: 'ram', sp: 'quake', vic: 'stomp', heavy: 1, view: -0.8 });
+family('ferrablaze ferrablaze2 ferrablaze3', { tempo: 0.84, quirk: 'paw', atk: 'ram', sp: 'roar', vic: 'stomp', heavy: 0.9, view: -0.78 });
+family('oreback oreback2 oreback3', { tempo: 0.7, quirk: 'puff', atk: 'ram', sp: 'quake', vic: 'stomp', heavy: 1, view: -0.8 });
+family('magnetrix magnetrix2 magnetrix3', { tempo: 1.1, quirk: 'charge', atk: 'spring', sp: 'cast', vic: 'bound', heavy: 0.35, view: -0.8 });
+family('aervault aervault2 aervault3', { tempo: 0.98, quirk: 'scan', atk: 'talon', sp: 'storm', vic: 'howl', heavy: 0.4, view: -0.68 });
+family('chromex chromex2 chromex3', { tempo: 0.9, quirk: 'scan', atk: 'pulse', sp: 'beam', vic: 'twirl', heavy: 0.2, hover: 0.05, view: -0.5 });
+/* Ground */
+family('sunburrow sunburrow2 sunburrow3', { tempo: 1.2, quirk: 'scan', atk: 'swipe', sp: 'cast', vic: 'salute', heavy: 0.1, view: -0.6 });
+family('dreadune dreadune2 dreadune3', { tempo: 0.8, quirk: 'coil', atk: 'snap', sp: 'spit', vic: 'display', heavy: 0.3, gape: 1.3, view: -0.6 });
+family('mossback mossback2 mossback3', { tempo: 0.7, quirk: 'shake', atk: 'ram', sp: 'quake', vic: 'stomp', heavy: 0.95, view: -0.78 });
+family('mirejaw mirejaw2 mirejaw3', { tempo: 0.78, quirk: 'yawn', atk: 'snap', sp: 'roar', vic: 'stomp', heavy: 0.75, gape: 1.3, view: -0.85 });
+family('lavaro lavaro2 lavaro3', { tempo: 0.9, quirk: 'twitch', atk: 'stab', sp: 'quake', vic: 'drum', heavy: 0.55, view: -0.7 });
+family('geoforge geoforge2 geoforge3', { tempo: 1.0, quirk: 'sniff', atk: 'ram', sp: 'quake', vic: 'bound', heavy: 0.6, view: -0.8 });
+family('quakevolt quakevolt2 quakevolt3', { tempo: 0.78, quirk: 'thump', atk: 'slam', sp: 'quake', vic: 'drum', heavy: 0.95, view: -0.62 });
+family('duneveil duneveil2 duneveil3', { tempo: 1.12, quirk: 'listen', atk: 'spring', sp: 'spin', vic: 'howl', heavy: 0.1, sway: 0.22, view: -0.75 });
+family('geoprism geoprism2 geoprism3', { tempo: 0.9, quirk: 'tilt', atk: 'snap', sp: 'cast', vic: 'howl', heavy: 0.5, view: -0.8 });
+/* Electric */
+family('rayvolt rayvolt2 rayvolt3', { tempo: 1.1, quirk: 'drift', atk: 'dive', sp: 'beam', vic: 'twirl', heavy: 0.05, hover: 0.05, beat: 0.22, beats: 8, view: -0.55 });
+family('shockshade shockshade2 shockshade3', { tempo: 1.2, quirk: 'flutter', atk: 'dive', sp: 'storm', vic: 'loop', heavy: 0.05, hover: 0.05, beat: 0.42, beats: 2, view: -0.5 });
+family('ampora ampora2 ampora3', { tempo: 0.84, quirk: 'bounce', atk: 'punch', sp: 'storm', vic: 'drum', heavy: 0.5, view: -0.5 });
+family('zapshoal zapshoal2 zapshoal3', { tempo: 0.92, quirk: 'puff', atk: 'ram', sp: 'storm', vic: 'twirl', heavy: 0.25, hover: 0.05, view: -0.6 });
+family('fusefang fusefang2 fusefang3', { tempo: 1.24, quirk: 'sniff', atk: 'spring', sp: 'spit', vic: 'bound', heavy: 0.1, sway: 0.26, view: -0.82 });
+family('coilix coilix2 coilix3', { tempo: 0.86, quirk: 'coil', atk: 'snap', sp: 'beam', vic: 'display', heavy: 0.45, view: -0.58 });
+family('tremorix tremorix2 tremorix3', { tempo: 0.8, quirk: 'rumble', atk: 'snap', sp: 'quake', vic: 'howl', heavy: 0.7, gape: 1.3, view: -0.66 });
+family('thunderskip thunderskip2 thunderskip3', { tempo: 1.22, quirk: 'thump', atk: 'spring', sp: 'storm', vic: 'bound', heavy: 0.05, view: -0.68 });
+family('bytebolt bytebolt2 bytebolt3', { tempo: 1.26, quirk: 'twitch', atk: 'stab', sp: 'spin', vic: 'salute', heavy: 0.1, view: -0.72 });
+/* Iridescent */
+family('halobyte halobyte2 halobyte3', { tempo: 0.88, quirk: 'paw', atk: 'ram', sp: 'cast', vic: 'howl', heavy: 0.25, view: -0.78 });
+family('nullshade nullshade2 nullshade3', { tempo: 0.82, quirk: 'tilt', atk: 'lash', sp: 'cast', vic: 'twirl', heavy: 0.1, hover: 0.05, view: -0.4 });
+family('fractifern fractifern2 fractifern3', { tempo: 0.68, quirk: 'shake', atk: 'slam', sp: 'cast', vic: 'drum', heavy: 0.6, view: -0.45 });
+family('mirageel mirageel2 mirageel3', { tempo: 1.06, quirk: 'drift', atk: 'ram', sp: 'beam', vic: 'loop', heavy: 0.05, hover: 0.06, view: -0.95 });
+family('chromapyr chromapyr2 chromapyr3', { tempo: 1.04, quirk: 'tilt', atk: 'spring', sp: 'spit', vic: 'howl', heavy: 0.15, sway: 0.22, view: -0.72 });
+family('shardelle shardelle2 shardelle3', { tempo: 0.86, quirk: 'sniff', atk: 'ram', sp: 'spin', vic: 'bound', heavy: 0.6, view: -0.85 });
+family('datavolt datavolt2 datavolt3', { tempo: 1.02, quirk: 'charge', atk: 'spring', sp: 'storm', vic: 'howl', heavy: 0.35, view: -0.72 });
+family('aetherbyte aetherbyte2 aetherbyte3', { tempo: 0.8, quirk: 'drift', atk: 'pulse', sp: 'storm', vic: 'twirl', heavy: 0.02, hover: 0.06, beat: 0.6, beats: 2, view: -0.5 });
