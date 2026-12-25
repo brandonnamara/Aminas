@@ -50,7 +50,13 @@ two hits, heal, guard, victory, faint), a portrait baked from that model, a voic
 
 ## Checks
 
-* Browser suites: the full run on the final code is in progress; results follow in the next commit.
+* Browser suites (Chromium): all 57 suites, run as 73 parts on commit `b334c51`. 71 parts passed. The other two:
+  * `mastery21a` found that the Codex element filters had lost part of their touch area. Fixed in `9f8b0bd`; that suite
+    and `touch23b` were run again and pass.
+  * `library` could not load three.js, because the cloud computer blocks `cdn.jsdelivr.net`. The original code fails there
+    in the same way. With the same three.js version served from npm it passes, 11 of 11.
+* Tests that pinned the old roster (63 forms, old element names, old breeding totals) now pin the new one. One offline
+  update test had a timing fault that the larger download exposed; it now waits until every update attempt has ended.
 * Node suites: 42 of 42 pass.
 * All 318 models pass the model validator. The largest is Lumifern III at 19,586 triangles, against a budget of 20,000.
 * Saves: disposable saves only. An older save keeps every Amina, level, recipe and egg, and the save format is unchanged.
