@@ -474,8 +474,9 @@ body.calm *, body.calm *::after { animation: none !important; transition: none !
 .btn.short { opacity: .8; }
 
 /* v0.3 polish: keep animated SVG artwork lightweight on compact landscape phones. */
-/* ten elements on one line of a phone held sideways, so the creatures keep the room (it scrolls if text is enlarged) */
-@media (max-height: 430px) and (orientation: landscape) { .colbar .fchips { flex-wrap: nowrap; gap: .18rem; overflow-x: auto; scrollbar-width: none; max-width: 100%; } .colbar .fchip { flex: none; padding: .2rem .36rem; font-size: .66rem; white-space: nowrap; } .colbar { margin-bottom: .35rem; } }
+/* ten elements on one line of a phone held sideways, so the creatures keep the room (it scrolls if text is enlarged;
+   the padding keeps each chip's 44 px touch area inside the scrolling line, which would otherwise cut it to 22) */
+@media (max-height: 430px) and (orientation: landscape) { .colbar .fchips { flex-wrap: nowrap; gap: .18rem; overflow-x: auto; scrollbar-width: none; max-width: 100%; padding-block: 12px; margin-block: -12px; } .colbar .fchip { flex: none; padding: .2rem .36rem; font-size: .66rem; white-space: nowrap; } .colbar { margin-bottom: .35rem; } }
 @media (max-height: 430px) and (orientation: landscape) { .a-blink, .a-tail, .a-glow, .a-wing { animation-duration: 4s; } .dcard { padding: .6rem; margin: .35rem 0; } }
 button:focus-visible, [role=button]:focus-visible { outline: .16rem solid var(--gold); outline-offset: .14rem; }
 
