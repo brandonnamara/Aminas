@@ -111,7 +111,7 @@ const tapAct = async (page, sel) => { await page.waitForSelector(sel, { state: '
     await page.tap('[data-act="showcase"]'); await sleep(300);
     const rows = await page.evaluate(() => [...document.querySelectorAll('[data-act="showView"]')].map((b) => b.dataset.sp + (b.parentNode.querySelector('[data-act="showFight"]') ? '+fight' : '')));
     ok(rows.slice(0, 5).join() === 'umbrit+fight,cannonis+fight,aimza+fight,aimza2+fight,aimza3+fight', 'the showcase lists the five Phase 8 forms first, each with View and Battle (' + rows.slice(0, 5).join(', ') + ')');
-    ok(rows.length === 63 && rows.every((r) => /\+fight$/.test(r)) && new Set(rows).size === 63, 'Phase 8B: then the whole roster by line, every form with View and Battle (' + rows.length + ' forms)');
+    ok(rows.length === 318 && rows.every((r) => /\+fight$/.test(r)) && new Set(rows).size === 318, 'Phase 8B: then the whole roster by line, every form with View and Battle (' + rows.length + ' forms)');
     await page.tap('[data-act="showView"][data-sp="aimza3"]'); await sleep(300);
     const pv = await detailOv(page), pvLive = await waitLive(page);
     ok(pv && pv.sp === 'aimza3' && /Showcase preview/.test(pv.note) && pvLive && pv.clips.includes('special') && !pv.feed, 'View opens Aimza III (not owned) with its 3D model, clip buttons and Special, marked as a preview');

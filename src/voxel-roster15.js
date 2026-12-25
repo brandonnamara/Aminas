@@ -67,11 +67,11 @@
   const HOOKS = (V.ROSTER15_HOOKS = V.ROSTER15_HOOKS || {});   // species work, filled by voxel-roster15-species.js
   const lines = {};
   Object.values(A.Data.LINES).forEach((L) => {
-    const vox = A.Data.SPECIES[L.ids[0]].art.vox; if (SKIP[L.id] || !V.SPECIES[vox]) return;
+    const vox = A.Data.SPECIES[L.ids[0]].art.vox, sculpt = (V.EARLIER || V.SPECIES)[vox]; if (SKIP[L.id] || !sculpt) return;   // (the sculpts these prototypes were made from, not the Pixel Bestiary ones)
     lines[L.id] = vox;
     ['h', 'm'].forEach((lvl) => V.register(vox + '15' + (lvl === 'm' ? 'm' : ''), function (stage) {
       const d = V.detailFor15(vox, stage, lvl);
-      return V.withDetail(d, () => { let m = UPSCALE[vox] && UPSCALE[vox].includes(stage) ? V.upscale(V.withDetail(1, () => V.SPECIES[vox](stage)), d) : V.SPECIES[vox](stage);
+      return V.withDetail(d, () => { let m = UPSCALE[vox] && UPSCALE[vox].includes(stage) ? V.upscale(V.withDetail(1, () => sculpt(stage)), d) : sculpt(stage);
         // Phase 15D: on phones, forms that get no finer grid (the largest ones) skip the shading pass, which breaks up
         // the merged faces and was most of their extra cost; High keeps it
         if (HOOKS[vox]) m = HOOKS[vox](m, stage, d, lvl) || m; if (!(lvl === 'm' && d <= 1)) V.shade15(m); return m; });

@@ -28,7 +28,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   await shot('picker-unmet'); await ev(() => A.UI.closeAll());
   await ev(() => { A.State.state.seen.pyroforge = true; A.UI.acts.enterDungeon({ dataset: { id: 'coldkiln' }, closest: () => null }); }); await until(() => !!document.querySelector('.pp-boss'));
   const met = await ev(() => { const b = document.querySelector('.pp-boss'), r = b.getBoundingClientRect(), sh = b.closest('.sheet, .modal, .ov') || document.body; return { t: b.textContent, chips: b.querySelectorAll('.chip').length, w: r.width, right: r.right, vw: innerWidth }; });
-  ok(/Weak to/.test(met.t) && /Water/.test(met.t) && /Nature/.test(met.t) && /resists/.test(met.t) && met.chips >= 4, 'once met: its element, what it is weak to and what it resists, as element chips');
+  ok(/Weak to/.test(met.t) && /Water/.test(met.t) && /Grass/.test(met.t) && /resists/.test(met.t) && met.chips >= 4, 'once met: its element, what it is weak to and what it resists, as element chips');
   ok(/hit its weakness|hits its weakness/.test(met.t) && /guard when it charges Kiln Flare/.test(met.t), 'advice for the chosen party: Reefback hits its weakness; Berrant’s kept Leaf Guard answers the charge');
   ok(met.right <= met.vw + 1, 'the brief fits inside the screen');
   await shot('picker-met'); await ev(() => A.UI.closeAll());

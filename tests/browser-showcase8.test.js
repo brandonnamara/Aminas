@@ -17,16 +17,15 @@ const IDS = ['umbrit', 'cannonis', 'aimza', 'aimza2', 'aimza3'];
 
   /* ---------------- models ---------------- */
   const md = await page.evaluate(async (IDS) => {
-    const C = await import('/src/3d/creature3d.js'); await import('/src/3d/showcase.js'); const out = {};
+    const C = await import('/src/3d/creature3d.js'); await import('/src/3d/runtime.js'); const out = {};   // the module the game itself loads (every movement file is in it)
     for (const id of IDS) { const sp = A.Data.SPECIES[id], m = A.Voxel.model(sp.art.vox, sp.art.st), r = C.buildVoxel(sp), v = C.validate(r.root, r.clips);
       const pz = (c) => { const t = c && c.tracks.find((x) => x.name === 'rig.position'); if (!t) return null; let b = -1e9, bt = 0; for (let i = 0; i < t.times.length; i++) if (t.values[i * 3 + 2] > b) { b = t.values[i * 3 + 2]; bt = t.times[i]; } return bt; };
       const lidsIn2D = [...m.v.values()].some((x) => /^lid/.test(x.p || ''));
       out[id] = { ok: v.ok, errors: v.errors, tris: v.info.tris, meshes: v.info.meshes, parts: r.root.userData.parts, clips: r.clips.map((c) => c.name), atk: pz(r.clips.find((c) => c.name === 'attack')), sp: pz(r.clips.find((c) => c.name === 'special')), hidden: m.hid ? m.hid.size : 0, lidsIn2D, vox: m.count(),
         blinkTracks: (r.clips.find((c) => c.name === 'blink') || { tracks: [] }).tracks.map((t) => t.name) };
     }
-    // every other form keeps its earlier builder (not part-built)
-    // Phase 8B rigs every other monster in parts too (same blocks: tests/browser-roster8b.test.js compares them with Phase 8)
-    out.others = ['duskmantle', 'eclipsar', 'reefback', 'shellfin', 'lumifern', 'ignivor'].map((id) => { const s = A.Data.SPECIES[id], m = A.Voxel.model(s.art.vox, s.art.st); return [id, !!m.pivots && !!m.rig, m.count()]; });
+    // every other monster is built in moving parts too (its exact blocks are pinned: tests/browser-roster8b.test.js)
+    out.others = ['duskmantle', 'eclipsar', 'reefback', 'shellfin', 'lumifern', 'ignivor'].map((id) => { const s = A.Data.SPECIES[id], m = A.Voxel.model(s.art.vox, s.art.st); const of = new Set([...m.v.values()].map((v) => v.p).filter(Boolean)); return [id, !!m.pivots && Object.keys(m.pivots).length >= 10 && of.size >= 8, m.count()]; });
     return out;
   }, IDS);
   ok(IDS.every((id) => md[id].ok), 'all five showcase forms validate (rig, size, clips, rest pose)' + IDS.filter((id) => !md[id].ok).map((id) => ' ' + id + ': ' + md[id].errors.join('; ')).join(''));
@@ -40,7 +39,7 @@ const IDS = ['umbrit', 'cannonis', 'aimza', 'aimza2', 'aimza3'];
   ok(IDS.every((id) => md[id].blinkTracks.length && md[id].blinkTracks.every((t) => /^lid.*\.scale$/.test(t))), 'the blink overlay only moves eyelids (it plays alongside everything else)');
   ok(IDS.every((id) => Math.abs(md[id].atk - 0.34) < 0.01 && Math.abs(md[id].sp - 0.4) < 0.01), 'attacks reach the foe at 0.34 s and specials at 0.40 s (battle length unchanged)');
   ok(IDS.every((id) => md[id].hidden > 0 && !md[id].lidsIn2D), 'eyelids live in a hidden layer: never drawn on 2D portraits or cards');
-  ok(md.others.every((o) => o[1] && o[2] > 0), 'Phase 8B: every other monster keeps its earlier sculpt, rigged in parts by the roster pass (Duskmantle, Eclipsar, Reefback, Shellfin, Lumifern, Ignivor)');
+  ok(md.others.every((o) => o[1] && o[2] > 0), 'every other monster is sculpted in moving parts too (Duskmantle, Eclipsar, Reefback, Shellfin, Lumifern, Ignivor)');
   const anim = await page.evaluate(async () => {
     const C = await import('/src/3d/creature3d.js'); const T = C.THREE, out = {};
     for (const id of ['umbrit', 'cannonis', 'aimza2']) { const r = C.buildVoxel(A.Data.SPECIES[id]), root = r.root, mx = new T.AnimationMixer(root);

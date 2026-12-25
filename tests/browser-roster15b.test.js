@@ -14,11 +14,11 @@ const GROUPS = { bat: ['umbrit', 'duskmantle', 'eclipsar'], fox: ['emberix', 'fl
   mech: ['zeep', 'zeep2', 'zeep3'], bird: ['pyrospark', 'pyrohawk', 'pyrophoenix'], heavy: ['cannonis', 'reefback', 'shellfin', 'acinus', 'berrant', 'calyxar', 'terraflora', 'terraflora2', 'terraflora3'], jester: ['voltar', 'voltar2', 'voltar3'] };
 
 (async () => {
-  // 0. production models: the same blocks, colours and parts as Phase 15A (fingerprints in tests/fixtures)
-  { const { load } = require('./harness.js'), crypto = require('crypto'), ctx = load(), A = ctx.A, V = A.Voxel, want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'prod-models-15a.json'), 'utf8')), diff = [];
+  // 0. production models: the approved Pixel Bestiary sculpts (fingerprints in tests/fixtures, written by tools/pin-models.js)
+  { const { load } = require('./harness.js'), crypto = require('crypto'), ctx = load(), A = ctx.A, V = A.Voxel, want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'bestiary-models.json'), 'utf8')), diff = [];
     Object.values(A.Data.SPECIES).forEach((s) => { const m = V.SPECIES[s.art.vox](s.art.st), rows = []; m.v.forEach((v, k) => rows.push(k + ':' + v.c + ':' + (v.g || 0) + ':' + (v.p || ''))); rows.sort();
-      if (want[s.id] !== m.v.size + ':' + crypto.createHash('sha1').update(rows.join('|')).digest('hex').slice(0, 12)) diff.push(s.id); });
-    ok(Object.keys(want).length === 63 && !diff.length, 'all 63 production models are block-for-block the Phase 15A ones (fingerprints of position, colour, glow and part)' + (diff.length ? ': ' + diff.join(' ') : '')); }
+      if (!want[s.id] || want[s.id].parts !== m.v.size + ':' + crypto.createHash('sha1').update(rows.join('|')).digest('hex').slice(0, 12)) diff.push(s.id); });
+    ok(Object.keys(want).length === 318 && Object.keys(A.Data.SPECIES).length === 318 && !diff.length, 'all 318 production models are block-for-block the approved ones (fingerprints of position, colour, glow and part)' + (diff.length ? ': ' + diff.join(' ') : '')); }
 
   const srv = await serve(); const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); const errors = [];
   const open = async (q) => { const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true }); const page = await ctx.newPage(); page.setDefaultTimeout(900000);

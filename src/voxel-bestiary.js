@@ -15,6 +15,7 @@
 (function (root) {
   'use strict';
   const A = root.A, V = A && A.Voxel, K = V && V.kit; if (!V || !K) return;
+  V.EARLIER = Object.assign({}, V.SPECIES);   // the sculpts before this standard: only the older prototypes (developer switch A.Proto15) are still made from them
   const R = Math.round, abs = Math.abs, sin = Math.sin, cos = Math.cos, PI = Math.PI, max = Math.max, min = Math.min;
   const lerp = (a, b, t) => a + (b - a) * t, clamp = (v) => max(0, min(1, v));
   const add = K.add, norm = K.norm, glow = K.glow;

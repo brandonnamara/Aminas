@@ -191,7 +191,7 @@ class Actor {
   // drawn back faces only). Built on first use; fades in and out.
   setOutline(color, strength) {
     if (!this.hull) {
-      this.hull = []; const meshes = []; const parts = !!this.root.userData.parts; this.root.traverse((o) => { if (o.isMesh && o.name !== 'hull' && !/:lid/.test(o.name) && !(parts && /:glow/.test(o.name)) && meshes.length < 24) meshes.push(o); });
+      this.hull = []; const meshes = []; const parts = !!this.root.userData.parts; this.root.traverse((o) => { if (o.isMesh && o.name !== 'hull' && !/:lid/.test(o.name) && !(parts && /:glow/.test(o.name)) && !(o.geometry && o.geometry.userData.inOutline) && meshes.length < 24) meshes.push(o); });
       const hullMat = () => new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
       meshes.forEach((m) => {
         // Phase 8B: a skinned creature gets a skinned shell (each part inflated about its own centre, following the pose)

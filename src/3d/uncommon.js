@@ -1,5 +1,7 @@
 /* Aminas — how the breeding roster moves: a temper, a quirk and styles for each family, on the engine in bestiary-forms.js. */
-import { family } from './bestiary-forms.js';
+import { family, FORMS } from './bestiary-forms.js';
+import { SHOWCASE_IDS, LIVING } from './showcase.js';
+import { LINE_FX } from './roster.js';
 
 family('pentric pentric2 pentric3', { tempo: 1.18, quirk: 'bounce', atk: 'ram', sp: 'cast', vic: 'bound', heavy: 0.35, sway: 0.2, view: -0.62 });
 /* Light */
@@ -96,3 +98,13 @@ family('chromapyr chromapyr2 chromapyr3', { tempo: 1.04, quirk: 'tilt', atk: 'sp
 family('shardelle shardelle2 shardelle3', { tempo: 0.86, quirk: 'sniff', atk: 'ram', sp: 'spin', vic: 'bound', heavy: 0.6, view: -0.85 });
 family('datavolt datavolt2 datavolt3', { tempo: 1.02, quirk: 'charge', atk: 'spring', sp: 'storm', vic: 'howl', heavy: 0.35, view: -0.72 });
 family('aetherbyte aetherbyte2 aetherbyte3', { tempo: 0.8, quirk: 'drift', atk: 'pulse', sp: 'storm', vic: 'twirl', heavy: 0.02, hover: 0.06, beat: 0.6, beats: 2, view: -0.5 });
+
+/* On stage: every form uses the choreographed moves (roster.js), in the colours of its own two elements, the first one
+   leading; its glow breathes, and it stands on a ring of light or a pool of its element. */
+const TINT = { light: ['#ffd05a', '#ffe9a6', '#fffbe6'], dark: ['#7a4ae0', '#a884ff', '#dccaff'], water: ['#1f8ff0', '#6fd2ff', '#e2f8ff'], nature: ['#5fae34', '#9fe36a', '#e6ffc8'], fire: ['#ff5a14', '#ffa62e', '#fff0b0'],
+  wind: ['#6fdcd0', '#b4f4ee', '#ffffff'], metal: ['#93a4ba', '#cbd7e6', '#ffffff'], earth: ['#a87a46', '#d9b176', '#f6e4c0'], electric: ['#f2dc2e', '#fff27a', '#ffffff'], resonance: ['#ff7ad6', '#74f0e0', '#f0e2ff'] };
+const POOL = { dark: '#1c1034', water: '#0c3a6e', nature: '#1d3c16', earth: '#3a2a18' };
+const ROUND = ['dustdrift', 'duneveil', 'chromex', 'glitchsprig'];   // their loose blocks are a ring or a swirl about the body
+{ const D = window.A && window.A.Data; if (D) Object.values(D.SPECIES).forEach((s) => { if (!s.added || !FORMS[s.id]) return; const a = s.els[0], b = s.els[1] || a, pool = POOL[a];
+  LINE_FX[s.line] = [TINT[a][0], b === a ? TINT[a][1] : TINT[b][0], TINT[a][2]]; if (SHOWCASE_IDS.indexOf(s.id) < 0) SHOWCASE_IDS.push(s.id);
+  LIVING[s.id] = { rate: [1.5, 1.3, 1.1][s.stage - 1], base: 0.88, amp: 0.13, ground: pool ? 'pool' : 'ring', col: pool || TINT[a][0], drift: ROUND.indexOf(s.line) >= 0 ? 'round' : 'sway' }; }); }

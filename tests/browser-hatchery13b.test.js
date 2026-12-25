@@ -46,7 +46,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   await click('.hx-breed [data-act="hPick"][data-i="1"]'); await sleep(150);
   pick = await ev(() => [...document.querySelectorAll('#modal-root .overlay:last-child .hx-cand')].map((c) => ({ name: c.querySelector('.nm').textContent, dis: c.classList.contains('dis'), sub: (c.querySelector('.hx-lays, .hx-why') || {}).textContent || '' })));
   const by = (n) => pick.find((c) => c.name === n);
-  ok(by('Lumifern').dis && /Already chosen/.test(by('Lumifern').sub) && by('Umbrit').dis && /Locked pairing/.test(by('Umbrit').sub) && !by('Pyrokai').dis && /Mystery egg/.test(by('Pyrokai').sub) && !by('Zephyr').dis, 'for the second parent each partner shows what the pair would lay (a mystery egg until discovered); the chosen one and a locked pairing cannot be picked');
+  ok(by('Lumifern').dis && /Already chosen/.test(by('Lumifern').sub) && by('Umbrit').dis && /Locked pairing/.test(by('Umbrit').sub) && !by('Pyrokai').dis && /3 kinds of egg/.test(by('Pyrokai').sub) && !by('Zephyr').dis, 'for the second parent each partner shows how many kinds of egg the pair can lay (names stay hidden until discovered); the chosen one and a locked pairing cannot be picked');
   await shot('02-pick-parent');
   await ev((u) => document.querySelector('#modal-root .hx-cand[data-uid="' + u + '"]').click(), U.pyrokai); await sleep(150); v = await view();
   ok(/Lumifern/.test(v.parents[0]) && /Lv 11/.test(v.parents[0]) && /Pyrokai/.test(v.parents[1]) && /Mystery egg/.test(v.out) && /ok/.test(v.outCls) && v.needs.every((n) => /^ok:/.test(n)) && !v.breedOff && v.overlays === 1, 'with a valid pair every requirement is ticked, the egg is shown (a mystery egg) and Breed is on');
@@ -91,7 +91,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   fx = await ev(() => { const c = document.querySelector('.hatchfx'), t = (s) => c.querySelector(s).textContent.replace(/\s+/g, ' ').trim(), r = c.getBoundingClientRect(); return { h1: t('h1'), name: t('h2'), title: t('.hf-title'), chips: [...c.querySelectorAll('.hf-chips .chip')].map((x) => x.textContent.trim()), stats: [...c.querySelectorAll('.hf-stats .pg-es')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()), line: t('.hf-line'), eggHidden: c.querySelector('.hf-egg').hidden, fits: r.top >= 0 && r.bottom <= innerHeight + 1 && c.querySelector('.hf-btns').getBoundingClientRect().bottom <= r.bottom, btns: [...c.querySelectorAll('.hf-btns button')].map((b) => b.textContent.trim()) }; });
   ok(fx.h1 === 'New Amina!' && fx.name === 'Igniflare' && fx.title === 'The Kindled Hatchling' && fx.eggHidden, 'the egg opens to show the new Amina by name and title (Igniflare, The Kindled Hatchling)');
   ok(fx.chips.join('|') === 'Fire|Bruiser|Stage 1 of 3|Lv 1' && fx.stats.join('|').replace(/ /g, '') === 'HP48|ATK13|DEF10|SPD8', 'with its element, role, stage and level, and its four stats (' + fx.stats.join(', ') + ')');
-  ok(/New to your collection: 7 of 63/.test(fx.line) && /Recipe: Fire \+ Light/.test(fx.line) && fx.btns.length === 2 && fx.fits, 'it says the Amina is new to the collection (7 of 63) and which recipe was recorded, and fits the screen');
+  ok(/New to your collection: 7 of 318/.test(fx.line) && /Recipe: Fire \+ Light/.test(fx.line) && fx.btns.length === 2 && fx.fits, 'it says the Amina is new to the collection (7 of 318) and which recipe was recorded, and fits the screen');
   await shot('11-hatched-new');
   await click('.hatchfx [data-act="close"]'); await sleep(400); await clean(true); v = await view();
   ok(v && v.overlays === 1 && v.state === 'Ready to hatch' && /free/.test(v.slots[0].cls) && v.slots[1].hatch, 'closing it returns to the Hatchery: Slot 1 is free again and the other egg still waits');
@@ -108,7 +108,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   /* ---- recipe book ---- */
   await ev(() => A.UI.hatchery()); await click('[data-act="hBook"]'); await sleep(150);
   const book = await ev(() => { const o = document.querySelector('#modal-root .overlay:last-child'); return { title: o.querySelector('h2').textContent.trim(), rows: [...o.querySelectorAll('.hx-rec')].map((r) => r.textContent.replace(/\s+/g, ' ').trim()) }; });
-  ok(/2 \/ 31/.test(book.title) && book.rows.length === 3 && book.rows.some((r) => /Fire.*Light.*Igniflare/.test(r)) && /29 pairings still to discover/.test(book.rows[2]), 'the recipe book lists the two discovered pairings and counts the 29 still hidden, without revealing them'); await shot('13-recipe-book'); await clean();
+  ok(/2 \/ 123/.test(book.title) && book.rows.length === 3 && book.rows.some((r) => /Fire.*Light.*Igniflare/.test(r)) && /121 pairings still to discover/.test(book.rows[2]), 'the recipe book lists the two discovered pairings and counts the 121 still hidden, without revealing them'); await shot('13-recipe-book'); await clean();
 
   /* ---- not enough resources, no room ---- */
   await ev((u) => { const s = A.State.state; s.eggs = []; s.res.gold = 12; s.res.food = 30; A.UI.hSel = [u.kairyu, u.zephyr]; A.UI.hatchery(); }, U); v = await view();

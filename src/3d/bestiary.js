@@ -170,7 +170,8 @@ export const BEASTS = {
   duskmantle: { stage: 2, temper: 'sly', idle: 4.0, look: 0.34, wings: 'bat', fall: 11.5, chin: 0.45 },
   eclipsar:   { stage: 3, temper: 'sly', idle: 4.8, look: 0.28, wings: 'bat', fall: 12.5, chin: 0.45, blink: 6.4 },
 };
-Object.keys(BEASTS).forEach((id) => { CLIP_HOOKS[id] = (root, profile, base, m) => beastClips(root, m, BEASTS[id]); });
+// (the older prototype sculpts behind the developer switch keep the clips they had)
+Object.keys(BEASTS).forEach((id) => { const was = CLIP_HOOKS[id]; CLIP_HOOKS[id] = (root, profile, base, m) => (m && m.ao && m.pivots ? beastClips(root, m, BEASTS[id]) : was ? was(root, profile, base, m) : base); });
 // the viewer opens on the approved sheet's three-quarter view
 Object.assign(VIEW_YAW, { lumifern: -0.85, solarbloom: -0.95, aurelith: -0.7, umbrit: -0.95, duskmantle: -0.95, eclipsar: -0.75 });
 Object.assign(LIVING, {

@@ -283,7 +283,9 @@ export function living(actor, calm) {
       const k = (cfg.base + (still ? 0 : cfg.amp * Math.sin(t * cfg.rate * Math.PI))) * (1 + flare * 0.6) * (1 - dim);
       glows.forEach((m) => m.color.setScalar(k));
       for (let i = 0; i < lids.length; i++) lids[i].visible = lids[i].scale.y > 0.02;
-      if (!still) for (let i = 0; i < spins.length; i++) spins[i].rotation.y += dt * (spins[i].name === 'halo' ? 0.9 : 0.32) * (cfg.spin || 1);
+      // drift: loose blocks sway where they float (or go round, for the few that are a true ring or swirl); crests stay put
+      if (cfg.drift) { for (let i = 0; i < spins.length; i++) { const o = spins[i], w = cfg.drift === 'round' ? t * 0.5 : o.name === 'aura' ? 0.2 * Math.sin(t * 0.9) : 0; if (w) o.rotation.y = w; } }
+      else if (!still) for (let i = 0; i < spins.length; i++) spins[i].rotation.y += dt * (spins[i].name === 'halo' ? 0.9 : 0.32) * (cfg.spin || 1);
       if (ground) { const p = still ? 0 : Math.sin(t * cfg.rate * 0.8); ground.material.opacity = (cfg.ground === 'ring' ? 0.42 + p * 0.12 + flare * 0.3 : 0.36 + p * 0.05) * (1 - dim * 0.8); if (cfg.ground === 'pool') ground.scale.setScalar(1 + p * 0.05 + dim * 0.25); }
     },
     dispose() { if (ground) { ground.removeFromParent(); ground.geometry.dispose(); ground.material.dispose(); } },

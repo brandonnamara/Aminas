@@ -1,6 +1,6 @@
 // Phase 8B real-browser test (Chromium + Playwright, SwiftShader software WebGL; NOT a phone).
-// The rest of the roster (58 forms in 20 lines) gets the Phase 8 treatment: each is rigged in parts from exactly the
-// blocks it had in Phase 8 (2D portraits unchanged), built in 3D as one skinned mesh, with its own idle, quirk,
+// The rest of the original roster (58 forms in 20 lines): each is sculpted in parts from exactly the blocks pinned for
+// it, built in 3D as one skinned mesh (plus glow, plus glass), with its own idle, quirk,
 // attack, special, reactions, victory and defeat (stage-aware: Monster / Monster II / Monster III), choreography for
 // every roster move, and its own voice. The three showcase monsters are covered by browser-showcase8.test.js.
 // Run: node tests/browser-roster8b.test.js
@@ -8,9 +8,11 @@ const { chromium } = require('playwright'); const serve = require('./server');
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('FAIL  ' + m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const TRIO = ['umbrit', 'cannonis', 'aimza', 'aimza2', 'aimza3'];
-// Phase 8 block hashes (position, colour and glow of every block, as drawn in 2D) of every roster form, taken from the
-// approved Phase 8 build (5e48592). Phase 8B must not change a single block.
-const PHASE8 = { lumifern: 'e099b520/480', solarbloom: 'a86d7785/1227', aurelith: '72dae93b/2404', duskmantle: '87935860/2358', eclipsar: 'df21f60d/4160', reefback: '2d1dc513/6628', shellfin: 'c175aa50/11331', kairyu: '55d33337/1681', tidalong: '3821b234/2939', oceanfang: '259b91f4/4934', aquaflora: 'cccfcb0c/902', aquaflora2: '6024e828/1355', aquaflora3: 'd1f3b812/2974', gaiaroki: '834e614b/1693', terraki: '24fd8064/2991', rockraki: 'bdb0b768/5165', pyrocell: '40d6358d/723', pyroforge: '11fe542f/1219', pyrocore: 'e05e0f21/2327', acinus: '8687ff3f/1905', berrant: '75454a5e/3661', calyxar: '7c60004e/6366', sylvaneer: 'b7aec06b/1247', sylvaneer2: '42c5c687/2019', sylvaneer3: 'e015b0bf/3105', terraflora: 'f69885f8/889', terraflora2: '70b38142/867', terraflora3: '3979186c/2043', emberix: '8d983fb7/1244', flaremon: '333b5801/2205', infernox: '49b0d397/3609', pyrokai: '411cdf4c/1669', emberkai: '62a374cb/2902', infernokai: '14eb292/4844', igniflare: 'c01df6c5/710', pyronix: '2b011b6c/1956', ignivor: '8501d809/3641', pyrospark: 'a69b6c14/358', pyrohawk: 'e7049e7a/774', pyrophoenix: '9e55a28c/1589', zephyr: '9573f9b6/826', aeolus: '53157e95/1857', stormbringer: 'ca70bd7d/3337', voltar: 'bed26591/526', voltar2: 'cc764c03/1001', voltar3: '3311514e/2025', zeep: 'c0750742/802', zeep2: '7f038d8a/2180', zeep3: 'db68b437/4692', lumi: 'b54816a6/685', lumi2: '920feb7a/1471', lumi3: '66f917ff/2866', meta1: '25e42829/411', meta2: 'f30f0a46/670', meta: '8f655d17/1073', atem1: 'cab9f37a/766', atem2: '930bcf97/1143', atem: '8d601835/1871' };
+// Block fingerprints (position, colour and glow of every block, as drawn in 2D) of the approved Pixel Bestiary sculpts,
+// written by tools/pin-models.js. They replaced the Phase 8 ones when the owner had every model sculpted again; from
+// here on not a single block may change without that file changing too.
+const TRIO_IDS = TRIO, PINNED = require('./fixtures/bestiary-models.json'), LINES63 = require('./fixtures/roster-pins.json').lines;
+const PHASE8 = {}; Object.keys(LINES63).forEach((l) => LINES63[l].forEach((id) => { if (TRIO_IDS.indexOf(id) < 0) PHASE8[id] = PINNED[id].blocks; }));
 const IDS = Object.keys(PHASE8);
 const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', 'heal', 'guard', 'victory', 'defeat', 'move'];
 
@@ -23,9 +25,9 @@ const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', '
 
   /* ================= 1. models: same blocks, rigged in parts, one skinned mesh, the full clip set ================= */
   const md = await page.evaluate(async ({ IDS, TRIO }) => {
-    const C = await import('/src/3d/creature3d.js'); const SC = await import('/src/3d/showcase.js'); const RO = await import('/src/3d/roster.js');
+    const C = await import('/src/3d/creature3d.js'); const SC = await import('/src/3d/showcase.js'); const RO = await import('/src/3d/roster.js'); await import('/src/3d/runtime.js');
     const h = (str) => { let a = 2166136261 >>> 0; for (let i = 0; i < str.length; i++) { a ^= str.charCodeAt(i); a = Math.imul(a, 16777619) >>> 0; } return a.toString(16); };
-    const out = { forms: {}, roster: Object.keys(A.Data.SPECIES).filter((id) => TRIO.indexOf(id) < 0), rosterIds: RO.ROSTER_IDS.slice(), lines: {} };
+    const out = { forms: {}, roster: Object.keys(A.Data.SPECIES).filter((id) => !A.Data.SPECIES[id].added && TRIO.indexOf(id) < 0), rosterIds: RO.ROSTER_IDS.slice(), lines: {} };
     for (const id of IDS) {
       const sp = A.Data.SPECIES[id], m = A.Voxel.model(sp.art.vox, sp.art.st), rows = [];
       m.v.forEach((v, k) => rows.push(k + ':' + v.c + ':' + (v.g || 0))); rows.sort();
@@ -33,10 +35,10 @@ const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', '
       const pz = (c) => { const t = c && c.tracks.find((x) => x.name === 'rig.position'); if (!t) return null; let b = -1e9, bt = 0; for (let i = 0; i < t.times.length; i++) if (t.values[i * 3 + 2] > b) { b = t.values[i * 3 + 2]; bt = t.times[i]; } return bt; };
       const sig = (n) => { const c = clip(n); return c ? h(c.tracks.map((t) => t.name + ':' + Array.from(t.values).map((x) => x.toFixed(2)).join(',')).join('|')) : ''; };
       let skinned = 0, bones = 0, other = 0; r.root.traverse((o) => { if (o.isSkinnedMesh) skinned++; else if (o.isMesh) other++; if (o.isBone) bones++; });
-      out.forms[id] = { line: sp.line, stage: sp.stage, name: sp.name, hash: h(rows.join('|')) + '/' + rows.length, rig: !!(m.rig && m.rig.done), pivots: Object.keys(m.pivots || {}).length,
+      out.forms[id] = { line: sp.line, stage: sp.stage, name: sp.name, hash: h(rows.join('|')) + '/' + rows.length, glass: [...m.v.values()].some((v) => v.t), own: new Set([...m.v.values()].map((v) => v.p).filter(Boolean)).size, pivots: Object.keys(m.pivots || {}).length,
         ok: v.ok, errors: v.errors, tris: v.info.tris, meshes: v.info.meshes, skinned, other, bones, parts: r.root.userData.parts || [], clips: r.clips.map((c) => c.name),
         atk: pz(clip('attack')), sp: pz(clip('special')), dur: Object.fromEntries(r.clips.map((c) => [c.name, +c.duration.toFixed(3)])), ms: Math.round(ms),
-        eyes: m.rig ? m.rig.eyes.length : 0, hidden: m.hid ? m.hid.size : 0, lidsIn2D: [...m.v.values()].some((x) => /^lid/.test(x.p || '')),
+        eyes: m.hid ? new Set([...m.hid.values()].map((v) => v.p).filter((x) => /^lid/.test(x || ''))).size : 0, hidden: m.hid ? m.hid.size : 0, lidsIn2D: [...m.v.values()].some((x) => /^lid/.test(x.p || '')),
         blinkTracks: (clip('blink') || { tracks: [] }).tracks.map((t) => t.name), hook: !!C.CLIP_HOOKS[id], living: !!SC.LIVING[id], view: SC.VIEW_YAW[id],
         sig: { idle: sig('idle'), attack: sig('attack'), special: sig('special'), victory: sig('victory'), defeat: sig('defeat'), move: sig('move'), hit: sig('hit') } };
       r.root.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
@@ -47,10 +49,10 @@ const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', '
   const F = md.forms, bad = (fn) => IDS.filter((id) => !fn(F[id], id));
   ok(md.roster.length === 58 && IDS.every((id) => md.roster.includes(id)), 'the roster outside the three showcase monsters is 58 forms in 20 lines, all covered (' + md.roster.length + ')');
   ok(md.rosterIds.length === 58 && IDS.every((id) => md.rosterIds.includes(id)), 'every one of the 58 has the Phase 8B treatment registered (animation hook, viewer angle, living details)');
-  ok(bad((f, id) => f.hash === PHASE8[id]).length === 0, 'every form keeps exactly the blocks it had in Phase 8 (silhouette, colours, glow): 2D portraits, cards and island critters are unchanged' + bad((f, id) => f.hash === PHASE8[id]).map((id) => ' ' + id + ' ' + F[id].hash).join(''));
-  ok(bad((f) => f.rig && f.pivots >= 4).length === 0, 'every form is rigged in parts by its body plan (4 to ' + Math.max(...IDS.map((id) => F[id].pivots)) + ' moving parts and points each)' + bad((f) => f.rig && f.pivots >= 4).map((id) => ' ' + id + ' ' + F[id].pivots).join(''));
+  ok(bad((f, id) => f.hash === PHASE8[id]).length === 0, 'every form is exactly the approved sculpt, block for block (silhouette, colours, glow), so portraits, cards and island critters match it' + bad((f, id) => f.hash === PHASE8[id]).map((id) => ' ' + id + ' ' + F[id].hash).join(''));
+  ok(bad((f) => f.own >= 4 && f.pivots >= 4).length === 0, 'every form is rigged in parts by its body plan (4 to ' + Math.max(...IDS.map((id) => F[id].pivots)) + ' moving parts and points each)' + bad((f) => f.own >= 4 && f.pivots >= 4).map((id) => ' ' + id + ' ' + F[id].pivots).join(''));
   ok(bad((f) => f.ok).length === 0, 'all 58 validate in 3D: rig, size, clip lengths, rest pose at the end of every clip, face to the front' + bad((f) => f.ok).map((id) => ' ' + id + ': ' + F[id].errors.join('; ')).join(''));
-  ok(bad((f) => f.skinned >= 1 && f.skinned <= 2 && f.other === 0).length === 0, 'each is one skinned mesh (plus one for its glowing blocks): no extra draw calls for its parts' + bad((f) => f.skinned >= 1 && f.skinned <= 2 && f.other === 0).map((id) => ' ' + id + ' ' + F[id].skinned + '+' + F[id].other).join(''));
+  ok(bad((f) => f.skinned >= 1 && f.skinned <= (f.glass ? 3 : 2) && f.other === 0).length === 0, 'each is one skinned mesh (plus one for its glowing blocks, plus one for glass where it has any): no extra draw calls for its parts' + bad((f) => f.skinned >= 1 && f.skinned <= (f.glass ? 3 : 2) && f.other === 0).map((id) => ' ' + id + ' ' + F[id].skinned + '+' + F[id].other).join(''));
   ok(bad((f) => f.tris <= 20000).length === 0, 'triangles within the Phase 8 budget of 20,000 (largest ' + Math.max(...IDS.map((id) => F[id].tris)) + ')');
   ok(bad((f) => f.ms < 1500).length === 0, 'each builds quickly enough to open without a stall (slowest ' + Math.max(...IDS.map((id) => F[id].ms)) + ' ms here, software rendering)');
   ok(bad((f) => CLIPS.every((c) => f.clips.includes(c))).length === 0, 'each has the full bespoke clip set: idle, blink, ready, attack, special, hit, big hit, heal, guard, victory, defeat, move');
@@ -74,7 +76,7 @@ const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', '
   ok(full.length === 18 && full.every((ln) => { const [a, b, c] = byLine[ln].map((id) => F[id].dur.idle); return a < b && b < c; }), 'evolution: in every full line the later forms breathe and move with more weight (idle cycle I < II < III: ' + full.slice(0, 3).map((ln) => byLine[ln].map((id) => F[id].dur.idle.toFixed(1)).join('<')).join(', ') + ' …)');
   const nm = await page.evaluate(() => { const L = {}; Object.values(A.Data.SPECIES).forEach((s) => { (L[s.line] = L[s.line] || [])[s.stage - 1] = s.name; }); return L; });
   const conv = Object.keys(nm).filter((ln) => nm[ln].length === 3 && !(nm[ln][1] === nm[ln][0] + ' II' && nm[ln][2] === nm[ln][0] + ' III'));
-  ok(Object.keys(nm).length === 21 && conv.length === 0, 'evolution names keep the convention Monster / Monster II / Monster III in all 21 lines: ' + nm.lumi.join(' / ') + ', ' + nm.pyrocell.join(' / ') + conv.map((ln) => ' broken: ' + nm[ln].join(' / ')).join(''));
+  ok(Object.keys(nm).length === 106 && conv.length === 0, 'evolution names keep the convention Monster / Monster II / Monster III in all 106 lines: ' + nm.lumi.join(' / ') + ', ' + nm.pyrocell.join(' / ') + conv.map((ln) => ' broken: ' + nm[ln].join(' / ')).join(''));
 
   /* ================= 3. the parts really move ================= */
   const mv = await page.evaluate(async (IDS) => {

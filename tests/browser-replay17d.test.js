@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   await ev(() => { const s = A.State.newGame(), R = A.Rules, D = A.Data; s.phase = 'play'; s.introDone = true; s.avatar = { made: true, name: 'Rowan', look: null }; s.starter = 'lumifern';
     s.settings.sfx = false; s.settings.music = false; A.Perf.reportSlow = () => {}; A.Perf.autoSaver = false;
     ['hollow', 'tidegate', 'moonshrine', 'hatchery'].forEach((k) => { s.struct[k] = true; Object.assign(s.buildings[k], { level: 1, state: 'built' }); });
-    ['lumifern', 'acinus', 'kairyu', 'cannonis', 'gaiaroki'].forEach((sp, i) => R.addAmina(s, sp, i ? 12 : 14)); R.addAmina(s, 'terraflora', 12); R.addAmina(s, 'sylvaneer', 12);
+    ['lumifern', 'acinus', 'kairyu', 'cannonis', 'gaiaroki'].forEach((sp, i) => R.addAmina(s, sp, i ? 12 : 14)); R.addAmina(s, 'berrant', 12); R.addAmina(s, 'sylvaneer', 12);
     s.dungeon.forgottenroad = { clears: 1, floors: D.DUNGEONS.forgottenroad.sections.map(() => true), next: 0 }; s.dungeon.gatheringhall = { clears: 1, floors: D.DUNGEONS.gatheringhall.sections.map(() => true), next: 0 };
     s.res.gold = 2000; s.res.food = 500; s.res.gems = 20; A.State.state = s; R.drain(); A.State.save(); A.UI.showIsland(true); });
   await until(() => !!document.querySelector('#world')); await sleep(500); await tidy();
@@ -55,10 +55,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   const pick = await ev(() => document.querySelector('.pp-ch17').textContent);
   ok(/Optional challenges/.test(pick) && /Flawless/.test(pick), 'the party picker for a replay shows the challenges too');
   await shot('picker-challenges'); await tidy();
-  // a full replay with three Nature Aminas, no faints: the result card shows the two challenges
+  // a full replay with three Grass Aminas, no faints: the result card shows the two challenges
   const out = await ev(() => { const s = A.State.state, R = A.Rules, u = s.aminas.filter((a) => A.Data.SPECIES[a.sp].el === 'nature').map((a) => a.uid).slice(0, 3); R.startRun(s, 'gatheringhall', u, { from: 0 }); let o; do { const b = R.createBattle(s, () => 0.5); b.foes.forEach((f) => (f.hp = 0)); b.enemy.hp = 0; b.over = true; b.result = 'win'; o = R.resolveBattle(s, b); } while (s.run && o.win); A.UI.B = null; A.UI.victory(o); return { fresh: o.challenges && o.challenges.fresh, reward: o.reward }; });
   await until(() => /Challenges complete/.test(document.body.textContent));
-  ok(out.fresh && out.fresh.join() === 'flawless,kindred', 'a flawless replay with three Nature Aminas completes Flawless and One element');
+  ok(out.fresh && out.fresh.join() === 'flawless,kindred', 'a flawless replay with three Grass Aminas completes Flawless and One element');
   ok(await ev(() => /Challenges complete: Flawless, One element/.test(document.querySelector('.v-spoils').textContent)), 'the result card names them in their own reward group, beside the normal replay reward');
   await shot('result-challenges'); await tidy();
 

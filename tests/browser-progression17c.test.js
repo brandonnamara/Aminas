@@ -25,7 +25,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   ok(mv.length === 3 && /Leaf Guard/.test(mv[2].t) && /Kept from Acinus/.test(mv[2].t) && /Lv 1/.test(mv[2].t) && /Blocks 50%/.test(mv[2].t), 'Berrant’s moves tab shows a third row: Leaf Guard, kept from Acinus, Lv 1, its effect and next level');
   await ev(() => document.querySelector('.moves .mv[data-slot="2"]').scrollIntoView({ block: 'end' })); await sleep(300); await shot('moves-kept'); await ev(() => document.querySelector('.moves .mv[data-slot="2"] [data-act="mvUp"]').click()); await sleep(500);
   const up = await ev(() => ({ lv: A.State.state.aminas.find((a) => a.sp === 'berrant').mv[2], ess: A.Rules.Essence.get(A.State.state, 'nature'), row: document.querySelector('.moves .mv[data-slot="2"]').textContent }));
-  ok(up.lv === 2 && up.ess === 2 && /Lv 2/.test(up.row), 'upgrading it there spends 10 Nature Essence once and shows Lv 2');
+  ok(up.lv === 2 && up.ess === 2 && /Lv 2/.test(up.row), 'upgrading it there spends 10 Grass Essence once and shows Lv 2');
   await ev(() => document.querySelector('.moves .mv[data-slot="2"]').scrollIntoView({ block: 'end' })); await sleep(300); await shot('moves-kept-upgraded');
   const exBtn = await ev(() => !!document.querySelector('.moves .mv[data-slot="2"] [data-act="essEx"]'));
   ok(exBtn, 'short of essence for the next level: an "Exchange gems" button beside it');
@@ -45,7 +45,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const SHOTS = proce
   await ev(() => document.querySelectorAll('[data-act="releaseAsk"]')[1].scrollIntoView({ block: 'center' })); await sleep(700); await shot('duplicates');
   await ev(() => document.querySelectorAll('[data-act="releaseAsk"]')[1].click()); await until(() => !!document.querySelector('.rel17'));
   const rel = await ev(() => document.querySelector('.rel17').closest('.overlay, .modal, .sheet').textContent.replace(/\s+/g, ' '));
-  ok(/Lv 5/.test(rel) && /7 Nature Essence/.test(rel) && /Codex keeps Acinus/.test(rel) && /Keep it/.test(rel), 'the release sheet: which one, what it gives (7 Nature Essence), that the Codex keeps Acinus');
+  ok(/Lv 5/.test(rel) && /7 Grass Essence/.test(rel) && /Codex keeps Acinus/.test(rel) && /Keep it/.test(rel), 'the release sheet: which one, what it gives (7 Grass Essence), that the Codex keeps Acinus');
   await sleep(700); await shot('release-confirm');
   const n0 = await ev(() => A.State.state.aminas.length);
   await ev(() => document.querySelector('#rel-go').click()); await sleep(400);

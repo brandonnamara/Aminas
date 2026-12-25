@@ -8,6 +8,9 @@ const { chromium } = require('playwright'); const serve = require('./server');
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('FAIL  ' + m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const IDS = ['lumifern', 'solarbloom', 'aurelith', 'igniflare', 'pyronix', 'ignivor', 'atem1', 'atem2', 'atem'];
+// blocks and moving parts of the Phase 8 models these prototypes were made to refine (the comparison below is with those;
+// the game's own models are the Pixel Bestiary sculpts now, pinned in tests/fixtures/bestiary-models.json)
+const WAS = { lumifern: [480, 4], solarbloom: [1227, 7], aurelith: [2404, 9], igniflare: [710, 10], pyronix: [1956, 10], ignivor: [3641, 10], atem1: [766, 9], atem2: [1143, 9], atem: [1871, 9] }, PINNED = require('./fixtures/bestiary-models.json');
 const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', 'heal', 'guard', 'victory', 'defeat', 'move'];
 
 (async () => {
@@ -23,7 +26,7 @@ const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', '
     for (const id of IDS) { const sp = A.Data.SPECIES[id], r = C.buildVoxel(sp), m = A.Voxel.model(sp.art.vox, sp.art.st); o.forms[id] = { proto: r.root.userData.proto15, vox: sp.art.vox, blocks: m.v.size, active: A.Proto15.active(id) }; r.root.traverse((x) => { if (x.geometry) x.geometry.dispose(); }); }
     o.artVox = Object.values(A.Data.SPECIES).filter((s) => /15$/.test(s.art.vox)).length; return o; }, IDS);
   ok(!off.enabled && IDS.every((id) => !off.forms[id].active && off.forms[id].proto === false), 'the prototype switch is off by default: every form builds its production model');
-  ok(off.artVox === 0 && off.forms.lumifern.blocks === 480 && off.forms.ignivor.blocks === 3641 && off.forms.atem.blocks === 1871, 'species data still points at the production sculpts (Lumifern 480, Ignivor 3,641, Atem 1,871 blocks), so portraits, cards and island critters are unchanged');
+  ok(off.artVox === 0 && IDS.every((id) => off.forms[id].blocks === +PINNED[id].parts.split(':')[0]), 'species data still points at the production sculpts (' + ['lumifern', 'ignivor', 'atem'].map((id) => id + ' ' + off.forms[id].blocks).join(', ') + ' blocks), so portraits, cards and island critters are unchanged');
 
   /* ================= 2. the prototype models ================= */
   const md = await page.evaluate(async (IDS) => {
@@ -43,8 +46,8 @@ const CLIPS = ['idle', 'blink', 'ready', 'attack', 'special', 'hit', 'hitBig', '
   ok(bad((p) => p.ok).length === 0, 'all nine prototype forms validate in 3D: rig, size, feet on the ground, centred, face to the front, every clip back at rest' + bad((p) => p.ok).map((id) => ' ' + id + ': ' + md[id].p.errors.join('; ')).join(''));
   ok(bad((p) => p.tris <= 20000).length === 0, 'triangles within the 20,000 budget for part-built models (largest ' + Math.max(...IDS.map((id) => md[id].p.tris)) + ', Ignivor)');
   ok(bad((p) => p.skinned >= 1 && p.skinned <= 2 && p.other === 0).length === 0, 'each is one skinned mesh plus one for its glowing blocks: the same two draw calls as before');
-  ok(bad((p, c) => p.blocks > c.blocks * 1.15).length === 0, 'every prototype is built from more, finer blocks than its current model (' + IDS.map((id) => id + ' ' + md[id].c.blocks + '→' + md[id].p.blocks).join(', ') + ')');
-  ok(bad((p, c) => p.parts.length > c.parts.length).length === 0, 'and has more moving parts (' + IDS.map((id) => md[id].c.parts.length + '→' + md[id].p.parts.length).join(', ') + ')');
+  ok(bad((p, c, id) => p.blocks > WAS[id][0] * 1.15).length === 0, 'every prototype is built from more, finer blocks than the Phase 8 model it refined (' + IDS.map((id) => id + ' ' + WAS[id][0] + '→' + md[id].p.blocks).join(', ') + ')');
+  ok(bad((p, c, id) => p.parts.length > WAS[id][1]).length === 0, 'and has more moving parts (' + IDS.map((id) => WAS[id][1] + '→' + md[id].p.parts.length).join(', ') + ')');
   ok(['earTipL', 'earTipR'].every((n) => md.lumifern.p.parts.includes(n)) && md.aurelith.p.parts.includes('wingL') && md.aurelith.p.parts.includes('wheel'), 'Lumifern: leaf ears with tips that move on their own; Lumifern III keeps its flying leaves and gains the sun-wheel');
   ok(['neck', 'jaw', 'wingTipL', 'wingTipR', 'tail', 'tail2', 'tail3'].every((n) => md.ignivor.p.parts.includes(n)) && md.igniflare.p.parts.includes('tail2'), 'Igniflare: a neck, a jaw, wings that fold at the tip, and a tail in three segments');
   ok(['torso', 'foreL', 'foreR', 'shinL', 'shinR', 'ring'].every((n) => md.atem.p.parts.includes(n)), 'Atem: a torso that turns on the waist, elbows, knees and the ring behind its head');

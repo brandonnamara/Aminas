@@ -156,7 +156,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /* ---------- wallet ---------- */
   await page.click('.pill.res'); await page.waitForSelector('.wallet');
-  ok(await ev(() => document.querySelectorAll('.wallet .wrow').length === 12), 'the wallet lists gold, food, gems and nine essences');
+  ok(await ev(() => document.querySelectorAll('.wallet .wrow').length === 13), 'the wallet lists gold, food, gems and ten essences');
   await calm();
 
   /* ---------- dungeon battle scenery ---------- */

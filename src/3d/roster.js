@@ -462,7 +462,9 @@ export const ROSTER_IDS = [];
    cannon, so Emberix's frost-blue Ember Flick and Igniflare's orange one look like theirs. Effects are built from
    cubes and scaled down with Battery Saver and Reduce Motion (fx.scale()). */
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), rnd = (k) => (Math.random() - 0.5) * k;
-const palOf = (api, who) => (persona(api.slot(who).spId) || {}).fx || ['#ffffff', '#cfd8e6', '#9fb0c8'];
+export const LINE_FX = {};   // move colours of lines without a persona here (the breeding roster fills it: src/3d/uncommon.js)
+const lineOf = (id) => ((window.A.Data.SPECIES[id] || {}).line);
+const palOf = (api, who) => (persona(api.slot(who).spId) || {}).fx || LINE_FX[lineOf(api.slot(who).spId)] || ['#ffffff', '#cfd8e6', '#9fb0c8'];
 const spot = (api, w) => api.slot(w).group.position.clone(), sz = (api, w) => api.slot(w).group.scale.x;
 const N = (api, n) => Math.max(2, Math.round(n * api.fx.scale()));
 // motes along a straight line, appearing in sequence (a streak); a parabolic arc; a ring around a point
@@ -477,7 +479,30 @@ function ringAt(api, c, r, cols, n, vel, o) { o = o || {}; n = N(api, n);
 function drain(api, who, tgt, cols, n) { const a = api.chest(tgt), b = api.chest(who); n = N(api, n);
   for (let i = 0; i < n; i++) api.at(i * 0.02, () => { const p = a.clone().add(V3(rnd(0.3), rnd(0.3), rnd(0.3))); api.fx.spawn(p, b.clone().sub(p).multiplyScalar(1 / 0.32).add(V3(0, 0.4, 0)), { color: cols[i % cols.length], life: 0.34, size: 0.05, grav: 1.2, spin: 2 }); });
   api.at(0.36, () => api.fx.glow(api.chest(who), cols[1], 1.0, 0.4)); }
+// a jagged bolt from a to b
+function bolt(api, a, b, cols, o) { o = o || {}; const n = o.n || 6; let p = a.clone(); for (let i = 1; i <= n; i++) { const q = a.clone().lerp(b, i / n); if (i < n) q.add(V3(rnd(o.k || 0.3), rnd(o.k || 0.3), rnd(o.k || 0.3))); streak(api, p, q, cols, 4, { life: o.life || 0.16, size: o.size || 0.045, j: 0.02 }); p = q; } }
 const R_ = {
+  /* ---- electric (Pentric and the Electric families) ---- */
+  // Spark Jolt: static crackles over it, then one jagged bolt snaps across
+  sparkjolt(api, who) { const c = palOf(api, who), tgt = api.other(who);
+    api.at(0.16, () => api.fx.burst(api.chest(who), ['#ffffff', c[0], c[2]], 7, { speed: 1.1, life: 0.22, size: 0.035, grav: 0 }));
+    api.at(0.36, () => bolt(api, api.from(who, 'mouth'), api.chest(tgt), ['#ffffff', c[2], c[0]]));
+    api.at(0.46, () => { api.fx.glow(api.chest(tgt), c[2], 0.9, 0.2); api.fx.burst(api.chest(tgt), ['#ffffff', c[0], c[1]], 9, { speed: 1.8, life: 0.28, size: 0.04, grav: 0.6 }); }); },
+  // Volt Snap: a charge closes in on it, a forked bolt leaps out, and the foe is left crackling
+  voltsnap(api, who) { const c = palOf(api, who), tgt = api.other(who);
+    api.at(0.08, () => ringAt(api, api.chest(who), 0.7 * sz(api, who), [c[0], c[2], '#ffffff'], 14, (a) => V3(-Math.cos(a) * 1.7, 0, -Math.sin(a) * 1.4), { life: 0.3 }));
+    api.at(0.38, () => { const m = api.from(who, 'mouth'), b = api.chest(tgt); bolt(api, m, b.clone().add(V3(0, 0.16, 0)), ['#ffffff', c[0]]); bolt(api, m, b.clone().add(V3(0, -0.16, 0)), ['#ffffff', c[1], c[2]]); });
+    for (let k = 0; k < 3; k++) api.at(0.48 + k * 0.07, () => { const p = api.chest(tgt), r = 0.3 * sz(api, tgt); bolt(api, p.clone().add(V3(-r, rnd(0.4), rnd(0.3))), p.clone().add(V3(r, rnd(0.4), rnd(0.3))), ['#ffffff', c[0]], { n: 4, k: 0.18, life: 0.12, size: 0.035 }); }); },
+  // Arc Rush: it runs with the lightning; arcs jump along the ground behind it and close round the foe
+  arcrush(api, who) { const c = palOf(api, who), tgt = api.other(who), a = spot(api, who).setY(0.22), b = spot(api, tgt).setY(0.22);
+    for (let i = 0; i < 5; i++) api.at(0.18 + i * 0.04, () => bolt(api, a.clone().lerp(b, i / 5), a.clone().lerp(b, (i + 1) / 5).add(V3(0, rnd(0.3), 0)), ['#ffffff', c[0], c[2]], { n: 3, k: 0.2, life: 0.24 }));
+    api.at(0.42, () => { ringAt(api, api.chest(tgt), 0.34 * sz(api, tgt), ['#ffffff', c[0], c[1]], 16, (t) => V3(-Math.sin(t) * 1.8, 0.2, Math.cos(t) * 1.6), { life: 0.35, flat: 0.9 }); api.fx.shockwave(spot(api, tgt), c[0], 1.5); });
+    api.at(0.46, () => api.fx.burst(api.chest(tgt), ['#ffffff', c[0], c[1], c[2]], 14, { speed: 2.1, life: 0.35, size: 0.045, grav: 0.8 })); },
+  // Thunderhead: a storm cloud folds together over the foe and strikes three times
+  thunderhead(api, who) { const c = palOf(api, who), tgt = api.other(who), top = spot(api, tgt).add(V3(0, 1.55 * api.slot(tgt).group.scale.y, 0));
+    for (let k = 0; k < 2; k++) api.at(0.1 + k * 0.1, () => ringAt(api, top, 0.4 + k * 0.12, ['#3a3f5c', '#565d80', '#2a2e46'], 14, (a) => V3(-Math.cos(a) * 0.5, 0, -Math.sin(a) * 0.5), { life: 0.6, size: 0.11, flat: 0.8 }));
+    [0.36, 0.42, 0.5].forEach((t, i) => api.at(t, () => { const s0 = top.clone().add(V3((i - 1) * 0.24, 0, rnd(0.2))); bolt(api, s0, i === 1 ? api.chest(tgt) : spot(api, tgt).add(V3((i - 1) * 0.3, 0.06, 0)), ['#ffffff', c[2], c[0]], { k: 0.26, size: 0.055, life: 0.18 }); api.fx.glow(api.chest(tgt), '#ffffff', 1.2 + i * 0.15, 0.12); }));
+    api.at(0.5, () => { api.fx.shockwave(spot(api, tgt), c[0], 1.8); api.fx.burst(api.chest(tgt), ['#ffffff', c[0], c[1]], 18, { speed: 2.2, life: 0.4, size: 0.05, grav: 0.6 }); }); },
   /* ---- light (Lumifern, Lumi) ---- */
   // Glow Pulse: light gathers at the mouth, a soft orb crosses, a ring of light opens on the foe
   glowpulse(api, who, info) { const c = palOf(api, who), tgt = api.other(who);

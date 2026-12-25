@@ -997,12 +997,34 @@ export function cloneCreature(src) {
     o.bind(ns, o.bindMatrix); });
   return dst;
 }
+// The shape an outline is made from. The outline used to be a second copy of the whole creature, so every triangle was
+// drawn twice; a line around the edge does not need every block. Blocks are taken two by two by two, each such cell cut
+// to what it really holds (so the line still hugs the creature), and only faces open to the air are kept: about a sixth
+// of the triangles. bones: part name -> bone index.
+function outlineShape(m, bones) {
+  const cells = new Map(), F = Math.floor;
+  m.v.forEach((v, k) => { const q = k.split(','), x = +q[0], y = +q[1], z = +q[2], key = F(x / 2) + ',' + F(y / 2) + ',' + F(z / 2), n = v.p || 'core'; let e = cells.get(key);
+    if (!e) cells.set(key, e = { at: [F(x / 2), F(y / 2), F(z / 2)], lo: [x, y, z], hi: [x + 1, y + 1, z + 1], parts: {} }); const p = [x, y, z];
+    for (let i = 0; i < 3; i++) { if (p[i] < e.lo[i]) e.lo[i] = p[i]; if (p[i] + 1 > e.hi[i]) e.hi[i] = p[i] + 1; } e.parts[n] = (e.parts[n] || 0) + 1; });
+  const planes = new Map(), pos = [], si = [], idx = [];
+  cells.forEach((e) => { const part = Object.keys(e.parts).reduce((a, b) => (e.parts[b] > e.parts[a] ? b : a)), bi = bones[part] || 0;
+    for (let d = 0; d < 3; d++) for (const sgn of [1, -1]) { const n = e.at.slice(); n[d] += sgn; if (cells.has(n.join(','))) continue; const at = sgn > 0 ? e.hi[d] : e.lo[d], key = bi + '|' + d + '|' + sgn + '|' + at; let pl = planes.get(key);
+      if (!pl) planes.set(key, pl = { bi, d, sgn, at, c: new Map() }); pl.c.set(e.at[(d + 1) % 3] + ',' + e.at[(d + 2) % 3], e); } });
+  planes.forEach((pl) => { const { d, sgn, at, c } = pl, u = (d + 1) % 3, v = (d + 2) % 3, list = [...c.values()].sort((a, b) => a.at[v] - b.at[v] || a.at[u] - b.at[u]);
+    list.forEach((e0) => { const i = e0.at[u], j = e0.at[v]; if (!c.has(i + ',' + j)) return; let w = 1, h = 1; while (c.has((i + w) + ',' + j)) w++;
+      grow: for (; ; h++) for (let q = 0; q < w; q++) if (!c.has((i + q) + ',' + (j + h))) break grow;
+      let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (let y = 0; y < h; y++) for (let q = 0; q < w; q++) { const k = (i + q) + ',' + (j + y), e = c.get(k); u0 = Math.min(u0, e.lo[u]); u1 = Math.max(u1, e.hi[u]); v0 = Math.min(v0, e.lo[v]); v1 = Math.max(v1, e.hi[v]); c.delete(k); }
+      const base = pos.length / 3; [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].forEach(([a, b]) => { const p = [0, 0, 0]; p[d] = at; p[u] = a; p[v] = b; pos.push(p[0], p[1], p[2]); si.push(pl.bi, 0, 0, 0); });
+      if (sgn > 0) idx.push(base, base + 1, base + 2, base, base + 2, base + 3); else idx.push(base, base + 2, base + 1, base, base + 3, base + 2); }); });
+  const g = new THREE.BufferGeometry(), sw = new Float32Array(si.length); for (let i = 0; i < sw.length; i += 4) sw[i] = 1;
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx); return g;
+}
 // Phase 8B: an outline shell for a skinned creature: the same geometry, each part inflated about its own centre
 // (as the Phase 7 per-mesh shells were), skinned to the same bones so it follows every pose.
 export function skinnedShell(mesh, s, mat) {
   const g = mesh.geometry; let shell = g.userData.shell;
   if (!shell || shell.s !== s) {
-    const geo = g.clone(), pos = geo.attributes.position, si = geo.attributes.skinIndex, C = g.userData.partCenters;
+    const geo = g.userData.outline ? g.userData.outline() : g.clone(), pos = geo.attributes.position, si = geo.attributes.skinIndex, C = g.userData.partCenters;
     for (let i = 0; i < pos.count; i++) { const b = si.getX(i) * 3; pos.setXYZ(i, C[b] + (pos.getX(i) - C[b]) * s, C[b + 1] + (pos.getY(i) - C[b + 1]) * s, C[b + 2] + (pos.getZ(i) - C[b + 2]) * s); }
     pos.needsUpdate = true; shell = g.userData.shell = { s, geo };
   }
@@ -1084,6 +1106,7 @@ export function buildVoxel(spec, o) {
       return geos.length ? mergeGeometries(geos) : null;
     };
     const solidG = build(false), glowG = build(true), glassG = m.hasGlass ? build('glass') : null;
+    if (m.ao && solidG) { solidG.userData.outline = () => outlineShape(m, index); if (glassG) glassG.userData.inOutline = true; }   // one light shell for all of it
     list.forEach((b, i) => { if (!counted[i]) { const pv = P[b.name], at = pv ? pv.at : [0, 0, 0]; centers[i * 3] = at[0]; centers[i * 3 + 1] = at[1]; centers[i * 3 + 2] = at[2]; } });
     const meshes = [];
     [[solidG, false], [glowG, true], [glassG, 'glass']].forEach(([g, gl]) => { if (!g) return; g.userData.partCenters = centers; const me = new THREE.SkinnedMesh(g, blockMat(gl)); me.name = 'parts' + (gl === 'glass' ? ':glass' : gl ? ':glow' : ':voxel'); me.frustumCulled = false; base.add(me); meshes.push(me); });
