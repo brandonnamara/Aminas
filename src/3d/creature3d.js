@@ -935,16 +935,29 @@ export { THREE };
 // Pixel Bestiary: glowPass may also be 'glass' (see-through panes, their own mesh); a face darkens a step or two when
 // blocks crowd it (m.ao), which is what makes fur, sockets and folds read as separate blocks. Three steps only, so
 // neighbouring faces still merge.
+// The blocks as a plain 3D table. Looking neighbours up by text key was most of the time spent building a creature.
+// buildVoxel keeps the tables for as long as it is meshing one creature.
+let tables = null;
+function tableOf(map) {
+  let t = tables && tables.get(map); if (t) return t;
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], list = [];
+  map.forEach((v, k) => { const q = k.split(','), p = [+q[0], +q[1], +q[2]]; for (let i = 0; i < 3; i++) { if (p[i] < lo[i]) lo[i] = p[i]; if (p[i] > hi[i]) hi[i] = p[i]; } list.push(p, v); });
+  if (!list.length) return () => undefined;
+  const X = lo[0], Y = lo[1], Z = lo[2], W = hi[0] - X + 1, H = hi[1] - Y + 1, D = hi[2] - Z + 1, a = new Array(W * H * D).fill(undefined);
+  for (let i = 0; i < list.length; i += 2) { const p = list[i]; a[p[0] - X + W * (p[1] - Y + H * (p[2] - Z))] = list[i + 1]; }
+  t = (x, y, z) => { x -= X; y -= Y; z -= Z; return x < 0 || y < 0 || z < 0 || x >= W || y >= H || z >= D ? undefined : a[x + W * (y + H * z)]; };
+  if (tables) tables.set(map, t); return t;
+}
 export function voxelGeometry(m, glowPass, part, src, bounds) {
   const pos = [], col = [], idx = [], c = new THREE.Color();
-  const map = src || m.v, K = (x, y, z) => x + ',' + y + ',' + z;
+  const map = src || m.v;
   let lo = m.min, hi = m.max;
   if (bounds) { lo = bounds[0]; hi = bounds[1]; }   // Phase 8B: a part only scans its own box
   else if (src) { lo = [1e9, 1e9, 1e9]; hi = [-1e9, -1e9, -1e9]; src.forEach((v, k) => { k.split(',').forEach((q, i) => { const n = +q; if (n < lo[i]) lo[i] = n; if (n > hi[i]) hi[i] = n; }); }); }
-  const raw = (x, y, z) => map.get(K(x, y, z));
+  const raw = tableOf(map);
   const get = part === undefined ? raw : (x, y, z) => { const a = raw(x, y, z); return a && (a.p || 'core') === part ? a : null; };
   const whole = m, shadeOn = !!m.ao && !src && glowPass === false && !/^(ear|wing)/.test(part || '');
-  m = part === undefined && !src ? m : { has: (x, y, z) => !!get(x, y, z) };
+  m = { has: (x, y, z) => !!get(x, y, z) };
   // a joint face with other parts packed two blocks deep on both sides of it can never be seen, however the part turns
   const deep = (x, y, z) => { for (let a = 0; a < 3; a++) for (let e = -2; e <= 2; e++) if (e && !raw(x + (a === 0 ? e : 0), y + (a === 1 ? e : 0), z + (a === 2 ? e : 0))) return false; return true; };
   const buried = part !== undefined && !src && whole.ao ? (x, y, z, d, sgn) => { const n = [x, y, z]; n[d] += sgn; return !!raw(n[0], n[1], n[2]) && deep(x, y, z) && deep(n[0], n[1], n[2]); } : null;
@@ -1061,7 +1074,8 @@ class BlockMaterial extends THREE.MeshStandardMaterial {
 }
 const blockMat = (kind) => new BlockMaterial(Object.assign({ vertexColors: true, roughness: 0.85, metalness: 0, flatShading: true, name: 'voxel' },
   kind === true ? { roughness: 0.6, emissive: '#000000', name: 'voxelGlow', toneMapped: false } : kind === 'glass' ? { name: 'voxelGlass', transparent: true, opacity: 0.4, depthWrite: false, roughness: 0.5 } : null));
-export function buildVoxel(spec, o) {
+export function buildVoxel(spec, o) { tables = new Map(); try { return buildVoxel1(spec, o); } finally { tables = null; } }
+function buildVoxel1(spec, o) {
   const Vx = window.A && window.A.Voxel, art = spec.art, P15 = window.A && window.A.Proto15;
   const proto = o && o.proto != null ? !!o.proto : !!(P15 && P15.active(spec.id));
   const pv = proto && P15 ? P15.voxFor(spec.id, o && o.lod) : null, vox = pv || art.vox;   // Phase 15B: o.lod picks a detail level

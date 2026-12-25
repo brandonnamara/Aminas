@@ -62,6 +62,11 @@ function server() {
   const waitUpd = (page, want, t) => page.waitForFunction((w) => A.Offline && A.Offline.update && w.indexOf(A.Offline.update.state) >= 0, want, { timeout: t || 150000 }).then(() => true).catch(() => false);
   const cacheBytes = (ev) => ev(async () => { let n = 0; for (const k of await caches.keys()) { if (!/^aminas-/.test(k)) continue; const c = await caches.open(k); for (const r of await c.keys()) { const x = await c.match(r); n += (await x.arrayBuffer()).byteLength; } } return n; });
   const cacheInfo = (ev) => ev(async () => { const n = await caches.keys(); const out = {}; for (const k of n) out[k] = (await (await caches.open(k)).keys()).length; return out; });
+  // Chromium looks for a new version by itself a second or two after a page opens, so a failed update is often tried a
+  // second time. Wait until every attempt is over (failed, nothing installing, and still so 2.5 s later) before looking at
+  // what was kept: then the check covers each attempt, instead of catching the next one half way through.
+  const allFailed = (page) => page.evaluate(async () => { const over = () => A.Offline.update && A.Offline.update.state === 'failed' && !A.Offline.reg.installing; let t0 = 0; const end = Date.now() + 90000;
+    while (Date.now() < end) { if (!over()) t0 = 0; else if (!t0) t0 = Date.now(); else if (Date.now() - t0 > 2500) return true; await new Promise((r) => setTimeout(r, 50)); } return false; });
   const settled = (page) => page.waitForFunction(() => A.Offline && (!A.Offline.reg || !A.Offline.reg.installing), null, { timeout: 120000 }).catch(() => {});
   const newSave = (ev) => ev(() => { const s = A.State.newGame(); s.phase = 'play'; s.introDone = true; s.starter = 'lumifern'; s.avatar = { made: true, name: 'Rowan', look: null }; A.Rules.addAmina(s, 'lumifern', 5); s.res.food = 500; ['hollow', 'tidegate', 'moonshrine', 'hatchery', 'reliquarygate'].forEach((k) => { s.struct[k] = true; if (s.buildings[k]) Object.assign(s.buildings[k], { level: 1, state: 'built' }); }); s.flags.r1 = s.flags.r2 = true; s.settings.sfx = s.settings.music = false; A.State.state = s; A.State.save(); });
   const saveRaw = (ev) => ev(() => localStorage.getItem(A.Data.SAVE_KEY));
@@ -176,7 +181,7 @@ function server() {
   if (on(3)) {
     const prep = async (o) => { srv.root = V1; srv.fault = {}; srv.delay = 0; const c = await ctxNew(o); await c.page.goto(srv.url); await toTitle(c.page); await newSave(c.ev); await waitState(c.page, ['ready']); await waitPack(c.page, 'lite', ['ready']); await c.page.reload(); await toTitle(c.page); return c; };
     const stillWorks = async (c, label) => { await c.ctx.setOffline(true); await c.page.reload(); await toTitle(c.page); const r = await c.ev((b) => window.AMINAS_BUILD.id === b && A.State.hasSave(), inv1.build); const i = r && await island(c.page, c.ev); await c.ctx.setOffline(false); ok(r && i, label + ': the working version still opens offline, with the save and the 3D island'); };
-    const failUpd = async (c) => { await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {})); const f = await waitUpd(c.page, ['failed'], 120000); await settled(c.page); await sleep(600); return f; };
+    const failUpd = async (c) => { await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {})); const f = await waitUpd(c.page, ['failed'], 120000); await settled(c.page); return f && await allFailed(c.page); };
     for (const [label, fault] of [['a server error (500)', { 'src/ui.js': 500 }], ['a corrupted file', { 'src/rules.js': 'corrupt' }], ['a missing file (404)', { 'src/world.js': 404 }]]) {
       const c = await prep(); srv.root = V2; srv.fault = fault;
       const f = await failUpd(c), ci = Object.keys(await cacheInfo(c.ev));
@@ -192,7 +197,7 @@ function server() {
       await c.ev(async () => (await new Promise((r) => { const t = setInterval(() => { if (A.Offline.reg) { clearInterval(t); r(A.Offline.reg); } }, 50); })).update().catch(() => {}));
       const h = await Promise.race([held, sleep(60000).then(() => null)]); const stateAtCut = await c.ev(() => A.Offline.update && A.Offline.update.state);
       srv.fault = { [need]: 'drop' }; await c.ctx.setOffline(true); srv.held.forEach((x) => x.socket.destroy()); // the connection is lost; a retry would fail too
-      const failed = await waitUpd(c.page, ['failed'], 60000); const why = failed ? await c.ev(() => A.Offline.update.why || '') : ''; await settled(c.page); await sleep(600);
+      const failed = await waitUpd(c.page, ['failed'], 60000); const why = failed ? await c.ev(() => A.Offline.update.why || '') : ''; await settled(c.page); await allFailed(c.page);
       // the failure must be the cut download itself (a network error), not a server reply, a size/hash check or storage
       const netFail = !!why && !/^(HTTP |size |hash |missing |storage full)/.test(why);
       const cut = !!h && h.path === need && stateAtCut !== 'ready' && srv.held.every((x) => !x.answered) && netFail, kept = Object.keys(await cacheInfo(c.ev)).filter((n) => n.indexOf(inv2.build) >= 0);

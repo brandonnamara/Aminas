@@ -832,6 +832,7 @@
     dark: { roof: '#5a4a9a', roof2: '#8a78d0', wall: '#e8e0f8', accent: '#ffe9a0', emblem: 'moon' },
     wind: { roof: '#5ac0b0', roof2: '#9aeee0', wall: '#f4fffc', accent: '#ffffff', emblem: 'feather' },
     metal: { roof: '#5a6478', roof2: '#8a94a8', wall: '#d8d4dc', accent: '#ffb05a', emblem: 'gear' }, // Phase 19B: the Forge Habitat
+    electric: { roof: '#e0b020', roof2: '#ffe45a', wall: '#e8ecf8', accent: '#5ad8ff', emblem: 'bolt' }, // the Dynamo Habitat
     resonance: { roof: '#8a6ad8', roof2: '#c8b0ff', wall: '#f0ecff', accent: '#ffd86b', emblem: 'star' }, // Phase 20B: the Starwell Habitat
   };
   // emblems as small block glyphs on a face (pixel shapes: [a, z] offsets in px-ish units)
@@ -844,6 +845,7 @@
     moon: [[-1, 2], [0, 2], [-2, 1], [-2, 0], [-2, -1], [-1, -2], [0, -2], [-1, 1], [-1, 0], [-1, -1]],
     feather: [[1, 2], [0, 1], [1, 1], [-1, 0], [0, 0], [-1, -1], [-2, -2]],
     gear: [[0, 2], [-2, 0], [2, 0], [0, -2], [-1, 1], [1, 1], [-1, -1], [1, -1], [-1, 0], [1, 0], [0, 1], [0, -1]],
+    bolt: [[1, 3], [0, 2], [1, 2], [-1, 1], [0, 1], [-1, 0], [0, 0], [1, 0], [0, -1], [1, -1], [-1, -2], [0, -2]],
     star: [[0, 3], [0, 2], [-2, 1], [-1, 1], [0, 1], [1, 1], [2, 1], [-1, 0], [0, 0], [1, 0], [-1, -1], [1, -1], [-2, -2], [2, -2]],
   };
   const glyph = (f, at, a, z, kind, col, px) => { px = px || 0.035; const on = f === 'v' ? (p) => onV(at, p) : (p) => onU(at, p); return '<path d="' + GLYPH[kind].map(([x, y]) => dq(on([[a + x * px, z + y * 3.4], [a + (x + 1) * px, z + y * 3.4], [a + (x + 1) * px, z + y * 3.4 - 3.4], [a + x * px, z + y * 3.4 - 3.4]]))).join('') + '" fill="' + col + '"/>'; };

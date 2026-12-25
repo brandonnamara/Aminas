@@ -16,7 +16,7 @@ const GROUPS = { bat: ['umbrit', 'duskmantle', 'eclipsar'], fox: ['emberix', 'fl
 (async () => {
   // 0. production models: the approved Pixel Bestiary sculpts (fingerprints in tests/fixtures, written by tools/pin-models.js)
   { const { load } = require('./harness.js'), crypto = require('crypto'), ctx = load(), A = ctx.A, V = A.Voxel, want = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'bestiary-models.json'), 'utf8')), diff = [];
-    Object.values(A.Data.SPECIES).forEach((s) => { const m = V.SPECIES[s.art.vox](s.art.st), rows = []; m.v.forEach((v, k) => rows.push(k + ':' + v.c + ':' + (v.g || 0) + ':' + (v.p || ''))); rows.sort();
+    Object.values(A.Data.SPECIES).forEach((s) => { const m = V.model(s.art.vox, s.art.st), rows = []; m.v.forEach((v, k) => rows.push(k + ':' + v.c + ':' + (v.g || 0) + ':' + (v.p || ''))); rows.sort();
       if (!want[s.id] || want[s.id].parts !== m.v.size + ':' + crypto.createHash('sha1').update(rows.join('|')).digest('hex').slice(0, 12)) diff.push(s.id); });
     ok(Object.keys(want).length === 318 && Object.keys(A.Data.SPECIES).length === 318 && !diff.length, 'all 318 production models are block-for-block the approved ones (fingerprints of position, colour, glow and part)' + (diff.length ? ': ' + diff.join(' ') : '')); }
 
