@@ -1,25 +1,25 @@
 // Dev 8 rules: naming convention, Player Rank wording, essences, five-level moves in real combat, habitat production
 // choice (no duplication, no loss), achievements from real stats, essence rewards, save schema 6 migration.
 const fs = require('fs'), path = require('path');
-const { load, seeded, ok, done, ROOT } = require('./harness');
+const { load, seeded, ok, done, ROOT, roster } = require('./harness');
 const G = load(), A = G.A, D = A.Data, R = A.Rules, S = A.State, W = A.World, B = R.Battle;
 const play = () => { const st = S.fresh(); st.phase = 'play'; st.introDone = true; st.starter = 'lumifern'; R.addAmina(st, 'lumifern', 10); return st; };
 
 /* ---------- names ---------- */
 const lines = Object.values(D.LINES);
-ok(lines.length === 21 && lines.every((L) => L.ids.length === 3), '21 lines of three forms');
+ok(lines.length === 106 && lines.filter((L) => !L.added).length === 21 && lines.every((L) => L.ids.length === 3), '21 original lines and 85 added ones, all of three forms');
 ok(lines.every((L) => { const n = L.ids.map((id) => D.SPECIES[id].name); return n[1] === n[0] + ' II' && n[2] === n[0] + ' III'; }), 'every line is named Name, Name II, Name III');
 ok(D.SPECIES.aimza.name === 'Aimza' && D.SPECIES.aimza2.name === 'Aimza II' && D.SPECIES.aimza3.name === 'Aimza III', 'Aimza, Aimza II, Aimza III');
 ok(D.SPECIES.reefback.name === 'Cannonis II' && D.SPECIES.shellfin.name === 'Cannonis III', 'Cannonis keeps its name when it evolves');
 ok(D.SPECIES.meta.name === 'Meta III' && D.SPECIES.meta1.name === 'Meta', 'card-named lines use the card name (Meta)');
-ok(Object.keys(D.SPECIES).length === 63 && D.SPECIES.reefback.id === 'reefback', 'species ids are unchanged (saves keep working)');
+ok(roster(D).ok && D.SPECIES.reefback.id === 'reefback', 'every original species id is unchanged (saves keep working)');
 const src = fs.readdirSync(path.join(ROOT, 'src')).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')).join('\n');
 const strings = (src.match(/'[^'\n]*'|"[^"\n]*"/g) || []).join('\n');
 ok(!/Caretaker Rank|CARETAKER RANK|Caretaker rank/.test(strings), 'no player-facing "Caretaker Rank" text is left (Player Rank everywhere)');
 ok(/PLAYER RANK/.test(strings) && /Player Rank/.test(strings), 'the HUD and messages say Player Rank');
 
 /* ---------- essences ---------- */
-ok(D.ESSENCES.length === Object.keys(D.ELEMENTS).length && D.ESSENCES.length === 9, 'one essence for each of the 9 elements in the type system');
+ok(D.ESSENCES.length === Object.keys(D.ELEMENTS).length && D.ESSENCES.length === 10, 'one essence for each of the 10 elements in the type system');
 let st = play();
 ok(R.Essence.get(st, 'fire') === 0 && R.Essence.gain(st, 'fire', 12) === 12 && R.Essence.get(st, 'fire') === 12, 'essence can be earned');
 ok(!R.Essence.spend(st, 'fire', 13).ok && R.Essence.get(st, 'fire') === 12, 'cannot spend more essence than you have');

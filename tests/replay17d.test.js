@@ -1,6 +1,6 @@
 // Phase 17D: daily tasks, Codex milestones, dungeon challenges, starter guidance, release re-checks, and the Moon
 // Shrine under clock changes, saves and long absences.
-const { load, seeded, ok, done } = require('./harness');
+const { load, seeded, ok, done, roster } = require('./harness');
 const G = load(), A = G.A, D = A.Data, R = A.Rules, S = A.State, W = A.World, B = R.Battle;
 let T = new Date(2026, 10, 20, 9, 0, 0).getTime(); R.now = () => T; // local 09:00, travel in time
 const DAY = 864e5;
@@ -58,7 +58,7 @@ const c0 = st.d17.c.raid | 0; R.emit('raidWon', {}); ok((st.d17.c.raid | 0) === 
 
 /* ======================================================= Codex milestones */
 st = fresh(); A.State.state = st;
-const cn = R.Codex.counts(st); ok(cn.total === D.ROSTER.length && cn.total === 63 && cn.linesTotal === 21 && cn.evolvedTotal === 42, 'every one of the 63 species can be obtained today: 42 evolved forms, 21 evolution lines');
+const cn = R.Codex.counts(st); ok(roster(D).ok && cn.total === 63 && D.ROSTER.every((x) => R.obtainable(x.id)) && cn.linesTotal === 21 && cn.evolvedTotal === 42, 'all 318 species can be obtained today; the Codex goals still count the 63 original ones: 42 evolved forms, 21 evolution lines');
 ok(R.Codex.list(st).every((m) => !m.ready) && R.Codex.ready(st) === 0, 'a new save has nothing to claim');
 ['lumifern', 'acinus', 'kairyu', 'cannonis', 'gaiaroki'].forEach((sp) => R.addAmina(st, sp, 5));
 let M = R.Codex.list(st); ok(M.find((m) => m.id === 'sp5').ready && !M.find((m) => m.id === 'sp10').ready, 'five species befriended: the first milestone is ready, the next is not');
@@ -86,7 +86,7 @@ function fullRun(st, id, uids, opts) {
   do { const b = R.createBattle(st, seeded(5)); win(b); if (opts.faint && st.run.battle === 3) b.party[0].hp = 0; if (opts.blunt && st.run.battle === 9) b.c17blunt = true; out = R.resolveBattle(st, b); } while (st.run && out.win);
   return out;
 }
-st = fresh(); A.State.state = st; clear(st, 'forgottenroad'); const k1 = R.addAmina(st, 'acinus', 12), k2 = R.addAmina(st, 'terraflora', 12), k3 = R.addAmina(st, 'sylvaneer', 12), mx = R.addAmina(st, 'kairyu', 12);
+st = fresh(); A.State.state = st; clear(st, 'forgottenroad'); const k1 = R.addAmina(st, 'acinus', 12), k2 = R.addAmina(st, 'berrant', 12), k3 = R.addAmina(st, 'sylvaneer', 12), mx = R.addAmina(st, 'kairyu', 12);
 let o = fullRun(st, 'gatheringhall', [k1.uid, k2.uid, k3.uid]);
 ok(o.cleared && o.first && !o.challenges, 'a first clear never counts for challenges (first clears stay as they were)');
 const g1 = st.res.gold; o = fullRun(st, 'gatheringhall', [k1.uid, k2.uid, mx.uid], { faint: true });
@@ -94,7 +94,7 @@ ok(o.cleared && o.challenges && !o.challenges.met.flawless && !o.challenges.met.
 ok(JSON.stringify(o.reward) === JSON.stringify(D.DUNGEONS.gatheringhall.repeat), 'the normal replay reward is unchanged (' + JSON.stringify(o.reward) + ')');
 let rwEss = 0; const eg0 = R.Essence.gain; R.Essence.gain = function (s_, el, n, src) { if (src === 'reward') rwEss += n; return eg0.apply(this, arguments); };
 o = fullRun(st, 'gatheringhall', [k1.uid, k2.uid, k3.uid]);
-ok(o.challenges.met.flawless && o.challenges.met.kindred && !o.challenges.met.guardian && o.challenges.fresh.join() === 'flawless,kindred' && rwEss === 12, 'no faints, three Nature Aminas: Flawless and One element, 2 × 6 Dark Essence');
+ok(o.challenges.met.flawless && o.challenges.met.kindred && !o.challenges.met.guardian && o.challenges.fresh.join() === 'flawless,kindred' && rwEss === 12, 'no faints, three Grass Aminas: Flawless and One element, 2 × 6 Dark Essence');
 rwEss = 0; o = fullRun(st, 'gatheringhall', [k1.uid, k2.uid, k3.uid]); ok(o.challenges.fresh.length === 0 && rwEss === 0, 'repeating them pays nothing more'); R.Essence.gain = eg0;
 gm = st.res.gems; o = fullRun(st, 'gatheringhall', [k1.uid, k2.uid, mx.uid], { blunt: true });
 ok(o.challenges.fresh.join() === 'guardian' && o.challenges.all && st.res.gems - gm === 2 + (D.DUNGEONS.gatheringhall.repeat.gems || 0), 'answering the guardian completes all three: +2 gems, once');
@@ -107,7 +107,7 @@ let bb = R.createBattle(st, seeded(2)); bb.enemy.charging = true; bb.enemy.st = 
 pf.guard = true; B.act(bb, { t: 'ab', id: pf.abil[0] }); ok(!!gid && bb.c17blunt === true, 'a guard raised the turn before the guardian unleashes its charged move is recognised in a real battle');
 bb = R.createBattle(st, seeded(2)); B.act(bb, { t: 'ab', id: pf.abil[0] }); ok(!bb.c17blunt, 'an ordinary exchange is not');
 // a run from before this update is not judged
-st = fresh(); A.State.state = st; clear(st, 'gatheringhall'); const lg = [R.addAmina(st, 'acinus', 12), R.addAmina(st, 'terraflora', 12), R.addAmina(st, 'sylvaneer', 12)].map((x) => x.uid);
+st = fresh(); A.State.state = st; clear(st, 'gatheringhall'); const lg = [R.addAmina(st, 'acinus', 12), R.addAmina(st, 'berrant', 12), R.addAmina(st, 'sylvaneer', 12)].map((x) => x.uid);
 R.startRun(st, 'gatheringhall', lg, { from: 0 }); delete st.run.c17; let oo; do { oo = R.resolveBattle(st, win(R.createBattle(st, seeded(1)))); } while (st.run);
 ok(oo.cleared && !oo.challenges, 'a run already under way before the update is never judged (no guesswork)');
 

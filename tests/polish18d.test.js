@@ -1,5 +1,5 @@
 // Phase 18D: the rare third-form Explore encounters and the level-cap findings (rule level, automated).
-const { load, ok, done, seeded } = require('./harness');
+const { load, ok, done, seeded, roster } = require('./harness');
 const c = load(), A = c.A, D = A.Data, R = A.Rules, W = A.World, S = A.State, V = R.V18, B = R.Battle, F = A.SaveFile;
 let T = Date.UTC(2027, 0, 1, 12); const realNow = Date.now; Date.now = () => T; const nextDay = () => { T += 86400000; };
 function save() { const s = S.newGame(); s.phase = 'play'; s.introDone = true; s.starter = 'lumifern'; R.addAmina(s, 'lumifern', 30); s.islands.verdant = { unlocked: true, obstacles: {} }; s.res.food = 5000; return s; }
@@ -8,7 +8,7 @@ const finishFinds = (s, area) => { for (let i = 0; i < 10 && (s.stats.explores[a
 
 /* ================= rare encounters ================= */
 ok(JSON.stringify(D.V18.rare.of) === JSON.stringify({ glowcap: 'terraflora3', streamside: 'aquaflora3', canopyedge: 'pyrophoenix', ashplain: 'infernokai', glassbeach: 'zeep3', crystalvein: 'aimza3', cloudshelf: 'stormbringer', moonbloombeds: 'calyxar', starfield: 'voltar3' }) && Object.values(D.V18.rare.of).every((sp) => D.SPECIES[sp] && D.SPECIES[sp].stage === 3), 'one rare Amina per Verdant area, all existing third forms (Terraflora III, Aquaflora III, Pyro-Phoenix); Phase 19C adds the Reach’s three (Pyrokai III, Zeep III, Aimza III); Phase 20B prepares the Crown’s three (Zephyr III, Acinus III, Voltar III)');
-ok(Object.keys(D.SPECIES).length === 63, 'no new species');
+ok(roster(D).ok, 'the original species are untouched; only the breeding roster was added');
 {
   const s = save(); R.rng = seeded(1);
   ok(V.rareState(s, 'glowcap').state === 'waiting', 'before the area’s usual finds, the rare one is not eligible');

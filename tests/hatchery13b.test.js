@@ -1,7 +1,7 @@
 // Phase 13B: Hatchery and breeding (rules, no DOM). The breeding rules are unchanged; this checks them (pairings,
 // costs, slots, incubation, hatching, upgrades, saves) and the read-outs in src/hatchery.js against what the rules
 // really do. Run: node tests/hatchery13b.test.js
-const { load, seeded, ok, done } = require('./harness');
+const { load, seeded, ok, done, PINS } = require('./harness');
 const G = load(), A = G.A, D = A.Data, R = A.Rules, S = A.State, W = A.World, H = R.Hatch;
 R.rng = seeded(131);
 let T = 1700000000000; R.now = () => T;
@@ -13,7 +13,7 @@ const snap = (st) => JSON.stringify(st);
 ok(D.BREED_COST.gold === 40 && D.BREED_COST.food === 25 && D.BREED_MIN_LEVEL === 5 && D.EGG_SECONDS.fast === 20 && D.EGG_SECONDS.normal === 300 && D.MAX_EGG_SLOTS === 5, 'breeding cost (40 gold, 25 food), the level-5 rule, incubation times and the five-slot limit are unchanged');
 const HL = D.BUILDINGS.hatchery.levels;
 ok(HL.length === 5 && HL.map((l) => l.slots).join() === '1,2,3,4,5' && HL.map((l) => l.cost.gold).join() === '110,500,1500,4000,9000' && HL.map((l) => l.eggTime).join() === '1,0.85,0.7,0.55,0.4', 'the Hatchery has five levels with the same costs; every upgrade adds exactly one breeding slot');
-ok(Object.keys(D.BREED).length === 30 && Object.keys(D.BREED).every((k) => D.SPECIES[D.BREED[k].sp] && D.SPECIES[D.BREED[k].sp].stage === 1), 'all 30 pairings are unchanged and every egg is a base form');
+ok(Object.keys(PINS.pairings).length === 30 && Object.keys(PINS.pairings).every((k) => D.BREED[k] && D.BREED[k].sp === PINS.pairings[k]) && Object.keys(D.BREED).every((k) => D.SPECIES[D.BREED[k].sp] && D.SPECIES[D.BREED[k].sp].stage === 1), 'all 30 original pairings still lay the same egg first, and every egg is a base form');
 [1, 2, 3, 4, 5].forEach((lv) => { const st = mk(lv); if (R.eggSlots(st) !== lv || H.status(st).slots !== lv) ok(false, 'slots at level ' + lv); });
 ok(true, 'the number of breeding slots equals the Hatchery level at every level (1 to 5)');
 
@@ -23,12 +23,15 @@ const refuse = (u1, u2, why, msg, prep) => { if (prep) prep(); const before = sn
 refuse(a.uid, a.uid, 'same', 'an Amina cannot be paired with itself; nothing is spent');
 refuse(a.uid, low.uid, 'level', 'a parent below level 5 is refused; nothing is spent');
 refuse(a.uid, null, 'pick', 'one parent alone is refused');
-refuse(dk.uid, wt.uid, 'incompat', 'two elements with no pairing (Dark + Water) are refused; nothing is spent');
+// every pair of elements has a family now, so the "no pairing" rule is checked with one pairing taken out for a moment
+const without = (key, fn) => { const m = D.BREED[key], al = D.BREED_ALSO[key]; delete D.BREED[key]; delete D.BREED_ALSO[key]; try { fn(); } finally { D.BREED[key] = m; if (al) D.BREED_ALSO[key] = al; } };
+without('dark+water', () => { refuse(dk.uid, wt.uid, 'incompat', 'two elements with no pairing are refused; nothing is spent'); ok(H.candidate(st, wt, dk).why === 'No match', 'and the parent picker says there is no match'); });
+ok(H.pair(st, dk.uid, wt.uid).ok && R.recipesFor('dark', 'water').map((x) => x.sp).sort().join() === 'abysskin,tidereaper' && !R.recipesFor('dark', 'water').some((x) => x.locked), 'Dark + Water holds two families now, one for each order');
 refuse(a.uid, dk.uid, 'locked', 'the Light + Dark pairing stays locked until the Dormant Spire wakes');
 st.res.food = 24; refuse(a.uid, b.uid, 'cost', 'without enough food the pairing is refused and nothing is spent');
 let p = H.pair(st, a.uid, b.uid); ok(p.short.food === 1 && p.short.gold === 0 && p.needs.find((n) => n.k === 'cost').ok === false && p.needs.filter((n) => !n.ok).length === 1, 'the panel says exactly what is missing (1 food short), and the other four requirements are met');
 st.res.food = 5000;
-ok(H.candidate(st, low, null).ok === false && /Lv 5/.test(H.candidate(st, low, null).why) && H.candidate(st, wt, dk).why === 'No match' && H.candidate(st, dk, a).why === 'Locked pairing' && H.candidate(st, a, a).why === 'Already chosen' && H.candidate(st, b, a).ok && H.candidate(st, b, a).sp === 'igniflare', 'the parent picker marks who can breed and says why the others cannot');
+ok(H.candidate(st, low, null).ok === false && /Lv 5/.test(H.candidate(st, low, null).why) && H.candidate(st, wt, dk).ok && H.candidate(st, dk, a).why === 'Locked pairing' && H.candidate(st, a, a).why === 'Already chosen' && H.candidate(st, b, a).ok && H.candidate(st, b, a).sp === 'igniflare', 'the parent picker marks who can breed and says why the others cannot');
 
 /* ---- the preview equals the result, for every pairing ---- */
 { let bad = 0, n = 0; const els = Object.keys(D.ELEMENTS), baseOf = {}; D.ROSTER.forEach((s) => { if (s.stage === 1 && !baseOf[s.el]) baseOf[s.el] = s.id; });
@@ -58,7 +61,7 @@ const n0 = st.aminas.length, h0 = st.stats.hatched; r = R.hatch(st, null, 0); le
 ok(r.ok && r.inst.sp === 'igniflare' && r.inst.lv === 1 && st.aminas.length === n0 + 1 && st.eggs.length === 1 && !R.eggIn(st, 0) && st.stats.hatched === h0 + 1 && st.owned.igniflare && evs.filter((e) => e.name === 'hatched').length === 1 && evs.filter((e) => e.name === 'discover').length === 1, 'hatching gives one Lv 1 Amina, empties the slot, counts once and adds it to the collection');
 before = snap(st); r = R.hatch(st, null, 0); ok(!r.ok && snap(st) === before, 'hatching the same slot again gives nothing (no duplicate Amina)');
 r = R.hatch(st, null, 1); R.drain(); ok(r.ok && r.inst.sp === 'kairyu' && st.eggs.length === 0 && H.status(st).state === 'idle' && new Set(st.aminas.map((x) => x.uid)).size === st.aminas.length, 'the second egg hatches on its own; every Amina has its own id');
-ok(H.pair(st, a.uid, b.uid).outcome.known && H.pair(st, a.uid, b.uid).outcome.name === 'Igniflare' && H.book(st).known.length === 2 && H.book(st).hidden === H.book(st).total - 2 && H.book(st).total === 31, 'a discovered pairing now shows its egg by name, and the recipe book lists it (2 of 31, the rest hidden)');
+ok(H.pair(st, a.uid, b.uid).outcome.known && H.pair(st, a.uid, b.uid).outcome.name === 'Igniflare' && H.book(st).known.length === 2 && H.book(st).hidden === H.book(st).total - 2 && H.book(st).total === 31 + 84 + 8 && H.book(st).total === Object.keys(D.BREED).length + 1 + Object.keys(D.BREED_ALSO).reduce((n, k) => n + D.BREED_ALSO[k].length, 0), 'a discovered pairing now shows its egg by name, and the recipe book lists it (2 of 123: the 31 there were, 84 new families, and 8 pairings for base and established families)');
 
 /* ---- several at once ---- */
 st = mk(5); const pairs = [['lumifern', 'pyrokai'], ['kairyu', 'zephyr'], ['gaiaroki', 'acinus'], ['emberix', 'sylvaneer'], ['zeep', 'voltar']].map(([x, y]) => [add(st, x, 6), add(st, y, 6)]); R.drain();

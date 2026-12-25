@@ -1,9 +1,9 @@
 // Baseline check of the v0.5 rules before the dungeon work (kept as a regression test).
-const { load, seeded, ok, done } = require('./harness');
+const { load, seeded, ok, done, roster } = require('./harness');
 const G = load(), A = G.A, D = A.Data, R = A.Rules, S = A.State;
 const st = S.fresh(); st.phase = 'play'; st.starter = 'lumifern';
 R.addAmina(st, 'lumifern', 8); R.addAmina(st, 'pyrokai', 8); R.addAmina(st, 'cannonis', 8);
-ok(Object.keys(D.SPECIES).length === 63, '63 species');
+ok(roster(D).ok, 'the 63 original species, exactly as they were, plus the 85 families of the breeding roster (318 in all)');
 ok(D.DUNGEON_ORDER.length >= 3, 'dungeons defined: ' + D.DUNGEON_ORDER.join(','));
 st.struct.reliquarygate = true;
 // v0.6: dungeons open in order, so the two dungeons before the Reliquary count as cleared here

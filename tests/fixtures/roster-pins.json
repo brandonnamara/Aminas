@@ -1,0 +1,229 @@
+{
+ "about": "Pinned from the game before the breeding roster (commit d6d0661): the 21 original lines and their save ids, the original 30 pairings. added: the lines that came with the roster and their elements, primary first.",
+ "lines": {
+  "lumifern": [
+   "lumifern",
+   "solarbloom",
+   "aurelith"
+  ],
+  "umbrit": [
+   "umbrit",
+   "duskmantle",
+   "eclipsar"
+  ],
+  "cannonis": [
+   "cannonis",
+   "reefback",
+   "shellfin"
+  ],
+  "kairyu": [
+   "kairyu",
+   "tidalong",
+   "oceanfang"
+  ],
+  "aquaflora": [
+   "aquaflora",
+   "aquaflora2",
+   "aquaflora3"
+  ],
+  "gaiaroki": [
+   "gaiaroki",
+   "terraki",
+   "rockraki"
+  ],
+  "pyrocell": [
+   "pyrocell",
+   "pyroforge",
+   "pyrocore"
+  ],
+  "acinus": [
+   "acinus",
+   "berrant",
+   "calyxar"
+  ],
+  "sylvaneer": [
+   "sylvaneer",
+   "sylvaneer2",
+   "sylvaneer3"
+  ],
+  "terraflora": [
+   "terraflora",
+   "terraflora2",
+   "terraflora3"
+  ],
+  "emberix": [
+   "emberix",
+   "flaremon",
+   "infernox"
+  ],
+  "pyrokai": [
+   "pyrokai",
+   "emberkai",
+   "infernokai"
+  ],
+  "igniflare": [
+   "igniflare",
+   "pyronix",
+   "ignivor"
+  ],
+  "pyrospark": [
+   "pyrospark",
+   "pyrohawk",
+   "pyrophoenix"
+  ],
+  "zephyr": [
+   "zephyr",
+   "aeolus",
+   "stormbringer"
+  ],
+  "voltar": [
+   "voltar",
+   "voltar2",
+   "voltar3"
+  ],
+  "zeep": [
+   "zeep",
+   "zeep2",
+   "zeep3"
+  ],
+  "aimza": [
+   "aimza",
+   "aimza2",
+   "aimza3"
+  ],
+  "lumi": [
+   "lumi",
+   "lumi2",
+   "lumi3"
+  ],
+  "meta": [
+   "meta1",
+   "meta2",
+   "meta"
+  ],
+  "atem": [
+   "atem1",
+   "atem2",
+   "atem"
+  ]
+ },
+ "pairings": {
+  "dark+dark": "voltar",
+  "earth+earth": "gaiaroki",
+  "fire+fire": "pyrokai",
+  "light+light": "lumi",
+  "nature+nature": "acinus",
+  "water+water": "kairyu",
+  "wind+wind": "zephyr",
+  "metal+metal": "zeep",
+  "fire+nature": "emberix",
+  "nature+water": "sylvaneer",
+  "light+water": "aquaflora",
+  "earth+water": "cannonis",
+  "earth+nature": "terraflora",
+  "earth+fire": "pyrocell",
+  "fire+light": "igniflare",
+  "fire+wind": "pyrospark",
+  "light+wind": "lumi",
+  "dark+wind": "voltar",
+  "dark+earth": "zeep",
+  "earth+light": "gaiaroki",
+  "light+nature": "lumifern",
+  "dark+fire": "umbrit",
+  "nature+wind": "sylvaneer",
+  "water+wind": "kairyu",
+  "earth+metal": "zeep",
+  "fire+metal": "pyrocell",
+  "light+metal": "lumi",
+  "dark+metal": "zeep",
+  "dark+light": "aimza",
+  "resonance+resonance": "aimza"
+ },
+ "added": {
+  "pentric": "electric",
+  "solclipse": "light/dark",
+  "pearlume": "light/water",
+  "bloomveil": "light/nature",
+  "sunflare": "light/fire",
+  "aurustone": "light/earth",
+  "luxvolt": "light/electric",
+  "haloft": "light/wind",
+  "prismara": "light/resonance",
+  "noctyra": "dark/light",
+  "abysskin": "dark/water",
+  "thornshade": "dark/nature",
+  "ashmaw": "dark/fire",
+  "nightsoar": "dark/wind",
+  "gravescur": "dark/earth",
+  "duskvolt": "dark/electric",
+  "umbrafang": "dark/metal",
+  "voidloom": "dark/resonance",
+  "luminaut": "water/light",
+  "tidereaper": "water/dark",
+  "reedfin": "water/nature",
+  "steamjaw": "water/fire",
+  "mudmantle": "water/earth",
+  "voltafin": "water/electric",
+  "zephray": "water/wind",
+  "tinclaw": "water/metal",
+  "chromatide": "water/resonance",
+  "nightbriar": "nature/dark",
+  "lotushel": "nature/water",
+  "emberleaf": "nature/fire",
+  "sparkvine": "nature/electric",
+  "rootusk": "nature/earth",
+  "plumefern": "nature/wind",
+  "ironbloom": "nature/metal",
+  "glitchsprig": "nature/resonance",
+  "helior": "fire/light",
+  "cinderbloom": "fire/nature",
+  "magmusk": "fire/earth",
+  "blitzpyre": "fire/electric",
+  "forgadon": "fire/metal",
+  "fluxflare": "fire/resonance",
+  "skylume": "wind/light",
+  "whisperwind": "wind/dark",
+  "cloudfin": "wind/water",
+  "whirlpetal": "wind/nature",
+  "sirocco": "wind/fire",
+  "dustdrift": "wind/earth",
+  "stormcrest": "wind/electric",
+  "aerowing": "wind/metal",
+  "riftail": "wind/resonance",
+  "argentaur": "metal/light",
+  "obsidrill": "metal/dark",
+  "maridion": "metal/water",
+  "verdigris": "metal/nature",
+  "ferrablaze": "metal/fire",
+  "oreback": "metal/earth",
+  "magnetrix": "metal/electric",
+  "aervault": "metal/wind",
+  "chromex": "metal/resonance",
+  "sunburrow": "earth/light",
+  "dreadune": "earth/dark",
+  "mossback": "earth/nature",
+  "mirejaw": "earth/water",
+  "lavaro": "earth/fire",
+  "geoforge": "earth/metal",
+  "quakevolt": "earth/electric",
+  "duneveil": "earth/wind",
+  "geoprism": "earth/resonance",
+  "rayvolt": "electric/light",
+  "shockshade": "electric/dark",
+  "ampora": "electric/nature",
+  "zapshoal": "electric/water",
+  "fusefang": "electric/fire",
+  "coilix": "electric/metal",
+  "tremorix": "electric/earth",
+  "thunderskip": "electric/wind",
+  "bytebolt": "electric/resonance",
+  "halobyte": "resonance/light",
+  "nullshade": "resonance/dark",
+  "fractifern": "resonance/nature",
+  "mirageel": "resonance/water",
+  "chromapyr": "resonance/fire",
+  "shardelle": "resonance/earth",
+  "datavolt": "resonance/electric",
+  "aetherbyte": "resonance/wind"
+ }
+}

@@ -21,4 +21,13 @@ function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 10
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('FAIL  ' + m); } };
 const done = (name) => { console.log('\n' + name + ': ' + pass + ' passed, ' + fail + ' failed'); process.exitCode = fail ? 1 : 0; };
-module.exports = { load, seeded, ok, done, ROOT };
+// The roster, pinned: the 63 original forms keep their ids, lines and order (saves depend on them), and exactly the 85
+// families of the breeding roster were added, three forms each, all flagged `added`. Nothing else may appear or go.
+const PINS = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/roster-pins.json'), 'utf8'));
+const roster = (D) => {
+  const L = Object.keys(PINS.lines), X = Object.keys(PINS.added), ids = [].concat(...L.map((l) => PINS.lines[l]));
+  const okOld = ids.length === 63 && L.every((l) => D.LINES[l] && D.LINES[l].ids.join() === PINS.lines[l].join() && !D.LINES[l].added) && ids.every((id) => D.SPECIES[id] && D.SPECIES[id].id === id);
+  const okNew = X.length === 85 && X.every((l) => D.LINES[l] && D.LINES[l].added && D.LINES[l].ids.join() === [l, l + '2', l + '3'].join() && D.LINES[l].els.join('/') === PINS.added[l]);
+  return { ids, lines: L, added: X, okOld, okNew, ok: okOld && okNew && Object.keys(D.SPECIES).length === 63 + 255 && D.ROSTER.length === 63 + 255 && Object.keys(D.LINES).length === 106 };
+};
+module.exports = { load, seeded, ok, done, ROOT, PINS, roster };

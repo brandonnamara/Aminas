@@ -1,7 +1,7 @@
 // Phase 13A: monster progression (rules, no DOM). The progression rules themselves are unchanged; this checks them
 // (feeding, experience, levels, stats, evolution, move upgrades, saves) and the new read-outs in src/progression.js
 // against what the rules really do. Run: node tests/progression13a.test.js
-const { load, seeded, ok, done } = require('./harness');
+const { load, seeded, ok, done, roster } = require('./harness');
 const G = load(), A = G.A, D = A.Data, R = A.Rules, S = A.State, P = R.Prog, B = R.Battle;
 const mk = (sp, lv, xp) => { const st = S.fresh(); st.phase = 'play'; st.starter = sp || 'lumifern'; const a = R.addAmina(st, sp || 'lumifern', lv || 1); a.xp = xp || 0; R.drain(); return { st, a }; };
 const snap = (st) => JSON.stringify(st);
@@ -11,8 +11,8 @@ R.rng = seeded(13);
 ok([1, 5, 10, 20, 29].map(R.xpNeed).join() === '25,86,216,656,1257' && R.levelCap(A.State.newGame()) === 40, 'experience needed per level is unchanged; the level cap is 40 (raised from 30 in Phase 18B; Phase 19B: 40 until the Forest Crown, approved)');
 ok(JSON.stringify(D.SNACKS.snack) === JSON.stringify({ name: 'Berry Snack', food: 3, xp: 18, desc: 'A small, cheerful snack.' }) && D.SNACKS.feast.food === 10 && D.SNACKS.feast.xp === 70 && Object.keys(D.SNACKS).length === 2, 'the two feeds cost and give what they did (3 food → 18 XP, 10 food → 70 XP)');
 ok(JSON.stringify(R.statsAt('lumifern', 1)) === '{"hp":46,"atk":11,"def":10,"spd":10}' && JSON.stringify(R.statsAt('lumifern', 11)) === '{"hp":96,"atk":23,"def":21,"spd":21}', 'stat growth per level is unchanged (Lumifern Lv 1 and Lv 11)');
-const evos = D.ROSTER.filter((s) => s.evo); ok(D.ROSTER.length === 63 && evos.length === 42 && evos.every((s) => (D.SPECIES[s.id].stage === 1 ? s.evo.lv === 12 && s.evo.cost.gold === 60 && s.evo.cost.food === 15 : s.evo.lv === 22 && s.evo.cost.gold === 160 && s.evo.cost.food === 40)), 'all 63 forms and 42 evolutions keep their requirements (Lv 12 for 60 gold and 15 food; Lv 22 for 160 gold and 40 food)');
-ok(Object.values(D.LINES).length === 21 && Object.values(D.LINES).every((l) => { const n = l.ids.map((i) => D.SPECIES[i].name); return n.length === 3 && n[1] === n[0] + ' II' && n[2] === n[0] + ' III'; }), 'all 21 lines keep the naming Name, Name II, Name III');
+const evos = D.ROSTER.filter((s) => s.evo); ok(roster(D).ok && evos.length === 42 + 170 && evos.filter((s) => !s.added).length === 42 && evos.every((s) => (D.SPECIES[s.id].stage === 1 ? s.evo.lv === 12 && s.evo.cost.gold === 60 && s.evo.cost.food === 15 : s.evo.lv === 22 && s.evo.cost.gold === 160 && s.evo.cost.food === 40)), 'all 63 original forms and their 42 evolutions keep their requirements, and the 170 new evolutions use the same ones (Lv 12 for 60 gold and 15 food; Lv 22 for 160 gold and 40 food)');
+ok(Object.values(D.LINES).length === 106 && Object.values(D.LINES).every((l) => { const n = l.ids.map((i) => D.SPECIES[i].name); return n.length === 3 && n[1] === n[0] + ' II' && n[2] === n[0] + ' III'; }), 'all 106 lines keep the naming Name, Name II, Name III');
 ok(D.MOVE_MAX === 5 && D.MOVE_LEVELS.cost.join() === '0,0,10,25,50,90' && D.MOVE_LEVELS.power.join() === '1,1,1.08,1.17,1.27,1.38', 'moves have five levels with the same essence costs (10, 25, 50, 90) and power steps');
 
 /* ---- feeding and resources ---- */

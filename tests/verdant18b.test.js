@@ -1,6 +1,6 @@
 // Phase 18B: the Verdant Wilds under construction. Level cap 40, the island's places and ten dungeon entrances (none
 // enterable), navigation, three prepared Explore areas, future-island readiness, quest visibility and saves.
-const { load, ok, done } = require('./harness');
+const { load, ok, done, roster } = require('./harness');
 const c = load(), A = c.A, D = A.Data, R = A.Rules, W = A.World, S = A.State, Q = A.Quests;
 const fresh = () => { const s = S.newGame(); s.phase = 'play'; s.introDone = true; return s; };
 const h = (str) => { let x = 2166136261; for (const ch of str) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; } return x; };
@@ -35,7 +35,7 @@ ok(JSON.stringify([[10, 10], [20, 15], [25, 20], [30, 26], [35, 30], [40, 33]].m
 /* ---------- the island is not rebuilt ---------- */
 ok(h(JSON.stringify(D.ISLANDS.verdant.map)) === 2177902011 && h(JSON.stringify(D.OBSTACLE_LAYOUT.verdant)) === 3190605555, 'the Verdant map and its 60 obstacles (ids and cells) are exactly as before');
 ok(h(JSON.stringify(D.ISLANDS.starter.map)) === 1096025192 && h(JSON.stringify(D.OBSTACLE_LAYOUT.starter)) === 3398081770, 'Starter Island is untouched');
-ok(Object.keys(D.SPECIES).length === 63, 'no new species (63)');
+ok(roster(D).ok, 'the original 63 species are untouched; only the breeding roster was added');
 
 /* ---------- places and entrances ---------- */
 const isl = D.ISLANDS.verdant, V = R.V18;

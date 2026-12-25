@@ -96,7 +96,7 @@
     { id: 'sylvaneer', el: 'nature', el2: 'light', role: 'swift', ids: ['sylvaneer', 'sylvaneer2', 'sylvaneer3'], names: ['Sylvaneer', 'Sylvaneer II', 'Sylvaneer III'], titles: ['The Verdant Spirit', 'The Antler Grove', 'The Forest Crown'], design: ['card', 'card', 'card'],
       lore: ['A moss-coated stag with a rune glowing on its flank. Its antlers are alive and bud in spring.', 'Its antlers branch further each year, and birds nest in them without asking.', 'Rooted in nature, guided by balance. Its crown of antlers glows blue at the tips.'],
       pers: 'Watchful, graceful, slow to trust.', ent: 'Sylvaneer. The forest’s own messenger. It doesn’t talk much. Neither does the forest.', src: [{ t: 'area', area: 'meadow' }, { t: 'breed' }], find: 'Explore the Sunlit Meadow. Or hatch from Grass + Water parents.' },
-    { id: 'terraflora', el: 'earth', role: 'mystic', ids: ['terraflora', 'terraflora2', 'terraflora3'], names: ['Terraflora', 'Terraflora II', 'Terraflora III'], titles: ['The Root Guardian', 'The Grove Sentinel', 'The Worldshaper'], design: ['card', 'card', 'card'],
+    { id: 'terraflora', el: 'earth', mix: 'nature', role: 'mystic', ids: ['terraflora', 'terraflora2', 'terraflora3'], names: ['Terraflora', 'Terraflora II', 'Terraflora III'], titles: ['The Root Guardian', 'The Grove Sentinel', 'The Worldshaper'], design: ['card', 'card', 'card'],
       lore: ['Grown from a deep-forest pattern meant to keep the land stable. It nurtures fragile things and helps them grow.', 'Its branches reach further and its bond with the land deepens. A vigilant guardian of its grove.', 'A living embodiment of nature’s will. It reshapes the land, balances ecosystems and makes sure life endures.'],
       pers: 'Thoughtful, nurturing, very patient.', ent: 'Terraflora. Same roots, greater purpose. Do not step on the roots.', src: [{ t: 'area', area: 'meadow' }, { t: 'breed' }], find: 'Explore the Sunlit Meadow. Or hatch from Ground + Grass parents.' },
     { id: 'emberix', el: 'fire', el2: 'dark', role: 'swift', ids: ['emberix', 'flaremon', 'infernox'], names: ['Emberix', 'Flaremon', 'Infernox'], titles: ['The Frostflame', 'The Pale Blaze', 'The Cold Inferno'], design: ['card', 'card', 'card'],
@@ -143,7 +143,8 @@
   D.V07_NAMES = {}; // the v0.7 display names, kept so old names can still be searched or shown in notes
   // Adds one evolution line to the game. Also used by the breeding roster (roster-uncommon.js), whose lines carry
   // rarity 'uncommon' and added: true, so nothing written for the first 21 lines (quests, Codex goals) changes size.
-  // kit: whose moves it uses, when that is not its primary element. mix: its first special comes from its second element.
+  // kit: whose moves it uses, when that is not its primary element. mix: its first special comes from its second element. (Terraflora keeps Leaf Guard this way,
+  // so a guard player's team still has its guard.)
   D.addLine = function (L) {
     const base = LINE_NAME[L.id] || L.names[0];
     L.ids.forEach((id, i) => { D.V07_NAMES[id] = L.names[i]; });
